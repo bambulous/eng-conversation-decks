@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1253205 English Conversation in Service · Topic 5</title>
+<style>
+@font-face{font-family:'Google Sans Flex';src:url('Fonts/GoogleSansFlex-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Google Sans Flex';src:url('Fonts/GoogleSansFlex-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'GSF Semi';src:url('Fonts/GoogleSansFlexSemiBold-Regular.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Andika';src:url('Fonts/Andika-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Andika';src:url('Fonts/Andika-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Charis SIL';src:url('Fonts/CharisSIL-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+
+:root{--ink:#000;--mid:#666;--rule:#a6a6a6;--pale:#ededed}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1c1c1c;overflow:hidden}
+body{font-family:'Google Sans Flex',Arial,sans-serif;color:var(--ink)}
+#stage{width:1280px;height:720px;background:#fff;position:absolute;top:50%;left:50%;transform-origin:center;box-shadow:0 0 60px rgba(0,0,0,.5)}
+.slide{position:absolute;inset:0;padding:54px 70px 64px;display:none;flex-direction:column}
+.slide.cur{display:flex}
+.phon{font-family:'Andika',sans-serif}
+
+.kick{font-family:'GSF Semi';font-size:15px;letter-spacing:.22em;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:26px;display:flex;justify-content:space-between}
+.kick .r{color:var(--mid);letter-spacing:.14em}
+h1{font-size:52px;font-weight:700;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:36px;font-weight:700;line-height:1.12;margin-bottom:8px}
+.sub{font-size:21px;color:var(--mid);margin-top:14px}
+.lead{font-size:20px;line-height:1.45;max-width:1010px}
+.note{font-size:17px;color:var(--mid)}
+.grow{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+
+#bar{position:absolute;left:0;bottom:0;height:4px;background:#000;width:0;transition:width .25s}
+#pg{position:absolute;right:70px;bottom:22px;font-family:'GSF Semi';font-size:14px;letter-spacing:.18em;color:var(--mid)}
+#crs{position:absolute;left:70px;bottom:22px;font-family:'GSF Semi';font-size:14px;letter-spacing:.18em;color:var(--mid)}
+#help{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;font-size:13px;color:#bbb;letter-spacing:.08em}
+
+table{border-collapse:collapse;width:100%}
+th{font-family:'GSF Semi';font-size:16px;text-align:left;background:var(--pale);border-top:3px solid #000;border-bottom:1.5px solid #000;padding:9px 14px}
+td{border-bottom:1px solid var(--rule);padding:8px 14px;font-size:21px}
+tr:last-child td{border-bottom:3px solid #000}
+table.tight td{padding:6px 14px;font-size:20px}
+table.vt td{padding:4px 14px;font-size:19px}
+table.vt th{padding:7px 14px;font-size:15px}
+
+.au{display:flex;align-items:center;gap:14px;margin-top:20px;border-top:1px solid var(--rule);padding-top:14px}
+.au .code{font-family:'GSF Semi';font-size:15px;letter-spacing:.12em;white-space:nowrap}
+.au audio{height:36px;flex:1;max-width:430px}
+.au button{font-family:'GSF Semi';font-size:14px;letter-spacing:.06em;background:#fff;border:1.5px solid #000;padding:7px 14px;cursor:pointer}
+.au button:hover{background:#000;color:#fff}
+
+.btn{font-family:'GSF Semi';font-size:15px;letter-spacing:.08em;background:#000;color:#fff;border:1.5px solid #000;padding:9px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:#000}
+.btn:hover{opacity:.82}
+.btn.sm{font-size:13px;padding:6px 13px}
+
+.rv{color:transparent;background:var(--pale);border-bottom:2px dashed var(--rule);border-radius:3px;cursor:pointer;padding:0 5px;transition:background .12s}
+.rv:hover{background:#dcdcdc}
+.on .rv,.rv.on{color:inherit;background:transparent;border-bottom:2px solid #000;cursor:default}
+.ans{font-weight:700}
+
+.cols{display:flex;gap:44px}.col{flex:1}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 50px;font-size:23px}
+.items .n{font-family:'GSF Semi';margin-right:10px}
+
+.tip{border-left:5px solid #000;padding:10px 0 10px 20px;margin-top:16px}
+.tip .lb{font-family:'GSF Semi';font-size:13px;letter-spacing:.2em}
+.tip p{font-size:19px;margin-top:4px}
+
+.dlg{display:grid;grid-template-columns:132px 1fr;row-gap:6px;column-gap:16px;font-size:20px;line-height:1.35}
+.dlg .who{font-family:'GSF Semi';font-size:14px;letter-spacing:.14em;padding-top:4px}
+.dlg .who.k{color:var(--mid)}
+.dlg .ln{border-bottom:1px solid #e4e4e4;padding-bottom:7px}
+.dlg.cz{font-size:17.5px;line-height:1.28;row-gap:3px;grid-template-columns:116px 1fr}
+.dlg.cz .who{font-size:12.5px;padding-top:3px}
+.dlg.cz .ln{padding-bottom:4px}
+
+#clock{font-family:'GSF Semi';font-size:96px;letter-spacing:.04em;text-align:center;margin:4px 0 14px;font-variant-numeric:tabular-nums}
+.trow{display:flex;gap:12px;justify-content:center}
+
+.rcs{display:flex;gap:30px}
+.rc{flex:1;border:2px solid #000;padding:18px 22px}
+.rc h3{font-family:'GSF Semi';font-size:14px;letter-spacing:.16em;border-bottom:1.5px solid #000;padding-bottom:8px;margin-bottom:10px;font-weight:400}
+.rc li{font-size:18px;line-height:1.5;margin-left:18px;margin-bottom:4px}
+.rc.tt li{font-size:17px;line-height:1.42;margin-bottom:2px}
+.rc.tt{padding:15px 19px}
+
+.efrm{border:2.5px solid #000;padding:16px 26px;margin:18px 0 2px}
+.efrm .hd{font-family:'GSF Semi';font-size:14px;letter-spacing:.2em;border-bottom:1.5px solid #000;padding-bottom:7px;margin-bottom:8px}
+.efrm .row{display:grid;grid-template-columns:280px 1fr;font-size:21px;padding:5px 0;border-bottom:1px solid var(--rule)}
+.efrm .row:last-child{border-bottom:none}
+.efrm .lb{font-family:'GSF Semi';font-size:16px;letter-spacing:.06em;padding-top:3px}
+img.fig{display:block;margin:0 auto}
+
+/* adjective picker */
+#adjs{display:flex;flex-wrap:wrap;gap:11px;justify-content:center}
+#adjs button{font-family:'GSF Semi';font-size:20px;padding:11px 19px;background:#fff;border:1.5px solid #000;cursor:pointer}
+#adjs button.open{background:#000;color:#fff}
+#aout{font-size:29px;font-weight:700;min-height:92px;margin-top:24px;text-align:center;line-height:1.32}
+#aout .warn{display:block;font-family:'GSF Semi';font-size:15px;font-weight:400;letter-spacing:.1em;color:var(--mid);margin-top:12px}
+
+/* place card builder */
+#pbwrap{display:flex;gap:30px;align-items:flex-start}
+#pbpick{flex:0 0 330px}
+#pbpick button{display:block;width:100%;text-align:left;font-family:'Google Sans Flex';font-size:19px;padding:10px 15px;background:#fff;border:1.5px solid #000;cursor:pointer;margin-bottom:9px}
+#pbpick button.open{background:#000;color:#fff}
+#pbout{flex:1;border:2.5px solid #000;padding:18px 24px;min-height:244px}
+#pbout .say{font-size:22px;line-height:1.5}
+#pbout .say b{font-weight:700}
+#pbout .lb{font-family:'GSF Semi';font-size:13px;letter-spacing:.2em;color:var(--mid);display:block;margin:14px 0 5px}
+
+/* comparative machine */
+#cmp{display:flex;gap:16px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+#cmp .grp{text-align:center}
+#cmp .grp .lb{font-family:'GSF Semi';font-size:12.5px;letter-spacing:.18em;color:var(--mid);display:block;margin-bottom:8px}
+#cmp button{font-family:'Google Sans Flex';font-size:18px;padding:9px 14px;background:#fff;border:1.5px solid #000;cursor:pointer;margin:0 4px 7px 0}
+#cmp button.open{background:#000;color:#fff}
+#cout2{font-size:27px;font-weight:700;min-height:92px;margin-top:22px;text-align:center;line-height:1.34}
+#cout2 .rule{display:block;font-family:'GSF Semi';font-size:15px;font-weight:400;letter-spacing:.08em;color:var(--mid);margin-top:12px}
+
+/* teacher info */
+#ibtn{position:absolute;top:14px;right:16px;width:34px;height:34px;border-radius:50%;border:2px solid #000;background:#fff;
+ font-family:'Charis SIL',Georgia,serif;font-style:italic;font-weight:700;font-size:20px;line-height:28px;text-align:center;cursor:pointer;z-index:20;padding:0}
+#ibtn:hover,#ibtn.on{background:#000;color:#fff}
+#ipanel{position:absolute;top:0;right:0;bottom:0;width:520px;background:#fff;border-left:3px solid #000;box-shadow:-18px 0 40px rgba(0,0,0,.18);
+ padding:58px 34px 40px 32px;overflow-y:auto;display:none;z-index:15;font-family:'Google Sans Flex',Tahoma,sans-serif}
+#ipanel.on{display:block}
+#ipanel .ih{font-family:'GSF Semi';font-size:13px;letter-spacing:.2em;color:var(--mid);border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:4px}
+#ipanel h4{font-family:'GSF Semi';font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:16px 0 4px}
+#ipanel p,#ipanel li{font-size:17px;line-height:1.5}
+#ipanel ol{padding-left:22px}
+#ipanel li{margin-bottom:4px}
+#ipanel .ix{font-size:13px;color:var(--mid);margin-top:22px}
+.qa{width:100%;border-collapse:collapse}
+.qa td{border-bottom:1px solid var(--rule);padding:7px 12px;font-size:20px;vertical-align:top}
+.qa td.n{font-family:'GSF Semi';width:44px}
+.qh{font-family:'GSF Semi';font-size:15px;letter-spacing:.18em;margin:0 0 10px}
+
+/* dialogue video */
+.vbtn{font-family:'GSF Semi',sans-serif;font-size:15px;letter-spacing:.06em;margin-left:18px;vertical-align:middle;
+ padding:7px 16px;border:2px solid #000;border-radius:20px;background:#FFC23D;cursor:pointer}
+.vbtn:hover{background:#000;color:#fff}
+#vov{position:fixed;inset:0;background:rgba(10,14,30,.88);display:none;align-items:center;justify-content:center;z-index:99}
+#vov.on{display:flex}
+#vov video{width:min(88vw,calc(78vh*16/9));border-radius:12px;background:#000}
+#vov .x{position:absolute;top:22px;right:30px;font-size:30px;line-height:1;width:48px;height:48px;border-radius:50%;border:0;background:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+const AU = {
+ A01:{f:'Audio/T05-A01.mp3',parts:[]},
+ A02:{f:'Audio/T05-A02.mp3',parts:[['Part 1',5.7],['Part 2',41.8]]},
+ A03:{f:'Audio/T05-A03.mp3',parts:[['Part 1',5.6],['Part 2',42.7]]},
+ A04:{f:'Audio/T05-A04.mp3',parts:[['Part 1',6.8],['Part 2',44.4]]},
+ A05:{f:'Audio/T05-A05.mp3',parts:[]},
+ A06:{f:'Audio/T05-A06.mp3',parts:[['Part 1',5.7],['Part 2',41.9]]},
+ A07:{f:'Audio/T05-A07.mp3',parts:[['Part 1',6.1],['Part 2',34.7],['Part 3',83.2]]},
+ A08:{f:'Audio/T05-A08.mp3',parts:[['Part 1',5.9],['Part 2',56.7]]}
+};
+function au(code){
+ const a=AU[code];
+ return `<div class="au"><span class="code">&#9679; T05-${code}</span><audio controls preload="none" src="${a.f}"></audio>`+
+  a.parts.map(p=>`<button data-t="${p[1]}">${p[0]} &#9656;</button>`).join('')+`</div>`;
+}
+const RV=s=>`<span class="rv ans">${s}</span>`;
+const ansBtn=`<div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`;
+const CO='UTK Travel';
+function dlg(rows,cz){
+ return `<div class="dlg${cz?' cz':''}">`+rows.map(([w,t])=>
+  `<div class="who${w==='Customer'?' k':''}">${w.toUpperCase()}</div><div class="ln">${t}</div>`).join('')+`</div>`;
+}
+const D1=[
+ ['Clerk','This tour stops at Wat Pho.'],
+ ['Customer','<b>What is Wat Pho like?</b>'],
+ ['Clerk','It&rsquo;s a <b>famous old temple</b>. It&rsquo;s very <b>peaceful</b> in the morning.'],
+ ['Customer','Is it far from the hotel?'],
+ ['Clerk','No, it&rsquo;s <b>about fifteen minutes by car</b>.'],
+ ['Customer','How long do we stay there?'],
+ ['Clerk','<b>About one hour.</b> That&rsquo;s enough time to see the big Buddha.'],
+ ['Customer','That sounds good.'],
+ ['Clerk','<b>If you like temples, I&rsquo;d also suggest Wat Arun.</b> It&rsquo;s just across the river.'],
+ ['Customer','Then let&rsquo;s do both.']
+];
+const D2=[
+ ['Clerk','You said you like markets and photography. Is that right?'],
+ ['Customer','Yes, that&rsquo;s right.'],
+ ['Clerk','Then <b>I&rsquo;d suggest Chatuchak Market</b> in the morning. It&rsquo;s the biggest market in Bangkok.'],
+ ['Customer','What is it like?'],
+ ['Clerk','It&rsquo;s very <b>busy</b> and very <b>colourful</b>. <b>You can buy</b> almost anything there.'],
+ ['Customer','How long does it take to get there?'],
+ ['Clerk','<b>About thirty minutes by train.</b> We leave at nine o&rsquo;clock.'],
+ ['Customer','And in the afternoon?'],
+ ['Clerk','In the afternoon I&rsquo;d suggest Wat Arun. It&rsquo;s <b>quieter</b>, and it&rsquo;s <b>the best place for photos</b>.'],
+ ['Customer','That sounds perfect.'],
+ ['Clerk','So, the market in the morning and the temple in the afternoon. <b>Does that sound right to you?</b>'],
+ ['Customer','Yes, it does. Thank you.']
+];
+const ADJ=[['famous','many people know it'],['peaceful','calm and quiet'],['busy','many people, a lot going on'],
+ ['crowded','too many people in a small space'],['traditional','in the old Thai style'],['modern','new in style'],
+ ['colourful','full of bright colours'],['green','many trees and plants']];
+// the pairs a learner must not treat as the same word
+const CLASH={busy:'crowded',crowded:'busy',peaceful:'green',green:'peaceful'};
+const PLACES=[
+ ['Lumphini Park','a park','quiet, green','trees and the lake','relax by the lake','about 15 minutes by car'],
+ ['Chatuchak Market','a market','busy, colourful','shopping','buy almost anything','about 30 minutes by train'],
+ ['Wat Arun','a temple','busy, traditional','photos at sunset','take photos from the river','a 10-minute walk from the pier'],
+ ['Jim Thompson House','a museum','quiet, traditional','Thai silk','see how silk is made','about 20 minutes by car']];
+const SHORT=['quiet','busy','green','old'];
+const LONG=['famous','crowded','colourful','traditional'];
+const PAIRS=[['Lumphini Park','Chatuchak Market'],['Wat Arun','Jim Thompson House'],
+ ['the night market','the morning market'],['the Grand Palace','Wat Pho']];
+
+
+// answer table: rows of [prompt, answer]; answer revealed by click or A
+const QA=(rows,w)=>`<table class="qa">`+rows.map(([q,a],i)=>`<tr><td class="n">${i+1}</td><td>${q}</td><td style="width:${w||'40%'}">${RV(a)}</td></tr>`).join('')+`</table>`;
+const QH=t=>`<p class="qh">${t}</p>`;
+const S=[];
+const slide=(k,h)=>S.push({k,h});
+
+slide('TOPIC 05 · WHAT THE DAY IS LIKE|1253205 · ENGLISH CONVERSATION IN SERVICE',`
+ <div class="grow">
+  <h1>Recommending Attractions<br>and Describing Places</h1>
+  <p class="sub">Saying what a place is like, what you can do there, and which one to choose</p>
+  <p class="note" style="margin-top:40px">Student Book pages 1&ndash;14 &nbsp;·&nbsp; Audio T05-A01 &ndash; T05-A08</p>
+ </div>`);
+
+slide('T05 · LEARNING OUTCOMES|PAGE 1',`
+ <h2>By the end of this unit, you can&hellip;</h2>
+ <div class="grow"><ol style="font-size:21px;line-height:1.72;padding-left:34px">
+  <li>name the common kinds of place a tour visits</li>
+  <li>describe a place with two or three useful adjectives</li>
+  <li>answer the question &ldquo;What is it like?&rdquo;</li>
+  <li>say where a place is and how long it takes</li>
+  <li>say what a customer can do there</li>
+  <li>suggest a place for a customer&rsquo;s interest and give a reason</li>
+  <li>compare two places using <i>-er than</i> and <i>more &hellip; than</i></li>
+  <li>recommend a whole day and check that it sounds right</li>
+ </ol></div>`);
+
+slide('T05 · KEY IDEA|PAGE 1',`
+ <h2>A price says what a day <em>costs</em>. A description says whether they <em>want</em> it.</h2>
+ <div class="grow">
+ <div class="cols" style="align-items:stretch;margin-top:10px">
+  ${[['NAME THE KIND','A temple, a market, a park. The customer already half knows what to expect.'],
+     ['DESCRIBE IT','Two adjectives, chosen on purpose, not three that mean the same.'],
+     ['SAY WHAT THEY DO','A place becomes real when they can picture themselves in it.'],
+     ['CHECK IT','&ldquo;Does that sound right to you?&rdquo;']]
+   .map(([t,d],i)=>`<div class="col" style="border:2px solid #000;padding:16px 18px;${i===3?'background:var(--pale)':''}">
+     <p style="font-family:'GSF Semi';font-size:14px;letter-spacing:.18em">${i+1}. ${t}</p>
+     <p style="font-size:18px;line-height:1.45;margin-top:8px">${d}</p></div>`).join('')}
+ </div>
+ <div class="tip"><span class="lb">FROM TOPIC 4 TO TOPIC 5</span>
+  <p>Topic 4 ended with the clerk reading the booking and its <b>total</b> back. Topic 5 keeps the checking habit but softens the words, because a description is an opinion and not a number: <b>&ldquo;Does that sound right to you?&rdquo;</b></p></div>
+ </div>`);
+
+slide('T05 · 5.1 KINDS OF PLACE|PAGE 2',`
+ <h2>5.1&nbsp; Kinds of place</h2>
+ ${au('A01')}
+ <div class="grow"><table class="tight vt"><tr><th style="width:32%">Word</th><th>What it means</th></tr>
+ ${[['a temple','a building where people pray'],['a palace','the house of a king or a queen'],
+    ['a museum','a building where you look at old or beautiful things'],
+    ['a market','a place with many small shops and stalls'],
+    ['a park','a green place with trees, for walking and resting'],
+    ['a viewpoint','a high place where you look out over the city'],
+    ['the old town','the oldest part of a city'],['a river cruise','a trip along the river by boat']]
+  .map(([w,d])=>`<tr><td><b>${w}</b></td><td>${d}</td></tr>`).join('')}
+ </table></div>
+ <div class="tip"><span class="lb">WATCH OUT</span>
+  <p>Use <b>the</b> when there is only one: <b>the</b> old town, <b>the</b> Grand Palace. Use <b>a</b> when you mean one of many: <b>a</b> temple, <b>a</b> market.</p></div>`);
+
+slide('T05 · 5.1B · 5.1C|PAGE 2',`
+ <h2>5.1B&nbsp; Match &nbsp;·&nbsp; 5.1C&nbsp; What kind of place is it?</h2>
+ <div class="grow"><div class="cols">
+  <div class="col">${QH('5.1B &nbsp; WORD AND MEANING')}
+   ${QA([['a temple','b'],['a museum','d'],['a market','f'],['a park','a'],['a viewpoint','c'],['a river cruise','e']],'20%')}</div>
+  <div class="col">${QH('5.1C &nbsp; WRITE THE WORD')}
+   ${QA([['Lumphini Park','a park'],['Jim Thompson House','a museum'],['Chatuchak Market','a market'],['Wat Arun','a temple']],'40%')}
+   <p class="note" style="margin-top:10px">Say it with the article: <i>It&rsquo;s <b>a</b> park.</i></p></div>
+ </div></div>${ansBtn}`);
+
+slide('T05 · 5.2 TWO ADJECTIVES|PAGE 3',`
+ <h2>5.2&nbsp; Pick two adjectives <span class="note" style="font-size:19px">&mdash; they must not mean the same thing</span></h2>
+ ${au('A02')}
+ <div class="grow">
+  <div id="adjs"></div>
+  <div id="aout">&nbsp;</div>
+ </div>
+ <div class="trow"><button class="btn sm ghost" onclick="adjClear()">Clear</button></div>`);
+
+slide('T05 · 5.2 BUSY OR CROWDED?|PAGE 3',`
+ <h2>5.2&nbsp; <em>Busy</em> sells the place. <em>Crowded</em> warns about it.</h2>
+ <div class="grow"><div class="cols" style="align-items:stretch">
+  <div class="col" style="border:2px solid #000;padding:20px 24px">
+   <p style="font-family:'GSF Semi';font-size:14px;letter-spacing:.18em">BUSY</p>
+   <p style="font-size:20px;line-height:1.5;margin-top:10px">A lot is going on. People came because it is good.</p>
+   <p style="font-size:21px;margin-top:16px"><i>&ldquo;It&rsquo;s busy, but it&rsquo;s very beautiful.&rdquo;</i></p></div>
+  <div class="col" style="border:2px solid #000;padding:20px 24px;background:var(--pale)">
+   <p style="font-family:'GSF Semi';font-size:14px;letter-spacing:.18em">CROWDED</p>
+   <p style="font-size:20px;line-height:1.5;margin-top:10px">Too many people in too small a space. Nobody enjoys it.</p>
+   <p style="font-size:21px;margin-top:16px"><i>&ldquo;It gets crowded in the afternoon.&rdquo;</i></p></div>
+ </div>
+ <div class="tip"><span class="lb">AT THE DESK</span>
+  <p>Say <b>crowded</b> only when you mean it, and say it about a <b>time</b>, not about the place: <i>it gets crowded in the afternoon</i>, so come in the morning. That turns a warning into advice.</p></div>
+ </div>`);
+
+slide('T05 · 5.2C LISTEN AND TICK|PAGE 3',`
+ <h2>5.2C&nbsp; Listen and tick the adjective you hear</h2>
+ <p class="lead note">Play T05-A02, Part 2.</p>
+ <div class="grow"><table>
+  <tr><th style="width:52px"></th><th>Option A</th><th>Option B</th><th style="width:24%">You hear</th></tr>
+  ${[['peaceful','crowded','peaceful'],['crowded','peaceful','crowded'],['traditional','modern','traditional'],['colourful','green','colourful']]
+   .map(([a,b,c],i)=>`<tr><td>${i+1}</td><td>${a}</td><td>${b}</td><td>${RV(c)}</td></tr>`).join('')}
+ </table>
+ <p class="note" style="margin-top:12px">5.2B is open. Two adjectives that do not mean the same thing. For example: a temple early in the morning &rarr; peaceful, traditional.</p>
+ ${au('A02')}</div>${ansBtn}`);
+
+slide('T05 · 5.3 WHAT IS IT LIKE?|PAGE 4',`
+ <h2>5.3&nbsp; Model Dialogue 1 &mdash; the question every customer asks<button class="vbtn" onclick="playVid(&#39;Video/T05_D1_Describing_a_Place.mp4&#39;)">&#9654; Video</button></h2>
+ <div class="grow">${dlg(D1)}</div>
+ ${au('A03')}`);
+
+slide('T05 · 5.3 THE ANSWER FRAME|PAGE 4',`
+ <h2>5.3&nbsp; Answering &ldquo;What is it like?&rdquo;</h2>
+ <div class="grow">
+ <table><tr><th style="width:34%">Step</th><th>Example</th></tr>
+ ${[['1. What kind of place','It&rsquo;s a famous old temple.'],
+    ['2. One or two adjectives','It&rsquo;s very peaceful in the morning.'],
+    ['3. One thing they can do','You can see the big Buddha.']]
+  .map(([a,b])=>`<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join('')}
+ </table>
+ <div class="tip"><span class="lb">WATCH OUT</span>
+  <p><b>What is it like?</b> is not asking whether you like it. Never answer <i>I like it</i>. Answer with the kind of place, then the adjectives.</p></div>
+ <table class="tight vt" style="margin-top:20px"><tr><th style="width:9%">#</th><th>Question</th><th style="width:32%">From the dialogue</th></tr>
+ ${[['What kind of place is Wat Pho?','a famous old temple'],
+    ['How far is it from the hotel?','about 15 minutes by car'],
+    ['How long do they stay?','about one hour'],
+    ['Which second place does the clerk suggest?','Wat Arun']]
+  .map(([q,a],i)=>`<tr><td>${i+1}</td><td>${q}</td><td>${RV(a)}</td></tr>`).join('')}
+ </table>
+ </div>${ansBtn}`);
+
+slide('T05 · 5.4 WHERE AND HOW LONG|PAGE 5',`
+ <h2>5.4&nbsp; Where it is and how long it takes</h2>
+ ${au('A04')}
+ <div class="grow"><table class="tight"><tr><th style="width:36%">Question</th><th>Answer</th></tr>
+ ${[['Where is it?','It&rsquo;s in the old town. &nbsp;·&nbsp; It&rsquo;s very close to the river.'],
+    ['How far is it?','It&rsquo;s about fifteen minutes <b>by</b> car.'],
+    ['How do we get there?','It&rsquo;s a ten-minute walk <b>from</b> the pier.'],
+    ['How long does it take to see?','It takes about one hour.'],
+    ['How long do we stay?','We stay there <b>for</b> about forty minutes.']]
+  .map(([q,a])=>`<tr><td><b>${q}</b></td><td>${a}</td></tr>`).join('')}
+ </table>
+ <div class="tip"><span class="lb">THREE WORDS TO KEEP</span>
+  <p><b>by</b> car &nbsp;·&nbsp; <b>from</b> the hotel &nbsp;·&nbsp; <b>for</b> one hour. And write <b>a ten-minute walk</b> &mdash; hyphen, and no <i>-s</i> on <i>minute</i>.</p></div>
+ </div>`);
+
+slide('T05 · 5.4B · 5.4C|PAGE 5',`
+ <h2>5.4B&nbsp; by, from or for? &nbsp;·&nbsp; 5.4C&nbsp; Listen and write</h2>
+ <div class="grow">
+ ${QH('5.4B')}
+ <div style="font-size:22px;line-height:1.9;margin-bottom:18px">
+  <div>1 It&rsquo;s about twenty minutes ${RV('by')} car.</div>
+  <div>2 It&rsquo;s a five-minute walk ${RV('from')} the hotel.</div>
+  <div>3 We stay there ${RV('for')} about one hour.</div>
+ </div>
+ ${QH('5.4C &nbsp; PLAY T05-A04, PART 2')}
+ ${QA([['The museum &hellip;','about 20 minutes by car'],['From the hotel &hellip;','a 5-minute walk'],['We stay there &hellip;','about 1 hour'],['To see it &hellip;','about half an hour']],'44%')}
+ ${au('A04')}</div>${ansBtn}`);
+
+slide('T05 · THE FOUR PLACES|PAGE 6',`
+ <h2>The four places <span class="note" style="font-size:19px">&mdash; click one to build its card</span></h2>
+ <div class="grow"><div id="pbwrap">
+  <div id="pbpick"></div>
+  <div id="pbout"></div>
+ </div></div>
+ <p class="note" style="margin-top:10px">These four come back on page 6, page 9 and in the role play on page 12. The times are written for teaching, not taken from a timetable.</p>`);
+
+slide('T05 · PRACTICE A|PAGE 6',`
+ <h2>Exercise 5B&nbsp; Listen. Which place is the clerk describing?</h2>
+ ${au('A05')}
+ <div class="grow"><table><tr><th style="width:9%">#</th><th>What you hear</th><th style="width:30%">Place</th></tr>
+ ${[['quiet and green, and you can walk by the lake','Lumphini Park'],
+    ['very busy, and you can buy almost anything','Chatuchak Market'],
+    ['a temple by the river, best for photos at sunset','Wat Arun'],
+    ['a quiet old house, famous for Thai silk','Jim Thompson House']]
+  .map(([q,a],i)=>`<tr><td>${i+1}</td><td style="font-size:19px">${q}</td><td>${RV(a)}</td></tr>`).join('')}
+ </table></div>${ansBtn}`);
+
+slide('T05 · 5A · 5C|PAGE 6',`
+ <h2>Practice A &mdash; 5A&nbsp; Which place? &nbsp;·&nbsp; 5C&nbsp; One full sentence</h2>
+ <div class="grow"><div class="cols">
+  <div class="col" style="flex:.85">${QH('5A &nbsp; FROM THE TABLE')}
+   ${QA([['a market, busy','Chatuchak Market'],['quiet, Thai silk','Jim Thompson House'],['a temple, photos at sunset','Wat Arun'],['a park, trees and the lake','Lumphini Park']],'50%')}</div>
+  <div class="col" style="flex:1.3">${QH('5C &nbsp; ANSWER THE CUSTOMER')}
+   <div style="font-size:19px;line-height:1.55">
+    <p>1 &ldquo;What is Lumphini Park like?&rdquo;<br>${RV('It&rsquo;s a quiet park. It&rsquo;s famous for the trees and the lake.')}</p>
+    <p style="margin-top:10px">2 &ldquo;What is Jim Thompson House famous for?&rdquo;<br>${RV('It&rsquo;s famous for Thai silk.')}</p>
+    <p style="margin-top:10px">3 &ldquo;Which one would you suggest for photographs?&rdquo;<br>${RV('I&rsquo;d suggest Wat Arun. It&rsquo;s the best place for photos at sunset.')}</p>
+   </div></div>
+ </div></div>${ansBtn}`);
+
+slide('T05 · 5.5 WHAT YOU CAN DO|PAGE 7',`
+ <h2>5.5&nbsp; What you can do there</h2>
+ ${au('A06')}
+ <div class="grow">
+ <div class="items" style="font-size:22px;gap:14px 50px">
+ ${['You can <b>see</b> the big Buddha.','You can <b>try</b> the street food.',
+    'You can <b>walk</b> along the river.','You can <b>take</b> photos from the viewpoint.',
+    'You can <b>buy</b> souvenirs in the market.','You can <b>relax</b> in the garden.']
+  .map((t,i)=>`<div><span class="n">${i+1}</span>${t}</div>`).join('')}
+ </div>
+ <div class="tip" style="margin-top:28px"><span class="lb">WATCH OUT</span>
+  <p><b>Can</b> takes the plain verb with no <i>to</i>: <i>You <b>can see</b> the big Buddha.</i> Not <i>can to see</i> and not <i>can seeing</i>.</p></div>
+ <p class="lead" style="margin-top:20px">A customer does not buy a building. They buy an hour of their own day. Say what they will be <b>doing</b> in it.</p>
+ </div>`);
+
+slide('T05 · 5.5B · 5.5C|PAGE 7',`
+ <h2>5.5B&nbsp; Match &nbsp;·&nbsp; 5.5C&nbsp; Listen and tick what you can do</h2>
+ <div class="grow"><div class="cols">
+  <div class="col">${QH('5.5B &nbsp; PLACE AND ACTIVITY')}
+   ${QA([['the temple','c &nbsp;see the big Buddha'],['the market','a &nbsp;try the street food'],['the pier','d &nbsp;walk along the river'],['the park','b &nbsp;relax in the garden']],'58%')}</div>
+  <div class="col">${QH('5.5C &nbsp; PLAY T05-A06, PART 2')}
+   <table class="qa">${[['see the big Buddha','buy souvenirs','see the big Buddha'],['try the street food','take photos','try the street food'],
+     ['walk along the river','see the big Buddha','walk along the river'],['relax in the garden','try the street food','relax in the garden']]
+    .map(([a,b,c],i)=>`<tr><td class="n">${i+1}</td><td style="font-size:17px">${a} &nbsp;/&nbsp; ${b}</td><td style="width:42%">${RV(c)}</td></tr>`).join('')}</table>
+   ${au('A06')}</div>
+ </div></div>${ansBtn}`);
+
+slide('T05 · 5.6 SUGGESTING A PLACE|PAGE 8',`
+ <h2>5.6&nbsp; Suggesting a place</h2>
+ ${au('A07')}
+ <div class="grow"><table class="tight"><tr><th style="width:38%">Pattern</th><th>Example</th></tr>
+ ${[['If you like &hellip;, I&rsquo;d suggest &hellip;','If you like temples, I&rsquo;d suggest Wat Arun.'],
+    ['If you are interested in &hellip;','If you are interested in art, the museum is a good choice.'],
+    ['It&rsquo;s a good place for &hellip;','It&rsquo;s a good place for photos.'],
+    ['It&rsquo;s popular with &hellip;','It&rsquo;s popular with families.']]
+  .map(([p,e])=>`<tr><td><b>${p}</b></td><td>${e}</td></tr>`).join('')}
+ </table>
+ <div class="tip"><span class="lb">SUGGEST OR RECOMMEND?</span>
+  <p>Topic 4 used <b>I&rsquo;d recommend</b> for a tour you are selling. <b>I&rsquo;d suggest</b> is softer and fits a place. Both need a <b>reason</b>. Name the interest first, and the suggestion stops sounding like a guess.</p></div>
+ </div>`);
+
+slide('T05 · 5.6C WHICH PLACE?|PAGE 8',`
+ <h2>5.6C&nbsp; Listen and tick the place the clerk suggests</h2>
+ <p class="lead note">Play T05-A07, Part 2.</p>
+ <div class="grow"><table>
+  <tr><th style="width:52px"></th><th>Option A</th><th>Option B</th><th style="width:30%">Suggests</th></tr>
+  ${[['the Grand Palace','Chatuchak Market','the Grand Palace'],['Lumphini Park','the night market','Lumphini Park'],
+     ['the river cruise','the museum','the river cruise'],['Jim Thompson House','the flower market','Jim Thompson House']]
+   .map(([a,b,c],i)=>`<tr><td>${i+1}</td><td>${a}</td><td>${b}</td><td>${RV(c)}</td></tr>`).join('')}
+ </table>
+ <p class="note" style="margin-top:12px">5.6B is open. Each answer needs a place and a reason: <i>If you like photography, I&rsquo;d suggest Wat Arun. It&rsquo;s the best place for photos at sunset.</i></p>
+ ${au('A07')}</div>${ansBtn}`);
+
+slide('T05 · 5.7 COMPARING|PAGE 9',`
+ <h2>5.7&nbsp; Build a comparison <span class="note" style="font-size:19px">&mdash; pick an adjective and two places</span></h2>
+ <div class="grow">
+  <div id="cmp"></div>
+  <div id="cout2">&nbsp;</div>
+ </div>
+ <div class="trow"><button class="btn sm ghost" onclick="cmpClear()">Clear</button></div>`);
+
+slide('T05 · 5.7 THE RULE|PAGE 9',`
+ <h2>5.7&nbsp; Short word takes <em>-er</em>. Long word takes <em>more</em>. Never both.</h2>
+ <div class="grow">
+ <table><tr><th style="width:30%">Adjective</th><th style="width:28%">Comparative</th><th>Example</th></tr>
+ ${[['short: quiet, busy, green','quiet<b>er</b>, bus<b>ier</b>','Lumphini Park is quieter than Chatuchak Market.'],
+    ['long: famous, crowded, colourful','<b>more</b> famous, <b>more</b> crowded','The Grand Palace is more famous than Wat Pho.'],
+    ['the one above all others','<b>the best</b> &hellip; for &hellip;','Wat Arun is the best place for photos at sunset.']]
+  .map(([a,b,c])=>`<tr><td>${a}</td><td>${b}</td><td style="font-size:19px">${c}</td></tr>`).join('')}
+ </table>
+ <div class="cols" style="margin-top:24px">
+  <div class="col"><p style="font-family:'GSF Semi';font-size:13px;letter-spacing:.18em;margin-bottom:10px">WRONG</p>
+   <p style="font-size:22px;line-height:1.8"><s>more quieter</s><br><s>famouser</s><br><s>busier <b>then</b> the market</s></p></div>
+  <div class="col"><p style="font-family:'GSF Semi';font-size:13px;letter-spacing:.18em;margin-bottom:10px">RIGHT</p>
+   <p style="font-size:22px;line-height:1.8">quieter<br>more famous<br>busier <b>than</b> the market</p></div>
+ </div>
+ <p class="note" style="margin-top:18px"><b>busy &rarr; busier.</b> The <i>y</i> becomes <i>i</i>. That is a spelling rule, not an exception.</p>
+ </div>`);
+
+slide('T05 · 5.7A · 5.7B|PAGE 9',`
+ <h2>5.7A&nbsp; Write the comparative &nbsp;·&nbsp; 5.7B&nbsp; Right or wrong?</h2>
+ <div class="grow">
+ ${QH('5.7A')}
+ <div class="items" style="grid-template-columns:repeat(4,1fr);font-size:22px;margin-bottom:20px">
+  ${[['quiet','quieter'],['busy','busier'],['famous','more famous'],['crowded','more crowded']]
+   .map(([a,b],i)=>`<div><span class="n">${i+1}</span>${a}<br>${RV(b)}</div>`).join('')}
+ </div>
+ ${QH('5.7B &nbsp; PLAY T05-A07, PART 3')}
+ <table class="qa">
+  ${[['Lumphini Park is quieter than Chatuchak Market.','Right','&mdash;'],
+     ['Chatuchak Market is famous for Thai silk.','Wrong','it is famous for shopping'],
+     ['Wat Arun is the best place for photos at sunset.','Right','&mdash;'],
+     ['Jim Thompson House is busier than Chatuchak Market.','Wrong','Jim Thompson House is quiet']]
+   .map(([s,v,w],i)=>`<tr><td class="n">${i+1}</td><td>${s}</td><td style="width:12%">${RV(v)}</td><td style="width:30%" class="note">${w==='&mdash;'?w:RV(w)}</td></tr>`).join('')}
+ </table>
+ ${au('A07')}</div>${ansBtn}`);
+
+slide('T05 · 5.8 THE WHOLE RECOMMENDATION|PAGE 10',`
+ <h2>5.8&nbsp; Model Dialogue 2 &mdash; a whole day, built around one interest<button class="vbtn" onclick="playVid(&#39;Video/T05_D2_The_Whole_Recommendation.mp4&#39;)">&#9654; Video</button></h2>
+ <div class="grow" style="justify-content:flex-start">${dlg(D2,1)}</div>
+ ${au('A08')}`);
+
+slide('T05 · 5.8 THE DAY PLAN|PAGE 10',`
+ <h2>5.8B&nbsp; Complete the day plan</h2>
+ ${au('A08')}
+ <div class="grow"><table class="tight vt"><tr><th style="width:34%">Day plan</th><th>From the dialogue</th></tr>
+ ${[['Morning','Chatuchak Market'],['What it is like','very busy and very colourful'],
+    ['Getting there','about thirty minutes by train'],['Departure','nine o&rsquo;clock'],
+    ['Afternoon','Wat Arun'],['Why','quieter, and the best place for photos']]
+  .map(([k,v])=>`<tr><td><b>${k}</b></td><td>${RV(v)}</td></tr>`).join('')}
+ </table>
+ <div class="tip"><span class="lb">THE CLOSING LINE</span>
+  <p>&ldquo;So, the market in the morning and the temple in the afternoon. <b>Does that sound right to you?</b>&rdquo; &mdash; name both halves of the day, then ask.</p></div>
+ </div>${ansBtn}`);
+
+slide('T05 · PRACTICE B|PAGE 11',`
+ <h2>Practice B &mdash; check together</h2>
+ <div class="grow"><div class="cols">
+  <div class="col">${QH('5D &nbsp; COMPLETE THE CLERK&rsquo;S LINES')}
+   <div style="font-size:19px;line-height:1.85">
+    <div>1 It&rsquo;s a famous old temple. It&rsquo;s very ${RV('peaceful')} in the morning.</div>
+    <div>2 You ${RV('can')} try the street food there.</div>
+    <div>3 If you ${RV('like')} temples, I&rsquo;d suggest Wat Arun.</div>
+    <div>4 It&rsquo;s a good place ${RV('for')} photos.</div>
+    <div>5 Lumphini Park is ${RV('quieter')} than Chatuchak Market.</div>
+    <div>6 Does that ${RV('sound')} right to you?</div>
+   </div></div>
+  <div class="col">${QH('5E &nbsp; PUT IN ORDER, 1 TO 5')}
+   ${QA([['&ldquo;It&rsquo;s very busy and very colourful.&rdquo;','3'],['&ldquo;You said you like markets. Is that right?&rdquo;','1'],
+         ['&ldquo;Does that sound right to you?&rdquo;','5'],['&ldquo;Then I&rsquo;d suggest Chatuchak Market &hellip;&rdquo;','2'],
+         ['&ldquo;It&rsquo;s about thirty minutes by train.&rdquo;','4']],'12%')}
+   <p class="qh" style="margin-top:14px">5F &nbsp; CORRECT THE COMPARISON</p>
+   <div style="font-size:18px;line-height:1.7">
+    <div>1 ${RV('The park is quieter than the market.')}</div>
+    <div>2 ${RV('Wat Arun is more famous than Wat Pho.')}</div>
+    <div>3 ${RV('The night market is busier than the day market.')}</div>
+   </div></div>
+ </div></div>${ansBtn}`);
+
+slide('T05 · ROLE PLAY 5|PAGE 12',`
+ <h2>Role Play 5 &mdash; describe, suggest, compare, check</h2>
+ <div class="grow">
+ <div id="clock" style="font-size:80px;margin:0 0 10px">04:00</div>
+ <div class="trow" style="margin-bottom:18px">
+  <button class="btn sm ghost" onclick="setClock(180)">3 min</button>
+  <button class="btn sm ghost" onclick="setClock(240)">4 min</button>
+  <button class="btn sm ghost" onclick="setClock(300)">5 min</button>
+  <button class="btn" id="go" onclick="startStop()">Start</button>
+ </div>
+ <div class="rcs">
+  <div class="rc tt"><h3>STUDENT A &nbsp;·&nbsp; TRAVEL CLERK</h3><ul>
+   <li>Ask what the customer <b>enjoys</b>.</li>
+   <li><b>Suggest</b> one place for the morning, one for the afternoon.</li>
+   <li>For each: <b>what it is like</b> and <b>what they can do</b>.</li>
+   <li>Say <b>how long</b> it takes to get there.</li>
+   <li><b>Compare</b> the two in one sentence.</li>
+   <li>Read the day back and ask <b>&ldquo;Does that sound right to you?&rdquo;</b></li></ul></div>
+  <div class="rc tt"><h3>STUDENT B &nbsp;·&nbsp; CUSTOMER</h3><ul>
+   <li>You are <b>Tom Hale</b>. You have <b>one free day</b>.</li>
+   <li>You enjoy <b>photography</b> and <b>good food</b>.</li>
+   <li>You do not like <b>crowded</b> places in the afternoon.</li>
+   <li>Ask <b>&ldquo;What is it like?&rdquo;</b> about each place.</li>
+   <li>Ask <b>which one is quieter</b>.</li>
+   <li>Agree only when the <b>whole day</b> has been read back.</li></ul></div>
+ </div>
+ <p class="note" style="margin-top:16px">Student B dislikes crowded afternoons, so the market belongs in the <b>morning</b>. A strong pair notices this without being told.</p>
+ </div>`);
+
+slide('T05 · REVIEW|PAGE 13',`
+ <h2>Review</h2>
+ <div class="grow"><div class="cols">
+  <div class="col">
+   <p style="font-family:'GSF Semi';font-size:13px;letter-spacing:.18em;margin-bottom:12px">WHICH PLACE WOULD YOU SUGGEST?</p>
+   <table class="tight"><tr><th>The customer</th><th style="width:40%">Place</th></tr>
+   ${[['likes shopping','Chatuchak Market'],['wants somewhere quiet','Lumphini Park'],
+      ['likes photography','Wat Arun'],['is interested in Thai silk','Jim Thompson House']]
+    .map(([c,p])=>`<tr><td style="font-size:19px">${c}</td><td>${RV(p)}</td></tr>`).join('')}
+   </table>
+  </div>
+  <div class="col">
+   <p style="font-family:'GSF Semi';font-size:13px;letter-spacing:.18em;margin-bottom:12px">COMPLETE THE LINE</p>
+   <table class="tight"><tr><th>Line</th><th style="width:32%">Word</th></tr>
+   ${[['It takes about one hour ____ see.','to'],
+      ['You ____ take photos from the viewpoint.','can'],
+      ['The night market is ____ than the morning market.','busier'],
+      ['If you are ____ in Thai silk&hellip;','interested']]
+    .map(([l,a])=>`<tr><td style="font-size:18px">${l}</td><td>${RV(a)}</td></tr>`).join('')}
+   </table>
+   <div class="tip" style="margin-top:18px"><span class="lb">CARRY FORWARD</span>
+    <p>Kind of place, then two adjectives, then one thing they can do. Three short sentences answer almost any question a customer asks about a place.</p></div>
+  </div>
+ </div></div>${ansBtn}`);
+
+slide('T05 · WEEKLY EXIT EXAM|PAGE 14',`
+ <h2>Weekly Exit Exam &middot; WE05 &mdash; one point per level</h2>
+ <div class="grow"><table class="tight"><tr><th style="width:14%">Level</th><th style="width:38%">Task</th><th>Say</th></tr>
+ ${[['1 Phrase','Name a place and say what kind of place it is.','&ldquo;Wat Arun. It&rsquo;s a temple.&rdquo;'],
+    ['2 Describe','Describe that place with two adjectives.','&ldquo;It&rsquo;s famous and it&rsquo;s very busy at sunset.&rdquo;'],
+    ['3 Suggest','Suggest a place for one interest, and give a reason.','&ldquo;If you like photos, I&rsquo;d suggest Wat Arun, because&hellip;&rdquo;'],
+    ['4 Exchange','Recommend a morning place and an afternoon place, then check.','&ldquo;In the morning&hellip; In the afternoon&hellip; Does that sound right to you?&rdquo;']]
+  .map(([l,t,s])=>`<tr><td><b>${l}</b></td><td style="font-size:19px">${t}</td><td style="font-size:19px">${s}</td></tr>`).join('')}
+ </table>
+ <p class="note" style="margin-top:14px">Level 2: two adjectives that mean the same thing count as one. Say so before you start. Level 4: the reason for each place is what separates a 1 from a 0.</p>
+ <p class="lead" style="margin-top:16px">Carry forward: <b>name the kind, describe it, say what they can do, check it.</b></p>
+ </div>`);
+
+// Teacher info for each slide, keyed by the left side of the kicker.
+const INFO = {
+'TOPIC 05 · WHAT THE DAY IS LIKE': `
+<h4>Purpose</h4><p>Opening slide. Students have Student Book pages 1–14.</p>
+<h4>15 December</h4><p>Topics 4 and 5 share this one session. Aim for about 2 hours per topic. If time runs short, set Practice A and Practice B as homework. Do not drop 5.7: the role play needs the comparison. Both Weekly Exit Exams (WE04 and WE05) fall in this session.</p>
+<h4>Time</h4><p>about 2 minutes</p>`,
+
+'T05 · LEARNING OUTCOMES': `
+<h4>Purpose</h4><p>What students will be able to do by the end of Topic 5. They tick these again in 5I (page 13).</p>
+<h4>What to do</h4><ol><li>Read them together.</li><li>Link to Topic 4: there the clerk sold a tour. Here the clerk describes a place and plans a free day.</li></ol>`,
+
+'T05 · KEY IDEA': `
+<h4>Purpose</h4><p>The answer to “What is it like?”: kind of place, then adjectives, then what you can do.</p>
+<h4>What to do</h4><ol><li>Read the slide.</li><li>Ask: “What is Siam Paragon like?” Take two or three answers. Push for the kind of place first.</li></ol>
+<h4>Time</h4><p>Opener total about 8 minutes</p>`,
+
+'T05 · 5.1 KINDS OF PLACE': `
+<h4>Purpose</h4><p>Exercise 5.1A (page 2): six kinds of place.</p>
+<h4>What to do</h4><ol><li>Play <b>T05-A01</b>. Students repeat each word with its article: <i>a temple</i>.</li>
+<li>Students do 5.1B and 5.1C on their own. Answers are on the next slide.</li></ol>
+<h4>Time</h4><p>5.1 takes about 15 minutes in total</p>`,
+
+'T05 · 5.1B · 5.1C': `
+<h4>Purpose</h4><p>Check answers for 5.1B and 5.1C (page 2).</p>
+<h4>What to do</h4><ol><li>Click each grey box, or press <b>A</b> to show all.</li><li>For 5.1C, students say the full sentence: <i>Lumphini Park is a park.</i></li></ol>
+<h4>Answers</h4><p>5.1B: 1b · 2d · 3f · 4a · 5c · 6e<br>5.1C: a park · a museum · a market · a temple</p>`,
+
+'T05 · 5.2 TWO ADJECTIVES': `
+<h4>Purpose</h4><p>5.2A and 5.2B (page 3): pick two adjectives that do not mean the same thing.</p>
+<h4>What to do</h4><ol><li>Play <b>T05-A02 Part 1</b>. Students repeat the adjectives.</li>
+<li>Click two adjectives on the slide. The slide says if the pair works.</li>
+<li>Students do 5.2B in pairs. It is open: any sensible pair is accepted.</li></ol>
+<h4>Watch for</h4><p>“busy and crowded” or “quiet and peaceful” say the same thing twice.</p>`,
+
+'T05 · 5.2 BUSY OR CROWDED?': `
+<h4>Purpose</h4><p>The Watch Out box on page 3: busy can be good, crowded is never good.</p>
+<h4>What to do</h4><ol><li>Read the two columns.</li><li>Ask: “Would you tell a customer the temple is crowded?” (only if you mean it as a warning)</li></ol>`,
+
+'T05 · 5.2C LISTEN AND TICK': `
+<h4>Purpose</h4><p>5.2C (page 3): listening for the adjective.</p>
+<h4>What to do</h4><ol><li>Press <b>Part 2 ▸</b> on the audio bar. Students tick.</li><li>Play once more, then reveal.</li></ol>
+<h4>Answers</h4><p>1 peaceful · 2 crowded · 3 traditional · 4 colourful</p>`,
+
+'T05 · 5.3 WHAT IS IT LIKE?': `
+<h4>Purpose</h4><p>Model Dialogue 1, 5.3A and 5.3B (page 4).</p>
+<h4>What to do</h4><ol><li>Press <b>Part 1 ▸</b>: students listen with books open.</li>
+<li>Press <b>Part 2 ▸</b>: clerk's lines with pauses. Students repeat.</li>
+<li>Pairs read the dialogue twice and swap roles (5.3B).</li><li>Press <b>&#9654; Video</b> next to the title to play the clip (D1 Describing a Place). Esc closes it.</li></ol>`,
+
+'T05 · 5.3 THE ANSWER FRAME': `
+<h4>Purpose</h4><p>The three-step answer, and 5.3C answers (page 4).</p>
+<h4>What to do</h4><ol><li>Read the three steps.</li><li>Students answer 5.3C from the dialogue, then reveal.</li></ol>
+<h4>Answers</h4><p>a famous old temple · about fifteen minutes by car · about one hour · Wat Arun</p>
+<h4>Watch for</h4><p>“What is it like?” does not mean “Do you like it?”.</p>`,
+
+'T05 · 5.4 WHERE AND HOW LONG': `
+<h4>Purpose</h4><p>5.4A (page 5): where it is and how long it takes.</p>
+<h4>What to do</h4><ol><li>Press <b>Part 1 ▸</b> on T05-A04. Students repeat.</li><li>Drill the three small words: by car, from the hotel, for one hour.</li>
+<li>Students do 5.4B. Then play <b>Part 2</b> for 5.4C. Answers are on the next slide.</li></ol>
+<h4>Time</h4><p>5.4 takes about 15 minutes in total</p>`,
+
+'T05 · 5.4B · 5.4C': `
+<h4>Purpose</h4><p>Check answers for 5.4B and 5.4C (page 5).</p>
+<h4>What to do</h4><ol><li>Reveal 5.4B first. Then play <b>Part 2</b> again and reveal 5.4C.</li></ol>
+<h4>Answers</h4><p>5.4B: by · from · for<br>5.4C: about 20 minutes by car · a 5-minute walk · about 1 hour · about half an hour</p>
+<h4>Watch for</h4><p>a five-minute walk: hyphen, and no -s on minute.</p>`,
+
+'T05 · THE FOUR PLACES': `
+<h4>Purpose</h4><p>The Practice A table (page 6). These four places come back on page 9 and in the role play.</p>
+<h4>What to do</h4><ol><li>Click each place to build its card.</li><li>Ask one student per place: “What is it like?”</li></ol>`,
+
+'T05 · PRACTICE A': `
+<h4>Purpose</h4><p>Exercise 5B (page 6): which place is the clerk describing?</p>
+<h4>What to do</h4><ol><li>Play <b>T05-A05</b>. Students tick one place per line.</li><li>Reveal the answers.</li></ol>
+<h4>Answers</h4><p>1 Lumphini Park · 2 Chatuchak Market · 3 Wat Arun · 4 Jim Thompson House</p>
+<h4>Short of time</h4><p>Set Practice A as homework.</p>`,
+
+'T05 · 5A · 5C': `
+<h4>Purpose</h4><p>Check answers for 5A and 5C (page 6).</p>
+<h4>What to do</h4><ol><li>Reveal 5A.</li><li>For 5C, take two student answers aloud before revealing the sample.</li></ol>
+<h4>Answers</h4><p>5A: Chatuchak Market · Jim Thompson House · Wat Arun · Lumphini Park<br>5C: any full sentence that matches the table is accepted.</p>`,
+
+'T05 · 5.5 WHAT YOU CAN DO': `
+<h4>Purpose</h4><p>5.5A (page 7): You can + plain verb.</p>
+<h4>What to do</h4><ol><li>Press <b>Part 1 ▸</b> on T05-A06. Students repeat.</li><li>Students do 5.5B. Then play <b>Part 2</b> for 5.5C.</li></ol>
+<h4>Watch for</h4><p>“can to see” and “can seeing” are both wrong.</p>`,
+
+'T05 · 5.5B · 5.5C': `
+<h4>Purpose</h4><p>Check answers for 5.5B and 5.5C (page 7).</p>
+<h4>Answers</h4><p>5.5B: 1c · 2a · 3d · 4b<br>5.5C: see the big Buddha · try the street food · walk along the river · relax in the garden</p>`,
+
+'T05 · 5.6 SUGGESTING A PLACE': `
+<h4>Purpose</h4><p>5.6A (page 8): four patterns for suggesting a place.</p>
+<h4>What to do</h4><ol><li>Press <b>Part 1 ▸</b> on T05-A07. Students repeat.</li><li>Students do 5.6B in pairs. It is open: each answer needs a place and a reason.</li>
+<li>Play <b>Part 2</b> for 5.6C. Answers are on the next slide.</li></ol>`,
+
+'T05 · 5.6C WHICH PLACE?': `
+<h4>Purpose</h4><p>5.6C answers (page 8), plus a model for 5.6B.</p>
+<h4>Answers</h4><p>1 the Grand Palace · 2 Lumphini Park · 3 the river cruise · 4 Jim Thompson House</p>`,
+
+'T05 · 5.7 COMPARING': `
+<h4>Purpose</h4><p>Build a comparison (page 9). Pick an adjective and two places.</p>
+<h4>What to do</h4><ol><li>Click an adjective, then two places. The slide builds the sentence.</li><li>Students say it aloud. Check “than”, not “then”.</li></ol>
+<h4>Do not drop</h4><p>Keep 5.7 even on 15 December. The role play and WE05 Level 4 need it.</p>`,
+
+'T05 · 5.7 THE RULE': `
+<h4>Purpose</h4><p>The rule: short word takes -er, long word takes more.</p>
+<h4>What to do</h4><ol><li>Read the rule.</li><li>Students do 5.7A, then 5.7B with <b>Part 3</b> of T05-A07. Answers are on the next slide.</li></ol>
+<h4>Watch for</h4><p>“more quieter” and “famouser” are both wrong.</p>`,
+
+'T05 · 5.7A · 5.7B': `
+<h4>Purpose</h4><p>Check answers for 5.7A and 5.7B (page 9).</p>
+<h4>Answers</h4><p>5.7A: quieter · busier · more famous · more crowded<br>5.7B: Right · Wrong (famous for shopping) · Right · Wrong (Jim Thompson House is quiet)</p>`,
+
+'T05 · 5.8 THE WHOLE RECOMMENDATION': `
+<h4>Purpose</h4><p>Model Dialogue 2, 5.8A (page 10): the whole day plan.</p>
+<h4>What to do</h4><ol><li>Press <b>Part 1 ▸</b> on T05-A08: listen.</li><li>Press <b>Part 2 ▸</b>: repeat the clerk's lines.</li><li>Press <b>&#9654; Video</b> next to the title to play the clip (D2 The Whole Recommendation). Esc closes it.</li></ol>`,
+
+'T05 · 5.8 THE DAY PLAN': `
+<h4>Purpose</h4><p>5.8B answers and the closing line (page 10).</p>
+<h4>What to do</h4><ol><li>Students complete the plan from the dialogue, then reveal.</li><li>5.8C: pairs give the recommendation. The partner checks for both places, a reason for each and the checking question.</li></ol>`,
+
+'T05 · PRACTICE B': `
+<h4>Purpose</h4><p>Check answers for 5D, 5E and 5F (page 11).</p>
+<h4>Answers</h4><p>5D: peaceful · can · like · for · quieter · sound<br>5E: 3 · 1 · 5 · 2 · 4<br>5F: quieter (not more quiet) · more famous (not famouser) · busier than (than was missing)</p>
+<h4>Short of time</h4><p>Set Practice B as homework and check it next session.</p>`,
+
+'T05 · ROLE PLAY 5': `
+<h4>Purpose</h4><p>Role Play 5 (page 12): describe, suggest, compare, check.</p>
+<h4>What to do</h4><ol><li>Pairs read their cards for one minute.</li><li>Start the 4-minute timer. Swap roles and run it again.</li>
+<li>Walk round and listen for the comparison and the checking question.</li></ol>
+<h4>A strong answer</h4><p>Student B likes photography and food and dislikes crowded afternoons. So: Chatuchak Market in the morning, then Wat Arun or Lumphini Park in the afternoon.</p>`,
+
+'T05 · REVIEW': `
+<h4>Purpose</h4><p>5G and 5H (page 13). 5I is a self-check with no marks.</p>
+<h4>Answers</h4><p>5G: Chatuchak Market · Lumphini Park · Wat Arun · Jim Thompson House<br>5H: to · can · busier · interested</p>`,
+
+'T05 · WEEKLY EXIT EXAM': `
+<h4>Purpose</h4><p>Weekly Exit Exam WE05 (page 14). 4 points, one per level. The ten exams (WE01–WE10) make 40% of the course grade.</p>
+<h4>What to do</h4><ol><li>Each student speaks to you alone, about 2 minutes.</li><li>Give 1 point per level they complete.</li></ol>
+<h4>15 December</h4><p>WE04 and WE05 are both in this session. Run them together: one student does both, Levels 1–4 of each, before the next student comes up.</p>`
+};
+
+// ---------- engine ----------
+const stage=document.getElementById('stage');
+stage.innerHTML=S.map((s,i)=>{
+ const[l,r]=s.k.split('|');
+ return `<section class="slide" id="s${i}">
+  <div class="kick"><span>${l}</span><span class="r">${r||''}</span></div>${s.h}</section>`;
+}).join('')+`<div id="bar"></div><div id="crs">1253205 · ENGLISH CONVERSATION IN SERVICE</div>
+ <div id="help">&#8592; &#8594; · A answers · I info · F fullscreen</div><div id="pg"></div>
+ <button id="ibtn" title="Teacher info (I)" onclick="togInfo()">i</button><div id="ipanel"></div>`;
+
+let n=0;const N=S.length;
+function show(i){
+ n=Math.max(0,Math.min(N-1,i));
+ document.querySelectorAll('.slide').forEach((el,j)=>el.classList.toggle('cur',j===n));
+ document.getElementById('pg').textContent=`T05 · ${String(n+1).padStart(2,'0')} / ${N}`;
+ document.getElementById('bar').style.width=((n+1)/N*100)+'%';
+ document.querySelectorAll('audio').forEach(a=>a.pause());
+ location.hash=n+1;
+ const ip=document.getElementById('ipanel');if(ip&&ip.classList.contains('on'))paintInfo();
+}
+function togAns(b){b.closest('.slide').classList.toggle('on');}
+function paintInfo(){
+ const k=S[n].k.split('|')[0], p=document.getElementById('ipanel');
+ p.innerHTML=`<div class="ih">TEACHER INFO &nbsp;·&nbsp; SLIDE ${n+1}</div>`+(INFO[k]||'<p>No notes for this slide.</p>')+
+  `<p class="ix">Press I or Esc to close.</p>`;
+}
+function togInfo(force){
+ const p=document.getElementById('ipanel'),b=document.getElementById('ibtn');
+ const on=force===undefined?!p.classList.contains('on'):force;
+ if(on)paintInfo();
+ p.classList.toggle('on',on);b.classList.toggle('on',on);
+}
+addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')show(n+1);
+ else if(e.key==='ArrowLeft'||e.key==='PageUp')show(n-1);
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(N-1);
+ else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+ else if(e.key==='a'||e.key==='A'){document.getElementById('s'+n).classList.toggle('on');}
+ else if(e.key==='i'||e.key==='I'){togInfo();}
+ else if(e.key==='Escape'){togInfo(false);}
+});
+document.querySelectorAll('.rv').forEach(el=>el.addEventListener('click',()=>el.classList.toggle('on')));
+document.querySelectorAll('.au button').forEach(b=>b.addEventListener('click',()=>{
+ const a=b.parentElement.querySelector('audio');a.currentTime=parseFloat(b.dataset.t);a.play();
+}));
+
+// adjective picker: two adjectives, and it objects when they say the same thing
+let apick=[];
+const adjs=document.getElementById('adjs');
+function paintAdj(){
+ const o=document.getElementById('aout');if(!o)return;
+ if(!apick.length){o.innerHTML='&nbsp;';return;}
+ if(apick.length===1){
+  o.innerHTML=`&ldquo;It&rsquo;s <b>${apick[0]}</b>.&rdquo;<span class="warn">PICK ONE MORE</span>`;return;}
+ const [a,b]=apick;
+ const clash=CLASH[a]===b;
+ o.innerHTML=`&ldquo;It&rsquo;s <b>${a}</b> and it&rsquo;s <b>${b}</b>.&rdquo;`+
+  (clash?`<span class="warn">THESE TWO PULL AGAINST EACH OTHER &mdash; PICK ANOTHER</span>`
+        :`<span class="warn">GOOD PAIR &mdash; THEY SAY DIFFERENT THINGS</span>`);
+}
+if(adjs){
+ ADJ.forEach(([w])=>{
+  const b=document.createElement('button');b.textContent=w;
+  b.onclick=()=>{
+   if(apick.includes(w)){apick=apick.filter(x=>x!==w);b.classList.remove('open');}
+   else{ if(apick.length>=2){const drop=apick.shift();
+          [...adjs.children].find(x=>x.textContent===drop).classList.remove('open');}
+         apick.push(w);b.classList.add('open');}
+   paintAdj();};
+  adjs.appendChild(b);
+ });
+ paintAdj();
+}
+function adjClear(){apick=[];document.querySelectorAll('#adjs button').forEach(b=>b.classList.remove('open'));paintAdj();}
+
+// place card builder
+let psel=0;
+const pbpick=document.getElementById('pbpick');
+function paintPB(){
+ const o=document.getElementById('pbout');if(!o)return;
+ const [name,kind,adj,famous,can,how]=PLACES[psel];
+ o.innerHTML=`<p class="say">&ldquo;<b>${name}</b> is ${kind}.&rdquo;`+
+  `<span class="lb">WHAT IS IT LIKE?</span>&ldquo;It&rsquo;s <b>${adj}</b>. It&rsquo;s famous for ${famous}.&rdquo;`+
+  `<span class="lb">WHAT CAN YOU DO THERE?</span>&ldquo;You can <b>${can}</b>.&rdquo;`+
+  `<span class="lb">HOW LONG DOES IT TAKE?</span>&ldquo;It&rsquo;s <b>${how}</b>.&rdquo;</p>`;
+}
+if(pbpick){
+ PLACES.forEach(([name,kind],k)=>{
+  const b=document.createElement('button');b.innerHTML=`${name} &nbsp;&middot;&nbsp; ${kind}`;
+  b.onclick=()=>{psel=k;document.querySelectorAll('#pbpick button').forEach(x=>x.classList.remove('open'));
+   b.classList.add('open');paintPB();};
+  if(k===0)b.classList.add('open');
+  pbpick.appendChild(b);
+ });
+ paintPB();
+}
+
+// comparative machine
+let cAdj=null, cPair=0;
+function comp(a){
+ if(LONG.includes(a))return 'more '+a;
+ if(a==='busy')return 'busier';
+ return a+'er';
+}
+function paintCmp(){
+ const o=document.getElementById('cout2');if(!o)return;
+ if(!cAdj){o.innerHTML='&nbsp;';return;}
+ const [x,y]=PAIRS[cPair];
+ const isLong=LONG.includes(cAdj);
+ o.innerHTML=`&ldquo;${x} is <b>${comp(cAdj)}</b> than ${y}.&rdquo;`+
+  `<span class="rule">${isLong?`${cAdj} is a long word, so it takes <b>more</b>`
+   :cAdj==='busy'?`busy is short, so it takes <b>-er</b> &mdash; and the <i>y</i> becomes <i>i</i>`
+   :`${cAdj} is a short word, so it takes <b>-er</b>`}</span>`;
+}
+const cmp=document.getElementById('cmp');
+if(cmp){
+ const mk=(label,list,isPair)=>{
+  const g=document.createElement('div');g.className='grp';
+  g.innerHTML=`<span class="lb">${label}</span>`;
+  const wrap=document.createElement('div');
+  list.forEach((item,k)=>{
+   const b=document.createElement('button');
+   b.innerHTML=isPair?`${item[0]} / ${item[1]}`:item;
+   b.onclick=()=>{
+    [...wrap.children].forEach(x=>x.classList.remove('open'));b.classList.add('open');
+    if(isPair)cPair=k; else cAdj=item;
+    paintCmp();};
+   if(isPair&&k===0)b.classList.add('open');
+   wrap.appendChild(b);
+  });
+  g.appendChild(wrap);return g;
+ };
+ cmp.appendChild(mk('SHORT ADJECTIVES &mdash; TAKE -ER',SHORT,false));
+ cmp.appendChild(mk('LONG ADJECTIVES &mdash; TAKE MORE',LONG,false));
+ cmp.appendChild(mk('TWO PLACES',PAIRS,true));
+ paintCmp();
+}
+function cmpClear(){cAdj=null;
+ document.querySelectorAll('#cmp .grp:not(:last-child) button').forEach(b=>b.classList.remove('open'));
+ paintCmp();}
+
+// timer
+let cur=240,left=240,tick=null;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function paint(){const c=document.getElementById('clock');if(c)c.textContent=fmt(left);}
+function setClock(s){cur=s;left=s;stopT();paint();}
+function stopT(){clearInterval(tick);tick=null;const g=document.getElementById('go');if(g)g.textContent='Start';}
+function startStop(){
+ if(tick){stopT();return;}
+ document.getElementById('go').textContent='Pause';
+ tick=setInterval(()=>{if(left>0){left--;paint();if(left===0){beep();stopT();}}},1000);
+}
+function beep(){try{const ac=new (window.AudioContext||window.webkitAudioContext)();
+ const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);
+ o.frequency.value=880;g.gain.setValueAtTime(.4,ac.currentTime);
+ g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+1.2);o.start();o.stop(ac.currentTime+1.2);}catch(e){}}
+
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);
+ stage.style.transform=`translate(-50%,-50%) scale(${k})`;}
+addEventListener('resize',fit);fit();
+show(parseInt(location.hash.slice(1)||1)-1);
+
+// dialogue video
+function playVid(src){const o=document.getElementById('vov'),v=document.getElementById('vpl');v.src=src;o.classList.add('on');v.currentTime=0;v.play().catch(()=>{});}
+function closeVid(){const o=document.getElementById('vov'),v=document.getElementById('vpl');v.pause();o.classList.remove('on');}
+document.addEventListener('keydown',e=>{const o=document.getElementById('vov');if(!o||!o.classList.contains('on'))return;
+ if(e.key==='Escape'){closeVid();}e.stopImmediatePropagation();},true);
+</script>
+<div id="vov" onclick="if(event.target===this)closeVid()"><button class="x" onclick="closeVid()" title="Close (Esc)">&times;</button><video id="vpl" controls playsinline></video></div>
+</body>
+</html>

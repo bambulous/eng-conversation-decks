@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T01 · Letters, Sounds &amp; Word Building — 1253205 English Conversation in Service</title>
+<style>
+@font-face{font-family:'Google Sans Flex';src:url('Fonts/GoogleSansFlex-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Google Sans Flex';src:url('Fonts/GoogleSansFlex-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'GSF Semi';src:url('Fonts/GoogleSansFlexSemiBold-Regular.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Andika';src:url('Fonts/Andika-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Andika';src:url('Fonts/Andika-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Charis SIL';src:url('Fonts/CharisSIL-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+
+ #petab td,#petab th{padding:6px 14px} :root{--ink:#000;--mid:#666;--rule:#a6a6a6;--pale:#ededed}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1c1c1c;overflow:hidden}
+body{font-family:'Google Sans Flex',Arial,sans-serif;color:var(--ink)}
+#stage{width:1280px;height:720px;background:#fff;position:absolute;top:50%;left:50%;transform-origin:center;box-shadow:0 0 60px rgba(0,0,0,.5)}
+.slide{position:absolute;inset:0;padding:54px 70px 64px;display:none;flex-direction:column}
+.slide.cur{display:flex}
+.phon{font-family:'Andika',sans-serif}
+.ipa{font-family:'Charis SIL',serif}
+.semi{font-family:'GSF Semi',sans-serif}
+
+.kick{font-family:'GSF Semi';font-size:15px;letter-spacing:.22em;color:var(--ink);border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:26px;display:flex;justify-content:space-between}
+.kick .r{color:var(--mid);letter-spacing:.14em}
+h1{font-size:58px;font-weight:700;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:38px;font-weight:700;line-height:1.1;margin-bottom:8px}
+.sub{font-size:21px;color:var(--mid);margin-top:14px}
+.lead{font-size:21px;line-height:1.45;max-width:980px}
+.note{font-size:17px;color:var(--mid)}
+.grow{flex:1;display:flex;flex-direction:column;justify-content:center}
+
+/* footer chrome */
+#bar{position:absolute;left:0;bottom:0;height:4px;background:#000;width:0;transition:width .25s}
+#pg{position:absolute;right:70px;bottom:22px;font-family:'GSF Semi';font-size:14px;letter-spacing:.18em;color:var(--mid)}
+#crs{position:absolute;left:70px;bottom:22px;font-family:'GSF Semi';font-size:14px;letter-spacing:.18em;color:var(--mid)}
+#help{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;font-size:13px;color:#bbb;letter-spacing:.08em}
+
+/* tables */
+table{border-collapse:collapse;width:100%}
+th{font-family:'GSF Semi';font-size:16px;text-align:left;background:var(--pale);border-top:3px solid #000;border-bottom:1.5px solid #000;padding:9px 14px}
+td{border-bottom:1px solid var(--rule);padding:9px 14px;font-size:22px}
+tr:last-child td{border-bottom:3px solid #000}
+
+/* audio bar */
+.au{display:flex;align-items:center;gap:14px;margin-top:22px;border-top:1px solid var(--rule);padding-top:16px}
+.au .code{font-family:'GSF Semi';font-size:15px;letter-spacing:.12em;white-space:nowrap}
+.au audio{height:36px;flex:1;max-width:460px}
+.au button{font-family:'GSF Semi';font-size:14px;letter-spacing:.06em;background:#fff;border:1.5px solid #000;padding:7px 14px;cursor:pointer}
+.au button:hover{background:#000;color:#fff}
+
+/* generic buttons */
+.btn{font-family:'GSF Semi';font-size:15px;letter-spacing:.08em;background:#000;color:#fff;border:1.5px solid #000;padding:9px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:#000}
+.btn:hover{opacity:.82}
+
+/* reveal */
+.rv{color:transparent;background:var(--pale);border-bottom:2px dashed var(--rule);border-radius:3px;cursor:pointer;padding:0 5px;transition:background .12s}
+.rv:hover{background:#dcdcdc}
+.on .rv,.rv.on{color:inherit;background:transparent;border-bottom:2px solid #000;cursor:default}
+.ans{font-weight:700}
+
+/* grids */
+.cols{display:flex;gap:46px}.col{flex:1}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 50px;font-size:24px}
+.items .n{font-family:'GSF Semi';margin-right:10px}
+
+/* alphabet */
+#abc{display:grid;grid-template-columns:repeat(9,1fr);gap:10px;margin-top:6px}
+#abc button{font-family:'Andika';font-size:30px;font-weight:700;padding:10px 0 4px;background:#fff;border:1.5px solid #000;cursor:pointer;line-height:1.1}
+#abc button small{display:block;font-family:'Charis SIL';font-size:14px;font-weight:400;color:var(--mid)}
+#abc button.mark{background:#000;color:#fff}
+#abc button.mark small{color:#ccc}
+
+/* blending */
+#blend{display:flex;align-items:center;gap:26px;justify-content:center;margin:30px 0 10px}
+.sb{width:150px;height:104px;border:2.5px solid #000;display:flex;align-items:center;justify-content:center;font-family:'Charis SIL';font-size:44px}
+.sb.empty{border-style:dashed;border-color:var(--rule);color:#fff}
+#bword{font-family:'Andika';font-size:64px;font-weight:700;min-width:220px;text-align:center}
+.arrow{font-size:44px;font-family:'Charis SIL'}
+
+/* magic e */
+#magic{display:flex;align-items:baseline;justify-content:center;gap:4px;font-family:'Andika';font-size:62px;font-weight:700;margin:4px 0 0}
+#magic .v{transition:color .3s}
+#magic .e{color:#fff;border:2.5px dashed var(--rule);padding:0 12px;font-size:50px;cursor:pointer;user-select:none}
+#magic.gone .e{color:#000;border-color:#000;border-style:solid}
+#magic.gone .v{color:#000;text-decoration:underline;text-decoration-thickness:4px}
+
+/* timer */
+#clock{font-family:'GSF Semi';font-size:170px;letter-spacing:.04em;text-align:center;margin:10px 0 26px;font-variant-numeric:tabular-nums}
+.trow{display:flex;gap:14px;justify-content:center}
+
+img.fig{display:block;margin:0 auto}
+.tip{border-left:5px solid #000;padding:10px 0 10px 20px;margin-top:20px}
+.tip .lb{font-family:'GSF Semi';font-size:13px;letter-spacing:.2em}
+.tip p{font-size:19px;margin-top:4px}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+// ---------- data ----------
+const AU = {
+ A01:{f:'Audio/T01-A01.mp3',parts:[['Part 1',6.4],['Part 2',67.7]]},
+ A02:{f:'Audio/T01-A02.mp3',parts:[['Part 1',5.8],['Part 2',102.5],['Part 3',149.1]]},
+ A03:{f:'Audio/T01-A03.mp3',parts:[['Part 1',6.7],['Part 2',126.7],['Part 3',174.4]]},
+ A04:{f:'Audio/T01-A04.mp3',parts:[['Part 1',6.2],['Part 2',81.0]]},
+ A05:{f:'Audio/T01-A05.mp3',parts:[['Part 1',5.9],['Part 2',47.8]]},
+ A06:{f:'Audio/T01-A06.mp3',parts:[]},
+ A07:{f:'Audio/T01-A07.mp3',parts:[]},
+ A08:{f:'Audio/T01-A08.mp3',parts:[['Part 1',6.9],['Part 2',69.8]]},
+ A09:{f:'Audio/T01-A09.mp3',parts:[['Part 1',5.7],['Part 2',70.4]]},
+ A10:{f:'Audio/T01-A10.mp3',parts:[]}
+};
+function au(code){
+ const a=AU[code];
+ return `<div class="au"><span class="code">&#9679; T01-${code}</span><audio controls preload="none" src="${a.f}"></audio>`+
+  a.parts.map(p=>`<button data-t="${p[1]}">${p[0]} &#9656;</button>`).join('')+`</div>`;
+}
+const I=s=>`<span class="ipa">${s}</span>`, P=s=>`<span class="phon">${s}</span>`;
+const RV=s=>`<span class="rv ans">${s}</span>`;
+const ansBtn=`<div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`;
+
+// ---------- slides ----------
+const S=[];
+function slide(kick,html){S.push({k:kick,h:html});}
+
+slide('TOPIC 01 · PHONICS FOUNDATIONS|1253205 · ENGLISH CONVERSATION IN SERVICE',`
+ <div class="grow">
+  <h1>Letters, Sounds<br>&amp; Word Building</h1>
+  <p class="sub">Understanding basic English sounds and reading simple words</p>
+  <p class="note" style="margin-top:46px">Student Book pages 1–14 &nbsp;·&nbsp; Audio T01-A01 – T01-A10</p>
+ </div>`);
+
+slide('T01 · LEARNING OUTCOMES|PAGE 1',`
+ <h2>By the end of this unit, you can…</h2>
+ <div class="grow"><ol style="font-size:25px;line-height:1.9;padding-left:34px">
+  <li>say the letters A–Z and spell a name or booking code</li>
+  <li>recognise and produce basic consonant sounds, with a clear final sound</li>
+  <li>recognise and produce five short vowel sounds</li>
+  <li>blend sounds into simple words</li>
+  <li>read words with silent <b>e</b> and the digraphs ${P('sh, ch, th, ph')}</li>
+  <li>read simple sentences aloud, including one tourism sentence</li>
+ </ol></div>`);
+
+slide('T01 · KEY IDEA|PAGE 2',`
+ <h2>A letter has a name. In a word, it usually represents a sound.</h2>
+ <div class="grow" style="align-items:center;flex-direction:row;justify-content:center;gap:70px">
+  <div style="text-align:center"><div class="phon" style="font-size:150px;font-weight:700">B</div></div>
+  <div style="font-size:30px;line-height:2.1">
+   <div>name&nbsp;&nbsp;&#8594;&nbsp;&nbsp;${I('/biː/')}</div>
+   <div>sound&nbsp;&#8594;&nbsp;&nbsp;${I('/b/')}</div>
+   <div>word&nbsp;&nbsp;&#8594;&nbsp;&nbsp;${P('<b>b</b>ag')}</div>
+  </div>
+ </div>`);
+
+slide('T01 · 1.1 LETTER NAMES AND LETTER SOUNDS|PAGE 2',`
+ <h2>1.1&nbsp; Listen and repeat <span class="note" style="font-size:19px">(Exercise 1.1A)</span></h2>
+ <div class="grow"><table>
+  <tr><th style="width:15%">Letter</th><th style="width:22%">Letter name</th><th style="width:18%">Sound</th><th>Example word</th></tr>
+  <tr><td class="phon"><b>B</b></td><td class="ipa">/biː/</td><td class="ipa">/b/</td><td class="phon">bag</td></tr>
+  <tr><td class="phon"><b>M</b></td><td class="ipa">/em/</td><td class="ipa">/m/</td><td class="phon">map</td></tr>
+  <tr><td class="phon"><b>S</b></td><td class="ipa">/es/</td><td class="ipa">/s/</td><td class="phon">sun</td></tr>
+  <tr><td class="phon"><b>T</b></td><td class="ipa">/tiː/</td><td class="ipa">/t/</td><td class="phon">ten</td></tr>
+  <tr><td class="phon"><b>F</b></td><td class="ipa">/ef/</td><td class="ipa">/f/</td><td class="phon">fan</td></tr>
+ </table>${au('A01')}</div>`);
+
+slide('T01 · 1.1B LISTENING|PAGE 2',`
+ <h2>1.1B&nbsp; Listen. Write the first letter.</h2>
+ <p class="lead note">Play T01-A01, Part 2. Students write one letter for each word.</p>
+ <div class="grow"><div class="items" style="grid-template-columns:repeat(3,1fr);font-size:30px">
+  <div><span class="n">1</span>${RV('m')}${P('op')}</div>
+  <div><span class="n">2</span>${RV('b')}${P('ed')}</div>
+  <div><span class="n">3</span>${RV('f')}${P('un')}</div>
+  <div><span class="n">4</span>${RV('s')}${P('it')}</div>
+  <div><span class="n">5</span>${RV('t')}${P('op')}</div>
+ </div>${au('A01')}</div>${ansBtn}`);
+
+slide('T01 · 1.2 THE ENGLISH ALPHABET|PAGE 3',`
+ <h2>1.2&nbsp; The English Alphabet <span class="note" style="font-size:19px">— click a letter to mark it</span></h2>
+ <div class="grow"><div id="abc"></div>
+ <p class="note" style="margin-top:14px">British English: <b>Z</b> is ${I('/zed/')} · <b>R</b> is ${I('/ɑː/')}, no /r/ sound at the end · <b>W</b> is ${I('/ˈdʌb.əl.juː/')}</p>
+ ${au('A02')}</div>`);
+
+slide('T01 · 1.2D LETTERS THAT SOUND SIMILAR|PAGE 3',`
+ <h2>1.2D&nbsp; Listen and circle the letter you hear</h2>
+ <p class="lead note">Play T01-A02, Part 2.</p>
+ <div class="grow"><div class="items" style="grid-template-columns:repeat(5,1fr);font-size:34px;text-align:center">
+  <div><span class="n">1</span><span class="phon"><b class="rvc">G</b> / J</span></div>
+  <div><span class="n">2</span><span class="phon">E / <b class="rvc">I</b></span></div>
+  <div><span class="n">3</span><span class="phon">A / <b class="rvc">R</b></span></div>
+  <div><span class="n">4</span><span class="phon">B / <b class="rvc">V</b></span></div>
+  <div><span class="n">5</span><span class="phon">M / <b class="rvc">N</b></span></div>
+ </div>
+ <p class="note">Answers: the letter heard is circled.</p>
+ ${au('A02')}</div>${ansBtn}`);
+
+slide('T01 · 1.2E SPELLING FOR SERVICE|PAGE 3',`
+ <h2>1.2E&nbsp; Listen and write the name or the booking code</h2>
+ <p class="lead note">Play T01-A02, Part 3. A tour company clerk notes guest details.</p>
+ <div class="grow"><div class="items" style="font-size:28px;gap:22px 60px">
+  <div><span class="n">1</span>Guest name: &nbsp;${RV('S M I T H')}</div>
+  <div><span class="n">2</span>Guest name: &nbsp;${RV('G A R C I A')}</div>
+  <div><span class="n">3</span>Booking code: &nbsp;${RV('J R E')}</div>
+  <div><span class="n">4</span>Booking code: &nbsp;${RV('G A V')}</div>
+ </div>
+ <div class="tip"><span class="lb">THEN PRACTISE</span><p>Exercise 1.2F — spell your first name. Your partner writes it.</p></div>
+ ${au('A02')}</div>${ansBtn}`);
+
+slide('T01 · 1.3 BASIC CONSONANT SOUNDS|PAGE 4',`
+ <h2>1.3&nbsp; Listen and repeat <span class="note" style="font-size:19px">(Exercise 1.3A)</span></h2>
+ <div class="grow"><div class="cols">
+  <div class="col"><table>
+   <tr><th>Sound</th><th>Example 1</th><th>Example 2</th></tr>
+   <tr><td class="ipa">/b/</td><td class="phon">bag</td><td class="phon">bus</td></tr>
+   <tr><td class="ipa">/k/</td><td class="phon">cat</td><td class="phon">cup</td></tr>
+   <tr><td class="ipa">/d/</td><td class="phon">dog</td><td class="phon">dig</td></tr>
+   <tr><td class="ipa">/f/</td><td class="phon">fan</td><td class="phon">fig</td></tr>
+   <tr><td class="ipa">/ɡ/</td><td class="phon">gap</td><td class="phon">got</td></tr>
+   <tr><td class="ipa">/h/</td><td class="phon">hat</td><td class="phon">hot</td></tr>
+  </table></div>
+  <div class="col"><table>
+   <tr><th>Sound</th><th>Example 1</th><th>Example 2</th></tr>
+   <tr><td class="ipa">/m/</td><td class="phon">map</td><td class="phon">man</td></tr>
+   <tr><td class="ipa">/n/</td><td class="phon">net</td><td class="phon">nut</td></tr>
+   <tr><td class="ipa">/p/</td><td class="phon">pen</td><td class="phon">pan</td></tr>
+   <tr><td class="ipa">/s/</td><td class="phon">sun</td><td class="phon">sit</td></tr>
+   <tr><td class="ipa">/t/</td><td class="phon">ten</td><td class="phon">top</td></tr>
+  </table></div>
+ </div>${au('A03')}</div>`);
+
+slide('T01 · 1.3B FIRST SOUNDS · 1.3D FINAL SOUNDS|PAGE 4',`
+ <h2>1.3B&nbsp; Circle the word that begins with the sound you hear</h2>
+ <div class="grow">
+ <div class="items" style="grid-template-columns:repeat(3,1fr);font-size:26px">
+  <div><span class="n">1</span><span class="phon"><b class="rvc">sun</b> · ten · bag</span></div>
+  <div><span class="n">2</span><span class="phon">cat · <b class="rvc">pen</b> · fan</span></div>
+  <div><span class="n">3</span><span class="phon">man · dog · <b class="rvc">hat</b></span></div>
+  <div><span class="n">4</span><span class="phon">top · <b class="rvc">gap</b> · net</span></div>
+  <div><span class="n">5</span><span class="phon">fan · <b class="rvc">bus</b> · sit</span></div>
+ </div>
+ <div class="tip"><span class="lb">1.3D · FINAL SOUNDS — SAY THE LAST SOUND CLEARLY</span>
+  <p class="phon" style="font-size:26px;margin-top:8px">map &nbsp;·&nbsp; cup &nbsp;·&nbsp; bag &nbsp;·&nbsp; dog &nbsp;·&nbsp; cat &nbsp;·&nbsp; net &nbsp;·&nbsp; bus &nbsp;·&nbsp; fan</p>
+  <p class="note">Say ${P('bag')} with ${I('/ɡ/')}, not ${I('/k/')}. Say ${P('bus')} with ${I('/s/')}.</p></div>
+ ${au('A03')}</div>${ansBtn}`);
+
+slide('T01 · 1.4 SHORT VOWEL SOUNDS|PAGE 5',`
+ <h2>1.4&nbsp; Five short vowel sounds</h2>
+ <div class="grow"><table style="font-size:24px">
+  <tr><th style="width:16%">Sound</th><th style="width:20%">Vowel letter</th><th>Example words</th></tr>
+  <tr><td class="ipa">/æ/</td><td class="phon">a</td><td class="phon">cat &nbsp; bag &nbsp; map</td></tr>
+  <tr><td class="ipa">/e/</td><td class="phon">e</td><td class="phon">bed &nbsp; pen &nbsp; ten</td></tr>
+  <tr><td class="ipa">/ɪ/</td><td class="phon">i</td><td class="phon">sit &nbsp; pin &nbsp; big</td></tr>
+  <tr><td class="ipa">/ɒ/</td><td class="phon">o</td><td class="phon">hot &nbsp; dog &nbsp; box</td></tr>
+  <tr><td class="ipa">/ʌ/</td><td class="phon">u</td><td class="phon">bus &nbsp; sun &nbsp; cup</td></tr>
+ </table>${au('A04')}</div>`);
+
+slide('T01 · 1.4B MINIMAL PAIRS|PAGE 5',`
+ <h2>1.4B&nbsp; Listen and tick the word you hear</h2>
+ <p class="lead note">Play T01-A04, Part 2.</p>
+ <div class="grow"><div class="items" style="grid-template-columns:repeat(3,1fr);font-size:30px">
+  <div><span class="n">1</span><span class="phon">cap / <b class="rvc">cup</b></span></div>
+  <div><span class="n">2</span><span class="phon"><b class="rvc">bed</b> / bad</span></div>
+  <div><span class="n">3</span><span class="phon"><b class="rvc">sit</b> / set</span></div>
+  <div><span class="n">4</span><span class="phon">hot / <b class="rvc">hat</b></span></div>
+  <div><span class="n">5</span><span class="phon">pen / <b class="rvc">pan</b></span></div>
+ </div>${au('A04')}</div>${ansBtn}`);
+
+slide('T01 · 1.4C VOWEL SORT|PAGE 5',`
+ <h2>1.4C&nbsp; Sort the words into the correct vowel group</h2>
+ <p class="phon" style="font-size:25px;border:1.5px solid #000;padding:10px 18px;display:inline-block;margin-top:8px">
+  map · ten · pin · dog · sun · bag · bed · sit · hot · cup</p>
+ <div class="grow"><table style="text-align:center;font-size:26px;margin-top:18px">
+  <tr><th style="text-align:center">${I('/æ/')}</th><th style="text-align:center">${I('/e/')}</th><th style="text-align:center">${I('/ɪ/')}</th><th style="text-align:center">${I('/ɒ/')}</th><th style="text-align:center">${I('/ʌ/')}</th></tr>
+  <tr class="phon"><td>${RV('map')}</td><td>${RV('ten')}</td><td>${RV('pin')}</td><td>${RV('dog')}</td><td>${RV('sun')}</td></tr>
+  <tr class="phon"><td>${RV('bag')}</td><td>${RV('bed')}</td><td>${RV('sit')}</td><td>${RV('hot')}</td><td>${RV('cup')}</td></tr>
+ </table></div>${ansBtn}`);
+
+slide('T01 · 1.5 BLENDING SOUNDS INTO WORDS|PAGE 6',`
+ <h2>1.5&nbsp; Blend the sounds. Read the word.</h2>
+ <div class="grow">
+  <div id="blend">
+   <div class="sb empty" id="sb0">&nbsp;</div>
+   <div class="sb empty" id="sb1">&nbsp;</div>
+   <div class="sb empty" id="sb2">&nbsp;</div>
+   <div class="arrow">&#8594;</div>
+   <div id="bword">&nbsp;</div>
+  </div>
+  <div style="display:flex;justify-content:center;gap:14px;margin-top:10px">
+   <button class="btn" onclick="blendStep()">Next sound&nbsp;&#9656;</button>
+   <button class="btn ghost" onclick="blendReset()">Reset</button>
+   <span class="note" style="align-self:center" id="bcount">Example 1 of 5</span>
+  </div>
+ ${au('A05')}</div>`);
+
+slide('T01 · PRACTICE A &amp; B CHECK|PAGES 7–8',`
+ <h2>Practice listening — check together</h2>
+ <div class="grow"><div class="cols">
+  <div class="col">
+   <p class="semi" style="font-size:20px;margin-bottom:8px">1B&nbsp; Circle the first sound</p>
+   <div style="font-size:24px;line-height:2">
+    <div>1 ${RV(I('/m/')+' (man)')}&nbsp;&nbsp; 2 ${RV(I('/t/')+' (top)')}</div>
+    <div>3 ${RV(I('/f/')+' (fan)')}&nbsp;&nbsp; 4 ${RV(I('/ɡ/')+' (got)')}</div>
+    <div>5 ${RV(I('/d/')+' (dig)')}</div>
+   </div>${au('A06')}
+  </div>
+  <div class="col">
+   <p class="semi" style="font-size:20px;margin-bottom:8px">1F&nbsp; Circle the word you hear</p>
+   <div style="font-size:24px;line-height:2" class="phon">
+    <div>1 ${RV('mop')}&nbsp;&nbsp; 2 ${RV('sit')}&nbsp;&nbsp; 3 ${RV('bug')}</div>
+    <div>4 ${RV('pen')}&nbsp;&nbsp; 5 ${RV('sin')}</div>
+   </div>${au('A07')}
+  </div>
+ </div></div>${ansBtn}`);
+
+slide('T01 · 1.6 LONG VOWELS AND SILENT E|PAGE 9',`
+ <h2>1.6&nbsp; Silent e changes the vowel sound <span class="note" style="font-size:19px">— click the e</span></h2>
+ <div class="grow">
+  <div id="magic" onclick="this.classList.toggle('gone')">
+   <span>c</span><span class="v">a</span><span>p</span><span class="e">e</span>
+  </div>
+  <p style="text-align:center;font-size:20px">${P('cap')} ${I('/kæp/')} &nbsp;&#8594;&nbsp; ${P('cape')} ${I('/keɪp/')} — the ${P('e')} is silent, the vowel says its name</p>
+  <table id="petab" style="margin-top:10px;font-size:20px">
+   <tr><th>Pattern</th><th>Long sound</th><th>Pairs</th></tr>
+   <tr><td class="phon">a_e</td><td class="ipa">/eɪ/</td><td class="phon">cap / cape &nbsp;·&nbsp; mad / made</td></tr>
+   <tr><td class="phon">i_e</td><td class="ipa">/aɪ/</td><td class="phon">kit / kite &nbsp;·&nbsp; sit / site</td></tr>
+   <tr><td class="phon">o_e</td><td class="ipa">/əʊ/</td><td class="phon">hop / hope &nbsp;·&nbsp; not / note</td></tr>
+   <tr><td class="phon">u_e</td><td class="ipa">/juː/</td><td class="phon">cut / cute &nbsp;·&nbsp; tub / tube</td></tr>
+  </table>
+ ${au('A08')}</div>`);
+
+slide('T01 · 1.6B LISTENING|PAGE 9',`
+ <h2>1.6B&nbsp; Short or long? Tick the word you hear.</h2>
+ <p class="lead note">Play T01-A08, Part 2.</p>
+ <div class="grow"><div class="items" style="grid-template-columns:repeat(3,1fr);font-size:30px">
+  <div><span class="n">1</span><span class="phon">cap / <b class="rvc">cape</b></span></div>
+  <div><span class="n">2</span><span class="phon"><b class="rvc">kit</b> / kite</span></div>
+  <div><span class="n">3</span><span class="phon">hop / <b class="rvc">hope</b></span></div>
+  <div><span class="n">4</span><span class="phon"><b class="rvc">cut</b> / cute</span></div>
+  <div><span class="n">5</span><span class="phon">mad / <b class="rvc">made</b></span></div>
+ </div>${au('A08')}</div>${ansBtn}`);
+
+slide('T01 · 1.7 DIGRAPHS|PAGE 10',`
+ <h2>1.7&nbsp; Two letters, one sound</h2>
+ <div class="grow"><table style="font-size:23px">
+  <tr><th>Digraph</th><th>Sound</th><th>Example 1</th><th>Example 2</th></tr>
+  <tr><td class="phon"><b>sh</b></td><td class="ipa">/ʃ/</td><td class="phon">shop</td><td class="phon">ship</td></tr>
+  <tr><td class="phon"><b>ch</b></td><td class="ipa">/tʃ/</td><td class="phon">chip</td><td class="phon">chin</td></tr>
+  <tr><td class="phon"><b>th</b></td><td class="ipa">/θ/</td><td class="phon">thin</td><td class="phon">bath</td></tr>
+  <tr><td class="phon"><b>th</b></td><td class="ipa">/ð/</td><td class="phon">this</td><td class="phon">that</td></tr>
+  <tr><td class="phon"><b>ph</b></td><td class="ipa">/f/</td><td class="phon">phone</td><td class="phon">photo</td></tr>
+ </table>
+ <p class="note" style="margin-top:14px">For ${I('/θ/')}, tongue between the teeth, blow air. For ${I('/ð/')}, the same with your voice.</p>
+ ${au('A09')}</div>`);
+
+slide('T01 · 1.7C θ OR ð|PAGE 10',`
+ <h2>1.7C&nbsp; Listen. Is the <span class="phon">th</span> sound ${I('/θ/')} or ${I('/ð/')}?</h2>
+ <p class="lead note">Play T01-A09, Part 2.</p>
+ <div class="grow"><div class="items" style="grid-template-columns:repeat(3,1fr);font-size:30px">
+  <div><span class="n">1</span>${P('thin')} &nbsp;${RV(I('/θ/'))}</div>
+  <div><span class="n">2</span>${P('this')} &nbsp;${RV(I('/ð/'))}</div>
+  <div><span class="n">3</span>${P('that')} &nbsp;${RV(I('/ð/'))}</div>
+  <div><span class="n">4</span>${P('bath')} &nbsp;${RV(I('/θ/'))}</div>
+  <div><span class="n">5</span>${P('then')} &nbsp;${RV(I('/ð/'))}</div>
+ </div>${au('A09')}</div>${ansBtn}`);
+
+slide('T01 · READ ALOUD|PAGE 12',`
+ <h2>Read the sentences aloud</h2>
+ <div class="grow">
+  <img class="fig" src="Illustrations/street.svg" alt="Street scene: bus stop, open shop, park gate" style="width:760px;margin:6px auto 18px">
+  <ol class="phon" style="font-size:30px;line-height:1.85;padding-left:40px">
+   <li class="rv" style="list-style-position:outside">The cat is on the mat.</li>
+   <li class="rv">The bus stops here.</li>
+   <li class="rv">The shop opens at ten.</li>
+   <li class="rv">The park closes at six.</li>
+  </ol>
+  <p class="note">Sight words: ${P('<b>the · is · on · at · here</b>')} &nbsp;·&nbsp; Endings: ${P('stops')} ${I('/s/')} · ${P('opens')} ${I('/z/')} · ${P('closes')} ${I('/ɪz/')}</p>
+ </div>${ansBtn.replace('Answers','Show sentences')}`);
+
+slide('T01 · PAIR WORK|PAGES 11–12',`
+ <h2>Speaking practice timer</h2>
+ <div class="grow">
+  <div id="clock">01:00</div>
+  <div class="trow">
+   <button class="btn ghost" onclick="setClock(30)">0:30</button>
+   <button class="btn ghost" onclick="setClock(60)">1:00</button>
+   <button class="btn ghost" onclick="setClock(90)">1:30</button>
+   <button class="btn ghost" onclick="setClock(180)">3:00</button>
+   <button class="btn" id="go" onclick="startStop()">Start</button>
+   <button class="btn ghost" onclick="setClock(cur)">Reset</button>
+  </div>
+  <p class="note" style="text-align:center;margin-top:26px">1K — read the pairs aloud &nbsp;·&nbsp; 1L — Student A reads, Student B circles, then swap</p>
+ </div>`);
+
+slide('T01 · WEEKLY DRILL CHECK|PAGE 14',`
+ <h2>Exit Ticket 01 — one point per level</h2>
+ <div class="grow"><table style="font-size:23px">
+  <tr><th style="width:26%">Level</th><th>Read aloud</th><th style="width:12%">Score</th></tr>
+  <tr><td><b>1</b> · Sound</td><td class="phon">b / f / m / s / t</td><td>/ 1</td></tr>
+  <tr><td><b>2</b> · Word</td><td class="phon">map · cape · shop</td><td>/ 1</td></tr>
+  <tr><td><b>3</b> · Sentence</td><td class="phon">The cat is on the mat.</td><td>/ 1</td></tr>
+  <tr><td><b>4</b> · Tourism sentence</td><td class="phon">The park closes at six.</td><td>/ 1</td></tr>
+ </table>
+ <p class="note" style="margin-top:16px">No added vowel at Level 1 (${I('/b/')}, not ${I('/bə/')}) · final ${I('/t/')} clear at Level 3 · ${P('closes')} ends in ${I('/ɪz/')} at Level 4</p>
+ <p class="lead" style="margin-top:22px">Next topic: <b>Handling Tour Enquiries and Telephone Bookings</b> — your letters and spelling go to work on the phone.</p>
+ </div>`);
+
+// ---------- engine ----------
+const stage=document.getElementById('stage');
+stage.innerHTML=S.map((s,i)=>{
+ const[l,r]=s.k.split('|');
+ return `<section class="slide" id="s${i}">
+  <div class="kick"><span>${l}</span><span class="r">${r||''}</span></div>${s.h}</section>`;
+}).join('')+`<div id="bar"></div><div id="crs">1253205 · ENGLISH CONVERSATION IN SERVICE</div>
+ <div id="help">&#8592; &#8594; slides · A answers · F fullscreen</div><div id="pg"></div>`;
+
+let n=0;const N=S.length;
+function show(i){
+ n=Math.max(0,Math.min(N-1,i));
+ document.querySelectorAll('.slide').forEach((el,j)=>el.classList.toggle('cur',j===n));
+ document.getElementById('pg').textContent=`T01 · ${String(n+1).padStart(2,'0')} / ${N}`;
+ document.getElementById('bar').style.width=((n+1)/N*100)+'%';
+ document.querySelectorAll('audio').forEach(a=>a.pause());
+ location.hash=n+1;
+}
+function togAns(b){b.closest('.slide').classList.toggle('on');}
+addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')show(n+1);
+ else if(e.key==='ArrowLeft'||e.key==='PageUp')show(n-1);
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(N-1);
+ else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+ else if(e.key==='a'||e.key==='A'){document.getElementById('s'+n).classList.toggle('on');}
+});
+// click reveal single items
+document.querySelectorAll('.rv,.rvc').forEach(el=>el.addEventListener('click',()=>el.classList.toggle('on')));
+// circled answers style
+const st=document.createElement('style');
+st.textContent='.rvc{font-weight:400} .on .rvc,.rvc.on{border:2.5px solid #000;border-radius:50%;padding:2px 10px;font-weight:700}';
+document.head.appendChild(st);
+// audio part buttons
+document.querySelectorAll('.au button').forEach(b=>b.addEventListener('click',()=>{
+ const a=b.parentElement.querySelector('audio');a.currentTime=parseFloat(b.dataset.t);a.play();
+}));
+// alphabet
+const NAMES={A:'eɪ',B:'biː',C:'siː',D:'diː',E:'iː',F:'ef',G:'dʒiː',H:'eɪtʃ',I:'aɪ',J:'dʒeɪ',K:'keɪ',L:'el',M:'em',N:'en',O:'əʊ',P:'piː',Q:'kjuː',R:'ɑː',S:'es',T:'tiː',U:'juː',V:'viː',W:'ˈdʌbəljuː',X:'eks',Y:'waɪ',Z:'zed'};
+const abc=document.getElementById('abc');
+if(abc)for(const L of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'){
+ const b=document.createElement('button');b.innerHTML=L+'<small>/'+NAMES[L]+'/</small>';
+ b.onclick=()=>b.classList.toggle('mark');abc.appendChild(b);
+}
+// blending stepper
+const BL=[['/m/','/æ/','/p/','map'],['/s/','/ɪ/','/t/','sit'],['/k/','/ʌ/','/p/','cup'],['/t/','/e/','/n/','ten'],['/b/','/æ/','/ɡ/','bag']];
+let be=0,bs=0;
+function blendPaint(){
+ for(let i=0;i<3;i++){const sb=document.getElementById('sb'+i);
+  if(bs>i){sb.textContent=BL[be][i];sb.classList.remove('empty');}
+  else{sb.innerHTML='&nbsp;';sb.classList.add('empty');}}
+ document.getElementById('bword').textContent=bs>3?BL[be][3]:'';
+ document.getElementById('bcount').textContent=`Example ${be+1} of ${BL.length}`;
+}
+function blendStep(){bs++;if(bs>4){be=(be+1)%BL.length;bs=0;}blendPaint();}
+function blendReset(){be=0;bs=0;blendPaint();}
+// timer
+let cur=60,left=60,tick=null;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function paint(){const c=document.getElementById('clock');c.textContent=fmt(left);c.style.color=left===0?'#000':'';}
+function setClock(s){cur=s;left=s;stopT();paint();}
+function stopT(){clearInterval(tick);tick=null;document.getElementById('go').textContent='Start';}
+function startStop(){
+ if(tick){stopT();return;}
+ document.getElementById('go').textContent='Pause';
+ tick=setInterval(()=>{if(left>0){left--;paint();if(left===0){beep();stopT();}}},1000);
+}
+function beep(){try{const ac=new (window.AudioContext||window.webkitAudioContext)();
+ const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);
+ o.frequency.value=880;g.gain.setValueAtTime(.4,ac.currentTime);
+ g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+1.2);o.start();o.stop(ac.currentTime+1.2);}catch(e){}}
+// scale stage
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);
+ stage.style.transform=`translate(-50%,-50%) scale(${k})`;}
+addEventListener('resize',fit);fit();
+show(parseInt(location.hash.slice(1)||1)-1);
+</script>
+</body>
+</html>

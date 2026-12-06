@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1253205 English Conversation in Service · Topic 7</title>
+<style>
+
+@font-face{font-family:'Google Sans Flex';src:url('Fonts/GoogleSansFlex-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Google Sans Flex';src:url('Fonts/GoogleSansFlex-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'GSF Semi';src:url('Fonts/GoogleSansFlexSemiBold-Regular.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Andika';src:url('Fonts/Andika-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Andika';src:url('Fonts/Andika-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Charis SIL';src:url('Fonts/CharisSIL-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+
+:root{--ink:#000;--mid:#666;--rule:#a6a6a6;--pale:#ededed}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1c1c1c;overflow:hidden}
+body{font-family:'Google Sans Flex',Arial,sans-serif;color:var(--ink)}
+#stage{width:1280px;height:720px;background:#fff;position:absolute;top:50%;left:50%;transform-origin:center;box-shadow:0 0 60px rgba(0,0,0,.5)}
+.slide{position:absolute;inset:0;padding:54px 70px 64px;display:none;flex-direction:column}
+.slide.cur{display:flex}
+.phon{font-family:'Andika',sans-serif}
+
+.kick{font-family:'GSF Semi';font-size:15px;letter-spacing:.22em;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:26px;display:flex;justify-content:space-between}
+.kick .r{color:var(--mid);letter-spacing:.14em}
+h1{font-size:52px;font-weight:700;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:36px;font-weight:700;line-height:1.12;margin-bottom:8px}
+.sub{font-size:21px;color:var(--mid);margin-top:14px}
+.lead{font-size:20px;line-height:1.45;max-width:1010px}
+.note{font-size:17px;color:var(--mid)}
+.grow{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+
+#bar{position:absolute;left:0;bottom:0;height:4px;background:#000;width:0;transition:width .25s}
+#pg{position:absolute;right:70px;bottom:22px;font-family:'GSF Semi';font-size:14px;letter-spacing:.18em;color:var(--mid)}
+#crs{position:absolute;left:70px;bottom:22px;font-family:'GSF Semi';font-size:14px;letter-spacing:.18em;color:var(--mid)}
+#help{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;font-size:13px;color:#bbb;letter-spacing:.08em}
+
+table{border-collapse:collapse;width:100%}
+th{font-family:'GSF Semi';font-size:16px;text-align:left;background:var(--pale);border-top:3px solid #000;border-bottom:1.5px solid #000;padding:9px 14px}
+td{border-bottom:1px solid var(--rule);padding:8px 14px;font-size:21px}
+tr:last-child td{border-bottom:3px solid #000}
+table.tight td{padding:6px 14px;font-size:20px}
+table.vt td{padding:4px 14px;font-size:19px}
+table.vt th{padding:7px 14px;font-size:15px}
+
+.au{display:flex;align-items:center;gap:14px;margin-top:20px;border-top:1px solid var(--rule);padding-top:14px}
+.au .code{font-family:'GSF Semi';font-size:15px;letter-spacing:.12em;white-space:nowrap}
+.au audio{height:36px;flex:1;max-width:430px}
+.au button{font-family:'GSF Semi';font-size:14px;letter-spacing:.06em;background:#fff;border:1.5px solid #000;padding:7px 14px;cursor:pointer}
+.au button:hover{background:#000;color:#fff}
+
+.btn{font-family:'GSF Semi';font-size:15px;letter-spacing:.08em;background:#000;color:#fff;border:1.5px solid #000;padding:9px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:#000}
+.btn:hover{opacity:.82}
+.btn.sm{font-size:13px;padding:6px 13px}
+
+.rv{color:transparent;background:var(--pale);border-bottom:2px dashed var(--rule);border-radius:3px;cursor:pointer;padding:0 5px;transition:background .12s}
+.rv:hover{background:#dcdcdc}
+.on .rv,.rv.on{color:inherit;background:transparent;border-bottom:2px solid #000;cursor:default}
+.ans{font-weight:700}
+
+.cols{display:flex;gap:44px}.col{flex:1}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 50px;font-size:23px}
+.items .n{font-family:'GSF Semi';margin-right:10px}
+
+.tip{border-left:5px solid #000;padding:10px 0 10px 20px;margin-top:16px}
+.tip .lb{font-family:'GSF Semi';font-size:13px;letter-spacing:.2em}
+.tip p{font-size:19px;margin-top:4px}
+
+.dlg{display:grid;grid-template-columns:132px 1fr;row-gap:6px;column-gap:16px;font-size:20px;line-height:1.35}
+.dlg .who{font-family:'GSF Semi';font-size:14px;letter-spacing:.14em;padding-top:4px}
+.dlg .who.k{color:var(--mid)}
+.dlg .ln{border-bottom:1px solid #e4e4e4;padding-bottom:7px}
+.dlg.cz{font-size:17.5px;line-height:1.28;row-gap:3px;grid-template-columns:116px 1fr}
+.dlg.cz .who{font-size:12.5px;padding-top:3px}
+.dlg.cz .ln{padding-bottom:4px}
+
+#clock{font-family:'GSF Semi';font-size:96px;letter-spacing:.04em;text-align:center;margin:4px 0 14px;font-variant-numeric:tabular-nums}
+.trow{display:flex;gap:12px;justify-content:center}
+
+.rcs{display:flex;gap:30px}
+.rc{flex:1;border:2px solid #000;padding:18px 22px}
+.rc h3{font-family:'GSF Semi';font-size:14px;letter-spacing:.16em;border-bottom:1.5px solid #000;padding-bottom:8px;margin-bottom:10px;font-weight:400}
+.rc li{font-size:18px;line-height:1.5;margin-left:18px;margin-bottom:4px}
+.rc.tt li{font-size:17px;line-height:1.42;margin-bottom:2px}
+.rc.tt{padding:15px 19px}
+
+.efrm{border:2.5px solid #000;padding:16px 26px;margin:18px 0 2px}
+.efrm .hd{font-family:'GSF Semi';font-size:14px;letter-spacing:.2em;border-bottom:1.5px solid #000;padding-bottom:7px;margin-bottom:8px}
+.efrm .row{display:grid;grid-template-columns:280px 1fr;font-size:21px;padding:5px 0;border-bottom:1px solid var(--rule)}
+.efrm .row:last-child{border-bottom:none}
+.efrm .lb{font-family:'GSF Semi';font-size:16px;letter-spacing:.06em;padding-top:3px}
+img.fig{display:block;margin:0 auto}
+
+/* teacher info */
+#ibtn{position:absolute;top:14px;right:16px;width:34px;height:34px;border-radius:50%;border:2px solid #000;background:#fff;
+ font-family:'Charis SIL',Georgia,serif;font-style:italic;font-weight:700;font-size:20px;line-height:28px;text-align:center;cursor:pointer;z-index:20;padding:0}
+#ibtn:hover,#ibtn.on{background:#000;color:#fff}
+#ipanel{position:absolute;top:0;right:0;bottom:0;width:520px;background:#fff;border-left:3px solid #000;box-shadow:-18px 0 40px rgba(0,0,0,.18);
+ padding:58px 34px 40px 32px;overflow-y:auto;display:none;z-index:15;font-family:'Google Sans Flex',Tahoma,sans-serif}
+#ipanel.on{display:block}
+#ipanel .ih{font-family:'GSF Semi';font-size:13px;letter-spacing:.2em;color:var(--mid);border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:4px}
+#ipanel h4{font-family:'GSF Semi';font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:16px 0 4px}
+#ipanel p,#ipanel li{font-size:17px;line-height:1.5}
+#ipanel ol{padding-left:22px}
+#ipanel li{margin-bottom:4px}
+#ipanel .ix{font-size:13px;color:var(--mid);margin-top:22px}
+.qa{width:100%;border-collapse:collapse}
+.qa td{border-bottom:1px solid var(--rule);padding:7px 12px;font-size:20px;vertical-align:top}
+.qa td.n{font-family:'GSF Semi';width:44px}
+.qh{font-family:'GSF Semi';font-size:15px;letter-spacing:.18em;margin:0 0 10px}
+
+/* dialogue video */
+.vbtn{font-family:'GSF Semi',sans-serif;font-size:15px;letter-spacing:.06em;margin-left:18px;vertical-align:middle;
+ padding:7px 16px;border:2px solid #000;border-radius:20px;background:#FFC23D;cursor:pointer}
+.vbtn:hover{background:#000;color:#fff}
+#vov{position:fixed;inset:0;background:rgba(10,14,30,.88);display:none;align-items:center;justify-content:center;z-index:99}
+#vov.on{display:flex}
+#vov video{width:min(88vw,calc(78vh*16/9));border-radius:12px;background:#000}
+#vov .x{position:absolute;top:22px;right:30px;font-size:30px;line-height:1;width:48px;height:48px;border-radius:50%;border:0;background:#fff;cursor:pointer}
+
+/* Topic 6 colour */
+:root{--coral:#FF6B5B;--teal:#1FB5A8;--sun:#FFC23D;--indigo:#3D4DB7;--pink:#FF8FB1;--sky:#8FD3FF;--mint:#BFF0D9;--cream:#FFF6E5;--purple:#8E6CEF}
+.th{font-family:'Google Sans Flex',Tahoma,'Leelawadee UI',sans-serif;color:#555;font-size:15px;display:block;margin-bottom:2px}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.map .st{border:2px solid #000;border-radius:14px;padding:12px 14px;min-height:118px}
+.map .st b{font-family:'GSF Semi';font-weight:400;font-size:13px;letter-spacing:.16em;display:block}
+.map .st span{font-size:17px;line-height:1.35;display:block;margin-top:6px}
+.pill{display:inline-block;font-family:'GSF Semi';font-size:13px;letter-spacing:.16em;border:2px solid #000;border-radius:20px;padding:4px 12px;background:#fff}
+.say{border:2.5px solid #000;border-radius:16px;padding:14px 20px;margin-bottom:12px;background:#fff}
+.say .en{font-size:23px;line-height:1.38;font-weight:700}
+.say .lb{font-family:'GSF Semi';font-size:12.5px;letter-spacing:.18em;color:#555;display:block;margin-bottom:4px}
+.pcard{border:2.5px solid #000;border-radius:16px;padding:14px 18px}
+.pcard h3{font-family:'GSF Semi';font-weight:400;font-size:14px;letter-spacing:.16em;margin-bottom:8px}
+.pcard li{font-size:18px;line-height:1.45;margin-left:20px;margin-bottom:3px}
+.tl{display:flex;gap:0;align-items:stretch;margin-top:10px}
+.tl .d{flex:1;border:2.5px solid #000;border-radius:16px;padding:16px 18px;margin-right:16px;position:relative}
+.tl .d:last-child{margin-right:0}
+.tl .d .dt{font-family:'GSF Semi';font-size:15px;letter-spacing:.14em}
+.tl .d .tx{font-size:18px;line-height:1.42;margin-top:8px}
+.ck li{list-style:none;font-size:19px;line-height:1.5;padding-left:34px;position:relative;margin-bottom:4px}
+.ck li:before{content:'';position:absolute;left:0;top:5px;width:20px;height:20px;border:2px solid #000;border-radius:4px;background:#fff}
+.ck li.on:before{background:var(--teal)}
+.ck li{cursor:pointer}
+.steps{counter-reset:s}
+.steps li{list-style:none;counter-increment:s;font-size:19px;line-height:1.45;padding:8px 0 8px 52px;position:relative;border-bottom:1px solid #e4e4e4}
+.steps li:before{content:counter(s);position:absolute;left:0;top:6px;width:34px;height:34px;border-radius:50%;background:#000;color:#fff;font-family:'GSF Semi';font-size:16px;text-align:center;line-height:34px}
+/* NATO speller */
+#nin{font-family:'GSF Semi';font-size:34px;letter-spacing:.12em;text-transform:uppercase;border:2.5px solid #000;border-radius:12px;padding:10px 18px;width:360px;text-align:center}
+#nout{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px;min-height:120px}
+#nout .c{border:2.5px solid #000;border-radius:14px;padding:10px 14px;text-align:center;min-width:104px}
+#nout .c b{font-size:40px;display:block;line-height:1}
+#nout .c span{font-size:18px}
+#nsay{font-size:22px;text-align:center;margin-top:18px;min-height:60px;line-height:1.4}
+/* game runner */
+#gpool{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-bottom:16px}
+#gpool button{font-family:'Google Sans Flex';font-size:16px;padding:7px 13px;border:1.5px solid #000;border-radius:18px;background:#fff;cursor:pointer}
+#gpool button.used{opacity:.35}
+#gpool button.q{background:var(--sun)}
+#gq{display:flex;gap:28px;justify-content:center;align-items:stretch}
+#gq .opt{flex:0 0 360px;border:3px solid #000;border-radius:18px;padding:16px 20px;cursor:pointer;background:#fff}
+#gq .opt:hover{background:var(--cream)}
+#gq .opt b{font-size:28px;display:block}
+#gq .opt span{font-size:17px;line-height:1.4;display:block;margin-top:6px;color:#333}
+#gq .or{align-self:center;font-family:'GSF Semi';font-size:22px}
+/* timers */
+.clk{font-family:'GSF Semi';letter-spacing:.04em;text-align:center;font-variant-numeric:tabular-nums}
+#gline{font-size:22px;text-align:center;margin-top:16px;font-weight:700;min-height:34px}
+#gchain{text-align:center;margin-top:12px;font-family:'GSF Semi';font-size:15px;letter-spacing:.06em;color:#555;min-height:22px}
+
+/* Topic 7: interactive map */
+#mapbox{display:flex;gap:22px;align-items:flex-start}
+#mapsvg{width:640px;height:auto;border:2.5px solid #000;border-radius:14px;flex:none}
+#mapside{flex:1}
+#mapside .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+#mapside button{font-family:'Google Sans Flex';font-size:15px;padding:7px 12px;border:1.5px solid #000;border-radius:16px;background:#fff;cursor:pointer}
+#mapside button.on{background:var(--sun)}
+#mapside .lb{font-family:'GSF Semi';font-size:12.5px;letter-spacing:.16em;margin:6px 0 6px;display:block}
+#msteps{font-size:18px;line-height:1.45;padding-left:22px;margin-top:6px}
+#msteps.hide li{color:transparent;background:var(--pale);border-radius:4px;margin-bottom:4px}
+.route{fill:none;stroke:#E5484D;stroke-width:9;opacity:.75;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.route{animation:none;stroke-dashoffset:0}}
+.grow{justify-content:safe center}
+.signs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 26px;font-size:19px}
+
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+const S=[];
+const slide=(k,h)=>S.push({k,h});
+slide("TOPIC 07 \u00b7 A DAY OUT WITH A CUSTOMER|1253205 \u00b7 ENGLISH CONVERSATION IN SERVICE",`
+ <div class="grow" style="flex-direction:row;align-items:center;gap:30px"><div style="flex:1">
+ <h1>Arranging Transport, Directions and Safety Advice</h1><p class="sub">Meeting a customer, getting from place to place, and keeping them safe</p>
+ <p class="note" style="margin-top:34px">Student Book pages 1&ndash;14 &nbsp;·&nbsp; Audio T07-A01 &ndash; T07-A08</p></div><img class="fig" src="Illustrations/opener.png" style="width:470px;"></div>`);
+slide("T07 \u00b7 LEARNING OUTCOMES|PAGE 1",`<h2>By the end of this unit, you can&hellip;</h2><div class="grow"><ol style="font-size:22px;line-height:1.75;padding-left:34px"><li>name the common kinds of transport and meeting points</li><li>tell a customer when and where to meet</li><li>say how long a trip takes and how much it costs</li><li>give directions on foot with a map</li><li>give safety advice with should, please don&rsquo;t, be careful and make sure</li><li>arrange a transfer and read it back to the customer</li></ol></div>`);
+slide("T07 \u00b7 KEY IDEA|PAGE 1",`<h2>Say where, say when, then check.</h2><div class="grow" style="flex-direction:row;align-items:center;gap:30px">
+ <div style="flex:1"><p class="lead">A customer in the wrong place at the wrong time has no tour.</p><div class="tip" style="border-color:#000"><span class="lb">FROM TOPIC 6 TO TOPIC 7</span><p>In Topic 6 you stopped a visitor in the street and asked about their trip. In Topic 7 the visitor is your customer for the whole day, and you are responsible for getting him from place to place safely.</p></div>
+ <p class="lead" style="margin-top:16px">Today: <b>Alice</b>, a UTK Travel guide, and her customer <b>Mr Minho Park</b> from Korea.</p></div><img class="fig" src="Illustrations/map.png" style="width:420px;"></div>`);
+slide("T07 \u00b7 7.1 TRANSPORT|PAGE 2",`<h2>7.1&nbsp; Transport words</h2><div class="grow"><img class="fig" src="Illustrations/transport.png" style="width:680px;"><table class="tight"><tr><th>Transport</th><th>What it is</th></tr><tr><td><b>a van</b></td><td>a small bus for a group. The tour van picks you up at the hotel.</td></tr><tr><td><b>a taxi</b></td><td>a car with a meter. You pay what the meter says.</td></tr><tr><td><b>a tuk-tuk</b></td><td>a three-wheeled taxi. Agree the price first.</td></tr><tr><td><b>the MRT</b></td><td>the underground train. Sanam Chai station is near Wat Pho.</td></tr><tr><td><b>a ferry</b></td><td>a small boat that crosses the river.</td></tr><tr><td><b>on foot</b></td><td>walking.</td></tr></table><div class="au"><span class="code">&#9679; T07-A01</span><audio controls preload="none" src="Audio/T07-A01.mp3"></audio></div></div>`);
+slide("T07 \u00b7 7.1 MEETING POINTS|PAGE 2",`<h2>7.1&nbsp; Meeting points</h2><div class="grow"><table class="tight"><tr><th>Place</th><th>Example</th></tr><tr><td><b>the hotel lobby</b></td><td>Let&rsquo;s meet in the hotel lobby.</td></tr><tr><td><b>the main gate</b></td><td>I&rsquo;ll wait for you at the main gate.</td></tr><tr><td><b>the pier</b></td><td>The ferry leaves from the pier.</td></tr><tr><td><b>the ticket office</b></td><td>We buy tickets at the ticket office.</td></tr><tr><td><b>the exit</b></td><td>Meet me at Exit 1.</td></tr></table><div class="au"><span class="code">&#9679; T07-A01</span><audio controls preload="none" src="Audio/T07-A01.mp3"></audio></div></div>`);
+slide("T07 \u00b7 7.1B \u00b7 7.1C|PAGE 2",`<h2>7.1B&nbsp; Transport word &nbsp;·&nbsp; 7.1C&nbsp; Meeting point</h2><div class="grow"><div class="cols"><div class="col"><table class="qa"><tr><td class="n">1</td><td>We cross the river by ___</td><td style="width:30%"><span class="rv ans">ferry</span></td></tr><tr><td class="n">2</td><td>Wat Pho is near Sanam Chai ___</td><td style="width:30%"><span class="rv ans">MRT station</span></td></tr><tr><td class="n">3</td><td>The tour ___ picks you up at seven.</td><td style="width:30%"><span class="rv ans">van</span></td></tr><tr><td class="n">4</td><td>Agree the price before you get in the ___</td><td style="width:30%"><span class="rv ans">tuk-tuk</span></td></tr><tr><td class="n">5</td><td>It&rsquo;s only five minutes on ___</td><td style="width:30%"><span class="rv ans">foot</span></td></tr></table></div><div class="col"><table class="qa"><tr><td class="n">1</td><td>&ldquo;Please wait for me by the river. The boat leaves at ten.&rdquo;</td><td style="width:34%"><span class="rv ans">the pier</span></td></tr><tr><td class="n">2</td><td>&ldquo;See you downstairs at the hotel at half past eight.&rdquo;</td><td style="width:34%"><span class="rv ans">the hotel lobby</span></td></tr><tr><td class="n">3</td><td>&ldquo;Come up from the station and wait at the top of the stairs.&rdquo;</td><td style="width:34%"><span class="rv ans">the exit</span></td></tr><tr><td class="n">4</td><td>&ldquo;Wait for me in front of the temple, at the big door.&rdquo;</td><td style="width:34%"><span class="rv ans">the main gate</span></td></tr></table></div></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T07 \u00b7 7.2 MEETING THE CUSTOMER|PAGE 3",`<h2>7.2&nbsp; Model Dialogue 1 &mdash; in the hotel lobby<button class="vbtn" onclick="playVid(&#39;Video/T07_D1_Meeting_the_Customer.mp4&#39;)">&#9654; Video</button></h2><div class="grow"><div class="dlg cz"><div class="who">GUIDE</div><div class="ln">Good morning, Mr Park. Welcome to Bangkok. I&rsquo;m Alice, your guide from UTK Travel.</div><div class="who k">MINHO</div><div class="ln">Good morning, Alice. Nice to meet you.</div><div class="who">GUIDE</div><div class="ln">Nice to meet you too. Our van is outside. We leave at half past eight.</div><div class="who k">MINHO</div><div class="ln">How long does it take to get to Wat Pho?</div><div class="who">GUIDE</div><div class="ln">About twenty minutes by van. The van stops near the main gate.</div><div class="who k">MINHO</div><div class="ln">Great. Do I need anything?</div><div class="who">GUIDE</div><div class="ln">Please bring some water and a hat. It&rsquo;s very hot today. And you should wear long trousers, because it&rsquo;s a temple.</div><div class="who k">MINHO</div><div class="ln">Oh, I&rsquo;m wearing shorts. I&rsquo;ll change. I&rsquo;ll be back in five minutes.</div><div class="who">GUIDE</div><div class="ln">No problem. So, we meet here in the lobby at twenty-five past eight. Is that right?</div><div class="who k">MINHO</div><div class="ln">Yes, that&rsquo;s right. See you soon.</div></div><div class="au"><span class="code">&#9679; T07-A02</span><audio controls preload="none" src="Audio/T07-A02.mp3"></audio><button data-t="5.9">Part 1 &#9656;</button><button data-t="59.0">Part 2 &#9656;</button></div></div>`);
+slide("T07 \u00b7 7.2C \u00b7 THE MEETING FRAME|PAGE 3",`<h2>7.2C&nbsp; Answer &nbsp;·&nbsp; the meeting frame</h2><div class="grow"><div class="cols"><div class="col"><table class="qa"><tr><td class="n">1</td><td>What time does the van leave?</td><td style="width:48%"><span class="rv ans">at half past eight (8.30)</span></td></tr><tr><td class="n">2</td><td>How long does it take to get to Wat Pho?</td><td style="width:48%"><span class="rv ans">about twenty minutes (by van)</span></td></tr><tr><td class="n">3</td><td>What should Mr Park bring?</td><td style="width:48%"><span class="rv ans">some water and a hat</span></td></tr><tr><td class="n">4</td><td>Why does he need to change?</td><td style="width:48%"><span class="rv ans">He is wearing shorts. He should wear long trousers in a temple.</span></td></tr><tr><td class="n">5</td><td>Where and when do they meet again?</td><td style="width:48%"><span class="rv ans">in the hotel lobby at twenty-five past eight (8.25)</span></td></tr></table></div><div class="col"><table class="tight"><tr><th>When you meet</th><th>Say</th></tr><tr><td><b>Say when</b></td><td>We leave at half past eight.</td></tr><tr><td><b>Say where</b></td><td>Let&rsquo;s meet in the lobby.</td></tr><tr><td><b>Say what to bring</b></td><td>Please bring some water and a hat.</td></tr><tr><td><b>Check</b></td><td>So, we meet here in the lobby at twenty-five past eight. Is that right?</td></tr></table></div></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T07 \u00b7 7.3 HOW LONG AND HOW MUCH|PAGE 4",`<h2>7.3&nbsp; How long and how much</h2><div class="grow"><table class="tight"><tr><th>The customer asks</th><th>The guide says</th></tr><tr><td>How long does it take?</td><td>It takes about twenty minutes by van.</td></tr><tr><td>Is it far?</td><td>No, it&rsquo;s about five minutes on foot. / Yes, it&rsquo;s about an hour by car.</td></tr><tr><td>How much is it?</td><td>It&rsquo;s about five baht. / It&rsquo;s included in the tour.</td></tr><tr><td>How do we get there?</td><td>We take the ferry. / We go by MRT.</td></tr></table><div class="tip" style="border-color:var(--coral)"><span class="lb">WATCH OUT</span><p>Say about with times and prices. Traffic changes and prices change. About is honest: It takes about twenty minutes.</p></div><div class="au"><span class="code">&#9679; T07-A03</span><audio controls preload="none" src="Audio/T07-A03.mp3"></audio><button data-t="6.7">Part 1 &#9656;</button><button data-t="40.4">Part 2 &#9656;</button></div></div>`);
+slide("T07 \u00b7 7.3B \u00b7 7.3C|PAGE 4",`<h2>7.3B&nbsp; Listen and complete &nbsp;·&nbsp; 7.3C</h2><div class="grow"><table class="tight"><tr><th></th><th>Where to</th><th>How</th><th>How long</th><th>How much</th></tr><tr><td>1</td><td><span class="rv ans">Wat Arun</span></td><td><span class="rv ans">by ferry</span></td><td><span class="rv ans">five minutes</span></td><td><span class="rv ans">about five baht</span></td></tr><tr><td>2</td><td><span class="rv ans">the hotel</span></td><td><span class="rv ans">by taxi</span></td><td><span class="rv ans">thirty minutes</span></td><td><span class="rv ans">about one hundred and fifty baht</span></td></tr><tr><td>3</td><td><span class="rv ans">Chinatown</span></td><td><span class="rv ans">by MRT</span></td><td><span class="rv ans">five minutes</span></td><td><span class="rv ans">about twenty baht</span></td></tr><tr><td>4</td><td><span class="rv ans">the airport</span></td><td><span class="rv ans">by van</span></td><td><span class="rv ans">one hour</span></td><td><span class="rv ans">included in the tour</span></td></tr></table><p class="qh"><br>7.3C &nbsp; THE GUIDE SAYS</p><table class="qa"><tr><td class="n">1</td><td>Wat Pho → Tha Tien Pier, on foot, 5 minutes</td><td style="width:50%"><span class="rv ans">It takes about five minutes on foot.</span></td></tr><tr><td class="n">2</td><td>Hotel → Wat Pho, by van, 20 minutes</td><td style="width:50%"><span class="rv ans">It takes about twenty minutes by van.</span></td></tr><tr><td class="n">3</td><td>the ferry, about 5 baht</td><td style="width:50%"><span class="rv ans">It&rsquo;s about five baht.</span></td></tr></table><div class="au"><span class="code">&#9679; T07-A03</span><audio controls preload="none" src="Audio/T07-A03.mp3"></audio><button data-t="6.7">Part 1 &#9656;</button><button data-t="40.4">Part 2 &#9656;</button></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T07 \u00b7 7.4 DIRECTION WORDS|PAGE 5",`<h2>7.4&nbsp; Direction words &mdash; point to the sign</h2><div class="grow"><img class="fig" src="Illustrations/signs.png" style="width:700px;margin:0 auto 10px"><div class="signs"><div><b>1</b>&nbsp; Go straight on.</div><div><b>2</b>&nbsp; Turn left.</div><div><b>3</b>&nbsp; Turn right.</div><div><b>4</b>&nbsp; It&rsquo;s on your left.</div><div><b>5</b>&nbsp; It&rsquo;s on your right.</div><div><b>6</b>&nbsp; Cross the road.</div><div><b>7</b>&nbsp; Go to the end of the road.</div><div><b>8</b>&nbsp; It&rsquo;s opposite the gate.</div><div><b>9</b>&nbsp; It&rsquo;s next to the café.</div></div><div class="au"><span class="code">&#9679; T07-A04</span><audio controls preload="none" src="Audio/T07-A04.mp3"></audio><button data-t="5.9">Part 1 &#9656;</button><button data-t="45.5">Part 2 &#9656;</button></div></div>`);
+slide("T07 \u00b7 7.4B \u00b7 7.4C|PAGE 5",`<h2>7.4B&nbsp; Complete &nbsp;·&nbsp; 7.4C&nbsp; Left or right?</h2><div class="grow"><div class="cols"><div class="col"><table class="qa"><tr><td class="n">1</td><td>The café is ___ the main gate. You can see it across the road.</td><td style="width:26%"><span class="rv ans">opposite</span></td></tr><tr><td class="n">2</td><td>The pharmacy is ___ the market.</td><td style="width:26%"><span class="rv ans">next to</span></td></tr><tr><td class="n">3</td><td>Walk to the ___ of the road, then turn right.</td><td style="width:26%"><span class="rv ans">end</span></td></tr><tr><td class="n">4</td><td>Be careful when you ___ the road.</td><td style="width:26%"><span class="rv ans">cross</span></td></tr></table></div><div class="col"><table class="qa"><tr><td class="n">1</td><td>Turn left at the corner.</td><td style="width:22%"><span class="rv ans">left</span></td></tr><tr><td class="n">2</td><td>The pier is on your right.</td><td style="width:22%"><span class="rv ans">right</span></td></tr><tr><td class="n">3</td><td>Turn right onto Maharat Road.</td><td style="width:22%"><span class="rv ans">right</span></td></tr><tr><td class="n">4</td><td>The museum is on your left.</td><td style="width:22%"><span class="rv ans">left</span></td></tr><tr><td class="n">5</td><td>Go straight on, then turn left.</td><td style="width:22%"><span class="rv ans">left</span></td></tr></table></div></div><div class="au"><span class="code">&#9679; T07-A04</span><audio controls preload="none" src="Audio/T07-A04.mp3"></audio><button data-t="5.9">Part 1 &#9656;</button><button data-t="45.5">Part 2 &#9656;</button></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T07 \u00b7 PRACTICE A|PAGE 6",`<h2>Practice A &mdash; 7A&nbsp; Transport &nbsp;·&nbsp; 7B&nbsp; One word</h2><div class="grow"><div class="cols"><div class="col"><table class="qa"><tr><td class="n">1</td><td>Cross the river to Wat Arun</td><td style="width:30%"><span class="rv ans">ferry</span></td></tr><tr><td class="n">2</td><td>A group of ten from the hotel to the airport</td><td style="width:30%"><span class="rv ans">van</span></td></tr><tr><td class="n">3</td><td>From Wat Pho to Chinatown, fast and cool</td><td style="width:30%"><span class="rv ans">MRT</span></td></tr><tr><td class="n">4</td><td>A short ride, price agreed first</td><td style="width:30%"><span class="rv ans">tuk-tuk</span></td></tr></table></div><div class="col"><table class="qa"><tr><td class="n">1</td><td>Let&rsquo;s ___ in the lobby at eight.</td><td style="width:24%"><span class="rv ans">meet</span></td></tr><tr><td class="n">2</td><td>How long does it ___?</td><td style="width:24%"><span class="rv ans">take</span></td></tr><tr><td class="n">3</td><td>It takes ___ twenty minutes by van.</td><td style="width:24%"><span class="rv ans">about</span></td></tr><tr><td class="n">4</td><td>Please ___ some water and a hat.</td><td style="width:24%"><span class="rv ans">bring</span></td></tr><tr><td class="n">5</td><td>So, we meet at the main gate at two. Is that ___?</td><td style="width:24%"><span class="rv ans">right</span></td></tr></table></div></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T07 \u00b7 PRACTICE A \u00b7 7C|PAGE 6",`<h2>Practice A &mdash; 7C&nbsp; Correct it</h2><div class="grow"><table class="qa"><tr><td class="n">1</td><td>It take about ten minutes.</td><td style="width:50%"><span class="rv ans">It takes about ten minutes.</span></td></tr><tr><td class="n">2</td><td>We go to Wat Arun by the ferry.</td><td style="width:50%"><span class="rv ans">We go to Wat Arun by ferry.</span></td></tr><tr><td class="n">3</td><td>How long it takes?</td><td style="width:50%"><span class="rv ans">How long does it take?</span></td></tr><tr><td class="n">4</td><td>Meet me in lobby.</td><td style="width:50%"><span class="rv ans">Meet me in the lobby.</span></td></tr></table></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T07 \u00b7 7.5 FOLLOWING THE MAP|PAGE 7",`<h2>7.5&nbsp; From Wat Pho to Tha Tien Pier</h2><div class="grow" style="flex-direction:row;gap:24px;align-items:center"><img class="fig" src="Illustrations/map.png" style="width:600px;"><div style="flex:1"><ol class="steps"><li>Come out of the main gate and turn right.</li><li>Walk to the end of Chetuphon Road.</li><li>Turn right onto Maharat Road.</li><li>Go straight on, past the pharmacy.</li><li>At the next corner, turn left into Tha Tien Market.</li><li>The pier is at the end, by the river.</li></ol><div class="au"><span class="code">&#9679; T07-A05</span><audio controls preload="none" src="Audio/T07-A05.mp3"></audio><button data-t="5.8">Part 1 &#9656;</button><button data-t="40.8">Part 2 &#9656;</button></div></div></div>`);
+slide("T07 \u00b7 MAP TOOL|PAGE 7",`<h2>Try it: choose a start and an end</h2><div class="grow"><div id="mapbox">
+ <svg id="mapsvg" viewBox="0 0 900 640" xmlns="http://www.w3.org/2000/svg"><rect x='0' y='0' width='900' height='640' fill='#FFF6E5'/><rect x='88' y='0' width='112' height='640' fill='#8FD3FF'/><text x='144' y='560' text-anchor='middle' font-family='Google Sans Flex, Arial, sans-serif' font-size='17' font-weight='800' fill='#3D4DB7' transform='rotate(-90 144 560)'>Chao Phraya River</text><line x1='315' y1='20' x2='315' y2='620' stroke='#D9DCE8' stroke-width='30' stroke-linecap='square'/><line x1='775' y1='20' x2='775' y2='620' stroke='#D9DCE8' stroke-width='30' stroke-linecap='square'/><line x1='200' y1='235' x2='775' y2='235' stroke='#D9DCE8' stroke-width='30' stroke-linecap='square'/><line x1='315' y1='465' x2='775' y2='465' stroke='#D9DCE8' stroke-width='30' stroke-linecap='square'/><text x='315' y='140' text-anchor='middle' font-family='Google Sans Flex, Arial, sans-serif' font-size='14' font-weight='700' fill='#555' transform='rotate(-90 315 140)'>Maharat Road</text><text x='775' y='140' text-anchor='middle' font-family='Google Sans Flex, Arial, sans-serif' font-size='14' font-weight='700' fill='#555' transform='rotate(-90 775 140)'>Sanam Chai Road</text><text x='560' y='240' text-anchor='middle' font-family='Google Sans Flex, Arial, sans-serif' font-size='14' font-weight='700' fill='#555'>Thai Wang Road</text><text x='560' y='470' text-anchor='middle' font-family='Google Sans Flex, Arial, sans-serif' font-size='14' font-weight='700' fill='#555'>Chetuphon Road</text><rect x='340' y='24' width='410' height='190' rx='10' fill='#FFF3C4' stroke='#1F2340' stroke-width='2'/><text x='545.0' y='126.0' text-anchor='middle' font-family='Google Sans Flex, Arial, sans-serif' font-size='22' font-weight='800' fill='#1F2340'>The Grand Palace</text><rect x='340' y='256' width='410' height='188' rx='10' fill='#FFE1DD' stroke='#1F2340' stroke-width='2'/><text x='545.0' y='350.0' text-anchor='middle' font-family='Google Sans Flex, Arial, sans-serif' font-size='22' font-weight='800' fill='#1F2340'>Wat Pho</text><text x='545.0' y='376.0' text-anchor='middle' font-family='Google Sans Flex, Arial, sans-serif' font-size='14' font-weight='600' fill='#555'>the reclining Buddha</text><path d='M440 330 l0 -26 l60 0 l0 26z' fill='#FFC23D' stroke='#1F2340' stroke-width='2'/><path d='M432 304 l38 -24 l38 24z' fill='#FF9A3C' stroke='#1F2340' stroke-width='2'/><path d='M448 280 l22 -18 l22 18z' fill='#FF9A3C' stroke='#1F2340' stroke-width='2'/><line x1='470' y1='262' x2='470' y2='244' stroke='#1F2340' stroke-width='3'/><rect x='340' y='486' width='410' height='134' rx='10' fill='#FFEFA3' stroke='#1F2340' stroke-width='2'/><text x='545.0' y='560.0' text-anchor='middle' font-family='Google Sans Flex, Arial, sans-serif' font-size='22' font-weight='800' fill='#1F2340'>Museum Siam</text><rect x='520' y='432' width='50' height='22' rx='4' fill='#E5484D' stroke='#1F2340' stroke-width='2'/><text x='545' y='425' text-anchor='middle' font-family='Google Sans Flex, Arial, sans-serif' font-size='12' font-weight='800' fill='#E5484D'>MAIN GATE</text><circle cx='775' cy='540' r='17' fill='#3D4DB7' stroke='white' stroke-width='3'/><text x='775' y='546' text-anchor='middle' font-family='Google Sans Flex, Arial, sans-serif' font-size='17' font-weight='800' fill='white'>M</text><text x='800' y='516' text-anchor='start' font-family='Google Sans Flex, Arial, sans-serif' font-size='14' font-weight='800' fill='#3D4DB7'>MRT</text><text x='800' y='534' text-anchor='start' font-family='Google Sans Flex, Arial, sans-serif' font-size='13' font-weight='700' fill='#3D4DB7'>Sanam Chai</text><text x='800' y='552' text-anchor='start' font-family='Google Sans Flex, Arial, sans-serif' font-size='13' font-weight='700' fill='#3D4DB7'>Exit 1</text><rect x='222' y='284' width='72' height='46' fill='#FFF6E5' stroke='#1F2340' stroke-width='2'/><rect x='218' y='266' width='16' height='18' fill='#FF6B5B'/><rect x='234' y='266' width='16' height='18' fill='#FFFFFF'/><rect x='250' y='266' width='16' height='18' fill='#FF6B5B'/><rect x='266' y='266' width='16' height='18' fill='#FFFFFF'/><rect x='282' y='266' width='16' height='18' fill='#FF6B5B'/><circle cx='244' cy='306' r='7' fill='#FFC23D'/><circle cx='262' cy='306' r='7' fill='#E5484D'/><circle cx='278' cy='306' r='7' fill='#5CC86F'/><text x='258' y='350' text-anchor='middle' font-family='Google Sans Flex, Arial, sans-serif' font-size='12' font-weight='800' fill='#1F2340'>Tha Tien</text><text x='258' y='364' text-anchor='middle' font-family='Google Sans Flex, Arial, sans-serif' font-size='12' font-weight='800' fill='#1F2340'>Market</text><rect x='196' y='214' width='16' height='44' rx='3' fill='#8D5A3B'/><text x='204' y='204' text-anchor='middle' font-family='Google Sans Flex, Arial, sans-serif' font-size='13' font-weight='800' fill='#3D4DB7'>PIER</text><g transform='translate(258 440)'><rect x='-24' y='-24' width='48' height='48' rx='8' fill='white' stroke='#1F2340' stroke-width='2'/><rect x='-6' y='-16' width='12' height='32' fill='#5CC86F'/><rect x='-16' y='-6' width='32' height='12' fill='#5CC86F'/></g><text x='258' y='482' text-anchor='middle' font-family='Google Sans Flex, Arial, sans-serif' font-size='12' font-weight='800' fill='#1F2340'>pharmacy</text><path d='M196 236 C 160 220, 120 230, 82 246' stroke='#1F2340' stroke-width='3' stroke-dasharray='9 7' fill='none'/><text x='140' y='212' text-anchor='middle' font-family='Google Sans Flex, Arial, sans-serif' font-size='13' font-weight='800' fill='#1F2340'>ferry</text><path d='M14 300 l0 -26 l60 0 l0 26z' fill='#FFC23D' stroke='#1F2340' stroke-width='2'/><path d='M6 274 l38 -24 l38 24z' fill='#8E6CEF' stroke='#1F2340' stroke-width='2'/><path d='M22 250 l22 -18 l22 18z' fill='#8E6CEF' stroke='#1F2340' stroke-width='2'/><line x1='44' y1='232' x2='44' y2='214' stroke='#1F2340' stroke-width='3'/><text x='44' y='326' text-anchor='middle' font-family='Google Sans Flex, Arial, sans-serif' font-size='14' font-weight='800' fill='#1F2340'>Wat Arun</text><g transform='translate(850 610)'><path d='M0 -40 l10 22 h-20z' fill='#1F2340'/><text x='0' y='-46' text-anchor='middle' font-family='Google Sans Flex, Arial, sans-serif' font-size='16' font-weight='800' fill='#1F2340'>N</text></g><g id='marks'></g><g id="rt"></g></svg>
+ <div id="mapside"><span class="lb">START</span><div class="row" id="mstart"></div><span class="lb">END</span><div class="row" id="mend"></div>
+ <div class="row"><button onclick="mShow()">Show the route</button><button onclick="mWords()" id="mwb">Show the words</button></div>
+ <ol id="msteps" class="hide"></ol></div></div></div>`);
+slide("T07 \u00b7 7.5B \u00b7 7.5C|PAGE 7",`<h2>7.5B&nbsp; Where does it end? &nbsp;·&nbsp; 7.5C</h2><div class="grow"><table class="qa"><tr><td class="n">1</td><td>From Wat Pho main gate: Come out of the main gate and cross Chetuphon Road. It&rsquo;s opposite the gate.</td><td style="width:24%"><span class="rv ans">Museum Siam</span></td></tr><tr><td class="n">2</td><td>From Wat Pho main gate: Come out of the main gate and turn left. Walk to Sanam Chai Road and turn right. It&rsquo;s on your right, in front of the museum.</td><td style="width:24%"><span class="rv ans">MRT Sanam Chai, Exit 1</span></td></tr><tr><td class="n">3</td><td>From Tha Tien Pier: Walk through the market to Maharat Road. Turn right and go straight on. At the corner, turn left onto Chetuphon Road. It&rsquo;s on your left.</td><td style="width:24%"><span class="rv ans">Wat Pho main gate</span></td></tr></table><p class="qh"><br>7.5C &nbsp; FROM MRT SANAM CHAI, EXIT 1, TO WAT PHO MAIN GATE.</p><p style="font-size:19px"><span class="rv ans">Walk along Sanam Chai Road to Chetuphon Road (go north). Turn left onto Chetuphon Road. The main gate is on your right.</span></p><div class="au"><span class="code">&#9679; T07-A05</span><audio controls preload="none" src="Audio/T07-A05.mp3"></audio><button data-t="5.8">Part 1 &#9656;</button><button data-t="40.8">Part 2 &#9656;</button></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T07 \u00b7 7.6 SAFETY ADVICE|PAGE 8",`<h2>7.6&nbsp; Four ways to give advice</h2><div class="grow"><img class="fig" src="Illustrations/safety.png" style="width:880px;"><table class="tight"><tr><th>Form</th><th>Example</th><th>Use it for</th></tr><tr><td><b>You should &hellip;</b></td><td>You should wear a hat.</td><td>good advice</td></tr><tr><td><b>Please don&rsquo;t &hellip;</b></td><td>Please don&rsquo;t stand up on the boat.</td><td>do not do this</td></tr><tr><td><b>Be careful &hellip;</b></td><td>Be careful when you cross the road.</td><td>there is a danger</td></tr><tr><td><b>Make sure you &hellip;</b></td><td>Make sure you drink lots of water.</td><td>do not forget</td></tr></table><div class="tip" style="border-color:var(--coral)"><span class="lb">WATCH OUT</span><p>In Thailand cars drive on the left. When a customer crosses the road, the first traffic comes from the right. Many visitors look the wrong way.</p></div></div>`);
+slide("T07 \u00b7 7.6 THE ADVICE|PAGE 8",`<h2>7.6A&nbsp; Situation and advice</h2><div class="grow"><table class="tight"><tr><th></th><th>Situation</th><th>Advice</th></tr><tr><td>a</td><td><b>The sun</b></td><td>Make sure you drink lots of water. You should wear a hat.</td></tr><tr><td>b</td><td><b>The temple</b></td><td>Please cover your shoulders and knees.</td></tr><tr><td>c</td><td><b>The road</b></td><td>Be careful when you cross. The traffic comes from the right.</td></tr><tr><td>d</td><td><b>Your bag</b></td><td>Keep your bag in front of you in crowded places.</td></tr><tr><td>e</td><td><b>The boat</b></td><td>Please wait until the boat stops. Hold the rail.</td></tr><tr><td>f</td><td><b>A tuk-tuk</b></td><td>Agree the price before you get in.</td></tr><tr><td>g</td><td><b>A stranger</b></td><td>If someone says the temple is closed today, check at the gate.</td></tr></table><div class="au"><span class="code">&#9679; T07-A06</span><audio controls preload="none" src="Audio/T07-A06.mp3"></audio><button data-t="5.6">Part 1 &#9656;</button><button data-t="46.9">Part 2 &#9656;</button></div></div>`);
+slide("T07 \u00b7 7.6B \u00b7 7.6C|PAGE 8",`<h2>7.6B&nbsp; Which advice? &nbsp;·&nbsp; 7.6C&nbsp; How does it start?</h2><div class="grow"><div class="cols"><div class="col"><table class="qa"><tr><td class="n">1</td><td>&ldquo;I&rsquo;m going to take a tuk-tuk to Chinatown.&rdquo;</td><td style="width:16%"><span class="rv ans">f</span></td></tr><tr><td class="n">2</td><td>&ldquo;It&rsquo;s so hot. I feel a bit tired.&rdquo;</td><td style="width:16%"><span class="rv ans">a</span></td></tr><tr><td class="n">3</td><td>&ldquo;A man says Wat Pho is closed today.&rdquo;</td><td style="width:16%"><span class="rv ans">g</span></td></tr><tr><td class="n">4</td><td>&ldquo;Can I wear this vest in the temple?&rdquo;</td><td style="width:16%"><span class="rv ans">b</span></td></tr></table></div><div class="col"><table class="qa"><tr><td class="n">1</td><td>Can I stand at the front of the boat to take photos?</td><td style="width:30%"><span class="rv ans">Please don&rsquo;t</span></td></tr><tr><td class="n">2</td><td>It&rsquo;s very crowded here.</td><td style="width:30%"><span class="rv ans">Be careful</span></td></tr><tr><td class="n">3</td><td>I forgot my hat.</td><td style="width:30%"><span class="rv ans">You should</span></td></tr><tr><td class="n">4</td><td>Shall we cross here?</td><td style="width:30%"><span class="rv ans">Make sure you</span></td></tr></table></div></div><div class="au"><span class="code">&#9679; T07-A06</span><audio controls preload="none" src="Audio/T07-A06.mp3"></audio><button data-t="5.6">Part 1 &#9656;</button><button data-t="46.9">Part 2 &#9656;</button></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T07 \u00b7 7.7 AT THE PIER|PAGE 9",`<h2>7.7&nbsp; Model Dialogue 2 &mdash; at the pier<button class="vbtn" onclick="playVid(&#39;Video/T07_D2_At_the_Pier.mp4&#39;)">&#9654; Video</button></h2><div class="grow"><div class="dlg cz"><div class="who">GUIDE</div><div class="ln">That was the reclining Buddha. Now we&rsquo;re going to Wat Arun. We take the ferry from Tha Tien Pier.</div><div class="who k">MINHO</div><div class="ln">Is it far?</div><div class="who">GUIDE</div><div class="ln">No, it&rsquo;s about five minutes on foot. We come out of the main gate and turn right. We walk to the end of Chetuphon Road.</div><div class="who k">MINHO</div><div class="ln">Okay.</div><div class="who">GUIDE</div><div class="ln">Then we turn right onto Maharat Road and go straight on, past the pharmacy. At the next corner, we turn left into the market. The pier is at the end.</div><div class="who k">MINHO</div><div class="ln">Do I need a ticket?</div><div class="who">GUIDE</div><div class="ln">Yes. We buy it at the ticket office. It&rsquo;s only a few baht.</div><div class="who">GUIDE</div><div class="ln">Here&rsquo;s the boat. Please wait until it stops. Then hold the rail and mind your step.</div><div class="who k">MINHO</div><div class="ln">The boat is moving a lot!</div><div class="who">GUIDE</div><div class="ln">Don&rsquo;t worry. Sit in the middle and keep your bag on your lap. Be careful with your phone near the water.</div><div class="who k">MINHO</div><div class="ln">Thanks, Alice. Wat Arun looks beautiful from here.</div></div><div class="au"><span class="code">&#9679; T07-A07</span><audio controls preload="none" src="Audio/T07-A07.mp3"></audio></div></div>`);
+slide("T07 \u00b7 7.7B \u00b7 7.7C|PAGE 9",`<h2>7.7B&nbsp; The route in order &nbsp;·&nbsp; 7.7C</h2><div class="grow"><div class="cols"><div class="col"><table class="qa"><tr><td class="n">1</td><td>Turn right onto Maharat Road.</td><td style="width:16%"><span class="rv ans">3</span></td></tr><tr><td class="n">2</td><td>Come out of the main gate and turn right.</td><td style="width:16%"><span class="rv ans">1</span></td></tr><tr><td class="n">3</td><td>Turn left into the market.</td><td style="width:16%"><span class="rv ans">5</span></td></tr><tr><td class="n">4</td><td>Walk to the end of Chetuphon Road.</td><td style="width:16%"><span class="rv ans">2</span></td></tr><tr><td class="n">5</td><td>Go straight on, past the pharmacy.</td><td style="width:16%"><span class="rv ans">4</span></td></tr></table></div><div class="col"><table class="qa"><tr><td class="n">1</td><td>How long does it take to walk to the pier?</td><td style="width:50%"><span class="rv ans">about five minutes</span></td></tr><tr><td class="n">2</td><td>Where do they buy the ticket?</td><td style="width:50%"><span class="rv ans">at the ticket office</span></td></tr><tr><td class="n">3</td><td>Give two pieces of safety advice from the boat.</td><td style="width:50%"><span class="rv ans">Wait until it stops. Hold the rail. Mind your step. Sit in the middle. Keep your bag on your lap. Be careful with your phone. (any two)</span></td></tr></table></div></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T07 \u00b7 7.8 BOOKING THE TRANSFER|PAGE 10",`<h2>7.8&nbsp; Booking the transfer</h2><div class="grow" style="flex-direction:row;gap:26px;align-items:center"><div style="flex:1"><table class="tight"><tr><th>Ask about</th><th>Say</th></tr><tr><td><b>Which airport?</b></td><td>Which airport, Suvarnabhumi or Don Mueang?</td></tr><tr><td><b>Time</b></td><td>What time is your flight? · The van should pick you up at seven o&rsquo;clock.</td></tr><tr><td><b>Place</b></td><td>Where shall we pick you up? · From the hotel lobby.</td></tr><tr><td><b>People</b></td><td>How many people are travelling?</td></tr><tr><td><b>Flight</b></td><td>Can I have your flight number, please?</td></tr><tr><td><b>Check</b></td><td>Let me check. The van will pick you up from &hellip; at &hellip; Is that right?</td></tr></table><div class="au"><span class="code">&#9679; T07-A08</span><audio controls preload="none" src="Audio/T07-A08.mp3"></audio><button data-t="5.9">Part 1 &#9656;</button><button data-t="65.4">Part 2 &#9656;</button></div></div><img class="fig" src="Illustrations/transfer.png" style="width:380px;"></div>`);
+slide("T07 \u00b7 7.8A \u00b7 7.8B \u00b7 7.8C|PAGE 10",`<h2>7.8A&nbsp; The form &nbsp;·&nbsp; 7.8B&nbsp; Right or wrong? &nbsp;·&nbsp; 7.8C</h2><div class="grow"><div class="cols"><div class="col"><table class="tight"><tr><th>Airport transfer</th><th></th></tr><tr><td>Airport</td><td><span class="rv ans">Suvarnabhumi</span></td></tr><tr><td>Flight time</td><td><span class="rv ans">10.40 a.m.</span></td></tr><tr><td>Pick-up time</td><td><span class="rv ans">7.00 a.m.</span></td></tr><tr><td>Pick-up place</td><td><span class="rv ans">the hotel lobby</span></td></tr><tr><td>People</td><td><span class="rv ans">1</span></td></tr><tr><td>Flight number</td><td><span class="rv ans">KE 219</span></td></tr></table></div><div class="col"><table class="qa"><tr><td class="n">1</td><td>6.30 a.m. · the hotel lobby · 2 people</td><td style="width:44%"><span class="rv ans">Right</span></td></tr><tr><td class="n">2</td><td>7.15 a.m. · the hotel lobby · 3 people</td><td style="width:44%"><span class="rv ans">Wrong &mdash; seven fifty, not seven fifteen</span></td></tr><tr><td class="n">3</td><td>5.45 a.m. · the hotel lobby · 4 people</td><td style="width:44%"><span class="rv ans">Wrong &mdash; the main gate, not the hotel lobby</span></td></tr></table><p class="qh"><br>7.8C</p><p style="font-size:18px"><span class="rv ans">Let me check. The van will pick you up from the hotel lobby at eight o&rsquo;clock. Two people, Don Mueang Airport. Is that right?</span></p></div></div><div class="au"><span class="code">&#9679; T07-A08</span><audio controls preload="none" src="Audio/T07-A08.mp3"></audio><button data-t="5.9">Part 1 &#9656;</button><button data-t="65.4">Part 2 &#9656;</button></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T07 \u00b7 PRACTICE B|PAGE 11",`<h2>Practice B &mdash; 7D&nbsp; Advice &nbsp;·&nbsp; 7F&nbsp; Order</h2><div class="grow"><div class="cols"><div class="col"><table class="qa"><tr><td class="n">1</td><td>___ drink lots of water. It&rsquo;s very hot.</td><td style="width:36%"><span class="rv ans">Make sure you</span></td></tr><tr><td class="n">2</td><td>___ stand up on the boat.</td><td style="width:36%"><span class="rv ans">Please don&rsquo;t</span></td></tr><tr><td class="n">3</td><td>___ when you cross the road.</td><td style="width:36%"><span class="rv ans">Be careful</span></td></tr><tr><td class="n">4</td><td>___ wear long trousers in the temple.</td><td style="width:36%"><span class="rv ans">You should</span></td></tr></table></div><div class="col"><table class="qa"><tr><td class="n">1</td><td>&ldquo;Can I have your flight number, please?&rdquo;</td><td style="width:14%"><span class="rv ans">4</span></td></tr><tr><td class="n">2</td><td>&ldquo;Which airport, Suvarnabhumi or Don Mueang?&rdquo;</td><td style="width:14%"><span class="rv ans">1</span></td></tr><tr><td class="n">3</td><td>&ldquo;Let me check. The van will pick you up from &hellip; Is that right?&rdquo;</td><td style="width:14%"><span class="rv ans">5</span></td></tr><tr><td class="n">4</td><td>&ldquo;How many people are travelling?&rdquo;</td><td style="width:14%"><span class="rv ans">3</span></td></tr><tr><td class="n">5</td><td>&ldquo;What time is your flight?&rdquo;</td><td style="width:14%"><span class="rv ans">2</span></td></tr></table></div></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T07 \u00b7 PRACTICE B \u00b7 7E|PAGE 11",`<h2>Practice B &mdash; 7E&nbsp; Tha Tien Pier &rarr; Museum Siam</h2><div class="grow" style="flex-direction:row;gap:26px;align-items:center"><img class="fig" src="Illustrations/map.png" style="width:560px;"><p style="flex:1;font-size:21px;line-height:1.55"><span class="rv ans">Walk through the market to Maharat Road. Turn right and go straight on. At the corner, turn left onto Chetuphon Road. Museum Siam is on your right, opposite the main gate of Wat Pho.</span></p></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T07 \u00b7 ROLE PLAY|PAGE 12",`<h2>Role Play &mdash; a day out</h2><div class="grow">
+ <div class="clk" data-s="300" style="font-size:72px;margin:0 0 8px">05:00</div>
+ <div class="trow" style="margin-bottom:16px"><button class="btn sm ghost" onclick="setClock(240)">4 min</button>
+ <button class="btn sm ghost" onclick="setClock(300)">5 min</button><button class="btn sm ghost" onclick="setClock(420)">7 min</button>
+ <button class="btn gob" onclick="startStop()">Start</button></div><div class="rcs"><div class="rc" style="background:#FFE1DD"><h3>STUDENT A · GUIDE</h3><ul><li>Meet the customer. Say when and where the van leaves.</li><li>Give directions on the map: from Wat Pho main gate to the place on your card.</li><li>Give safety advice for each problem the customer has.</li><li>Book the airport transfer. Read it back and check.</li></ul></div><div class="rc" style="background:#D2F3EF"><h3>STUDENT B · CUSTOMER</h3><ul><li>Use a customer card. Do not show it.</li><li>Follow the directions on your map. Say where you are.</li><li>Tell the guide your problems.</li><li>Ask for an airport transfer. Give your details.</li></ul></div></div></div>`);
+slide("T07 \u00b7 CUSTOMER CARDS|PAGE 12",`<h2>Customer cards &mdash; Student B keeps it secret</h2><div class="grow"><div class="rcs"><div class="rc" style="background:#E3F9EE"><h3>CUSTOMER 1</h3><ul><li>Ask the way to: <b>Tha Tien Pier</b></li><li>You are wearing shorts.</li><li>You want to stand on the boat for photos.</li><li>Transfer: Don Mueang · flight 9.15 a.m. · pick-up 6.00 a.m. · hotel lobby · 2 people · FD 3122</li></ul></div><div class="rc" style="background:#FFF0C7"><h3>CUSTOMER 2</h3><ul><li>Ask the way to: <b>MRT Sanam Chai, Exit 1</b></li><li>You forgot your water.</li><li>A man says Wat Pho is closed.</li><li>Transfer: Suvarnabhumi · flight 1.30 p.m. · pick-up 9.30 a.m. · hotel lobby · 3 people · TG 659</li></ul></div><div class="rc" style="background:#FFE1DD"><h3>CUSTOMER 3</h3><ul><li>Ask the way to: <b>Museum Siam</b></li><li>You want to take a tuk-tuk.</li><li>Your bag is open in a crowd.</li><li>Transfer: Suvarnabhumi · flight 11.50 p.m. · pick-up 7.45 p.m. · main gate · 4 people · OZ 742</li></ul></div></div></div>`);
+slide("T07 \u00b7 REVIEW|PAGE 13",`<h2>Review &mdash; 7G and 7H</h2><div class="grow"><div class="cols"><div class="col"><p class="qh">7G &nbsp; MATCH</p><table class="qa"><tr><td class="n">1</td><td>How long does it take?</td><td style="width:50%"><span class="rv ans">c  About twenty minutes by van.</span></td></tr><tr><td class="n">2</td><td>How much is it?</td><td style="width:50%"><span class="rv ans">a  It&rsquo;s about five baht.</span></td></tr><tr><td class="n">3</td><td>Where shall we meet?</td><td style="width:50%"><span class="rv ans">d  In the hotel lobby.</span></td></tr><tr><td class="n">4</td><td>Is it far?</td><td style="width:50%"><span class="rv ans">b  No, it&rsquo;s about five minutes on foot.</span></td></tr></table></div><div class="col"><p class="qh">7H &nbsp; YOUR REPLY</p><table class="qa"><tr><td class="n">1</td><td>Where is the pier?</td><td style="width:56%"><span class="rv ans">Turn right onto Maharat Road, then left into the market. The pier is at the end.</span></td></tr><tr><td class="n">2</td><td>I want to take a tuk-tuk.</td><td style="width:56%"><span class="rv ans">Agree the price before you get in.</span></td></tr><tr><td class="n">3</td><td>Can I wear shorts to Wat Pho?</td><td style="width:56%"><span class="rv ans">You should wear long trousers. Please cover your shoulders and knees.</span></td></tr><tr><td class="n">4</td><td>Book me a van to the airport at six.</td><td style="width:56%"><span class="rv ans">Let me check. The van will pick you up from the hotel lobby at six o&rsquo;clock. Is that right?</span></td></tr></table></div></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T07 \u00b7 WEEKLY EXIT EXAM|PAGE 14",`<h2>Weekly Exit Exam &middot; WE07 &mdash; one point per level</h2><div class="grow"><table class="tight"><tr><th>Level</th><th>Task</th><th>Say</th></tr><tr><td><b>1 Words</b></td><td>Say what four direction signs mean.</td><td><span style="font-size:18px">&ldquo;Turn left. Go straight on. It&rsquo;s on your right. Cross the road.&rdquo;</span></td></tr><tr><td><b>2 Directions</b></td><td>Give directions on the map from Wat Pho main gate to Tha Tien Pier.</td><td><span style="font-size:18px">&ldquo;Come out of the main gate and turn right &hellip; The pier is at the end.&rdquo;</span></td></tr><tr><td><b>3 Safety</b></td><td>The teacher says a problem. Give one piece of advice.</td><td><span style="font-size:18px">&ldquo;You should &hellip; / Please don&rsquo;t &hellip; / Be careful &hellip; / Make sure you &hellip;&rdquo;</span></td></tr><tr><td><b>4 Exchange</b></td><td>The teacher asks for an airport transfer. Read it back and check.</td><td><span style="font-size:18px">&ldquo;Let me check. The van will pick you up from &hellip; at &hellip; Two people. Is that right?&rdquo;</span></td></tr></table><p class="note" style="margin-top:14px">Your teacher plays the customer. One point per level. WE07 is one of ten Weekly Exit Exams, 4 points each, 40% of the course grade.</p></div>`);
+const INFO={
+"TOPIC 07 \u00b7 A DAY OUT WITH A CUSTOMER":`<h4>Purpose</h4><p>Opening slide. Topic 7 is taught on 19 January, the first class after the midterm.</p><h4>What to do</h4><ol><li>Show the picture: Alice meets her customer in the hotel lobby.</li><li>Say: today we follow one day, from the hotel to Wat Pho, the river and the airport transfer.</li></ol><h4>Time</h4><p>Plan about 225 minutes. Practice A and B can be homework.</p>`,
+"T07 \u00b7 LEARNING OUTCOMES":`<h4>Purpose</h4><p>The six things students will be able to do. They tick them again in 7I (page 13).</p><h4>What to do</h4><ol><li>Read them together.</li></ol>`,
+"T07 \u00b7 KEY IDEA":`<h4>Purpose</h4><p>Say where, say when, then check. The map is used all day.</p><h4>What to do</h4><ol><li>Show the map. Find Wat Pho, the main gate, the pier and the river.</li><li>Ask: "Where is north?" (at the top)</li></ol><h4>Time</h4><p>Opener about 8 minutes</p>`,
+"T07 \u00b7 7.1 TRANSPORT":`<h4>Purpose</h4><p>7.1A (page 2): six kinds of transport.</p><h4>What to do</h4><ol><li>Play T07-A01. Students repeat.</li><li>Ask which ones students have used in Bangkok.</li></ol><h4>Watch for</h4><p>by van, by ferry, on foot: no article.</p>`,
+"T07 \u00b7 7.1 MEETING POINTS":`<h4>Purpose</h4><p>7.1 (page 2): five meeting points.</p><h4>What to do</h4><ol><li>Read the examples. Students repeat.</li><li>Ask: where do we meet a customer for a day tour?</li></ol>`,
+"T07 \u00b7 7.1B \u00b7 7.1C":`<h4>Purpose</h4><p>Answers to 7.1B and 7.1C. Click or press A.</p>`,
+"T07 \u00b7 7.2 MEETING THE CUSTOMER":`<h4>Purpose</h4><p>Model Dialogue 1 (page 3).</p><h4>What to do</h4><ol><li>Press <b>&#9654; Video</b> or play T07-A02 Part 1.</li><li>Part 2: students repeat the guide’s lines.</li><li>Pairs read and swap.</li></ol><h4>Watch for</h4><p>The temple dress rule: Mr Park changes out of his shorts.</p>`,
+"T07 \u00b7 7.2C \u00b7 THE MEETING FRAME":`<h4>Purpose</h4><p>7.2C answers and the four moves of a meeting: when, where, what to bring, check.</p><h4>What to do</h4><ol><li>Drill the check line: So, we meet … Is that right?</li></ol>`,
+"T07 \u00b7 7.3 HOW LONG AND HOW MUCH":`<h4>Purpose</h4><p>7.3 (page 4): time and price questions.</p><h4>What to do</h4><ol><li>Play T07-A03 Part 1 for repetition.</li></ol><h4>Watch for</h4><p>It take → It takes. Use about with times and prices.</p>`,
+"T07 \u00b7 7.3B \u00b7 7.3C":`<h4>Purpose</h4><p>Check 7.3B (T07-A03 Part 2) and 7.3C.</p>`,
+"T07 \u00b7 7.4 DIRECTION WORDS":`<h4>Purpose</h4><p>7.4 (page 5): nine signs.</p><h4>What to do</h4><ol><li>Play T07-A04 Part 1. Students point to each sign as they repeat.</li><li>Stand with your back to the class to show left and right.</li></ol>`,
+"T07 \u00b7 7.4B \u00b7 7.4C":`<h4>Purpose</h4><p>Check 7.4B and 7.4C (T07-A04 Part 2).</p>`,
+"T07 \u00b7 PRACTICE A":`<h4>Purpose</h4><p>Check 7A and 7B (page 6). Practice A can be homework.</p>`,
+"T07 \u00b7 PRACTICE A \u00b7 7C":`<h4>Purpose</h4><p>Check 7C (page 6). Students say why each sentence is wrong.</p>`,
+"T07 \u00b7 7.5 FOLLOWING THE MAP":`<h4>Purpose</h4><p>7.5A (page 7): the route from the main gate to the pier.</p><h4>What to do</h4><ol><li>Play T07-A05 Part 1. Students trace the route with a finger.</li></ol><h4>Watch for</h4><p>Out of the main gate you face south, so the river is on your right. Students turn the map, not themselves.</p>`,
+"T07 \u00b7 MAP TOOL":`<h4>Purpose</h4><p>Tool. Choose a start and an end. The route is drawn on the map.</p><h4>What to do</h4><ol><li>Choose a route. Ask a student to give the directions first.</li><li>Then press Show the words to check.</li></ol><h4>Time</h4><p>Use it for 7.5B, 7.5C and the role play.</p>`,
+"T07 \u00b7 7.5B \u00b7 7.5C":`<h4>Purpose</h4><p>Check 7.5B (T07-A05 Part 2) and 7.5C. Show the route on the map tool.</p>`,
+"T07 \u00b7 7.6 SAFETY ADVICE":`<h4>Purpose</h4><p>7.6 (page 8): four forms of advice. All take the plain verb.</p><h4>What to do</h4><ol><li>Read the forms. Ask for one more example of each.</li></ol><h4>Watch for</h4><p>You should to wear, Please don’t to stand.</p>`,
+"T07 \u00b7 7.6 THE ADVICE":`<h4>Purpose</h4><p>7.6A: seven pieces of advice.</p><h4>What to do</h4><ol><li>Play T07-A06 Part 1. Students repeat.</li></ol><h4>Watch for</h4><p>The “temple is closed today” story is a common trick on tourists near Wat Pho. The answer is: check at the gate.</p>`,
+"T07 \u00b7 7.6B \u00b7 7.6C":`<h4>Purpose</h4><p>Check 7.6B and 7.6C (T07-A06 Part 2).</p>`,
+"T07 \u00b7 7.7 AT THE PIER":`<h4>Purpose</h4><p>Model Dialogue 2 (page 9).</p><h4>What to do</h4><ol><li>Press <b>&#9654; Video</b> or play T07-A07. Students follow the route on the map.</li><li>Pairs read and swap.</li></ol>`,
+"T07 \u00b7 7.7B \u00b7 7.7C":`<h4>Purpose</h4><p>Check 7.7B and 7.7C.</p>`,
+"T07 \u00b7 7.8 BOOKING THE TRANSFER":`<h4>Purpose</h4><p>7.8 (page 10): the transfer questions.</p><h4>What to do</h4><ol><li>Play T07-A08 Part 1. Students complete the form in 7.8A.</li></ol><h4>Watch for</h4><p>The flight number: letters with the NATO alphabet, digits one at a time, as in Topic 2.</p>`,
+"T07 \u00b7 7.8A \u00b7 7.8B \u00b7 7.8C":`<h4>Purpose</h4><p>Check 7.8A, 7.8B (T07-A08 Part 2) and 7.8C.</p>`,
+"T07 \u00b7 PRACTICE B":`<h4>Purpose</h4><p>Check 7D and 7F (page 11). Practice B can be homework.</p>`,
+"T07 \u00b7 PRACTICE B \u00b7 7E":`<h4>Purpose</h4><p>Check 7E. A student gives the directions first. Then show the route on the map tool (pier to Museum Siam).</p>`,
+"T07 \u00b7 ROLE PLAY":`<h4>Purpose</h4><p>Role Play (page 12). Pairs, then change roles.</p><h4>What to do</h4><ol><li>Student B chooses a customer card and keeps it hidden.</li><li>Start the timer.</li><li>Listen for: when and where, map directions, one advice form, the read-back.</li></ol><h4>Time</h4><p>About 25 minutes. Run WE07 at the same time.</p>`,
+"T07 \u00b7 CUSTOMER CARDS":`<h4>Purpose</h4><p>The three customer cards, for checking after the role play.</p>`,
+"T07 \u00b7 REVIEW":`<h4>Purpose</h4><p>Check 7G and 7H (page 13). 7I is a self-check.</p>`,
+"T07 \u00b7 WEEKLY EXIT EXAM":`<h4>Purpose</h4><p>WE07 (page 14). 4 points, one per level. The ten exams make 40% of the course grade.</p><h4>What to do</h4><ol><li>Each student speaks to you alone, about 2 minutes.</li><li>Level 2 uses the map. Level 3: read a problem from a customer card.</li></ol>`};
+
+// ---------- engine ----------
+const stage=document.getElementById('stage');
+stage.innerHTML=S.map((s,i)=>{
+ const[l,r]=s.k.split('|');
+ return `<section class="slide" id="s${i}">
+  <div class="kick"><span>${l}</span><span class="r">${r||''}</span></div>${s.h}</section>`;
+}).join('')+`<div id="bar"></div><div id="crs">1253205 · ENGLISH CONVERSATION IN SERVICE</div>
+ <div id="help">&#8592; &#8594; · A answers · I info · F fullscreen</div><div id="pg"></div>
+ <button id="ibtn" title="Teacher info (I)" onclick="togInfo()">i</button><div id="ipanel"></div>`;
+
+let n=0;const N=S.length;
+function show(i){
+ n=Math.max(0,Math.min(N-1,i));
+ document.querySelectorAll('.slide').forEach((el,j)=>el.classList.toggle('cur',j===n));
+ document.getElementById('pg').textContent=`T07 · ${String(n+1).padStart(2,'0')} / ${N}`;
+ document.getElementById('bar').style.width=((n+1)/N*100)+'%';
+ document.querySelectorAll('audio').forEach(a=>a.pause());
+ location.hash=n+1;
+ const ip=document.getElementById('ipanel');if(ip&&ip.classList.contains('on'))paintInfo();
+ {const ck=document.querySelector('#s'+n+' .clk');if(ck&&typeof setClock==='function')setClock(+ck.dataset.s);}
+}
+function togAns(b){b.closest('.slide').classList.toggle('on');}
+function paintInfo(){
+ const k=S[n].k.split('|')[0], p=document.getElementById('ipanel');
+ p.innerHTML=`<div class="ih">TEACHER INFO &nbsp;·&nbsp; SLIDE ${n+1}</div>`+(INFO[k]||'<p>No notes for this slide.</p>')+
+  `<p class="ix">Press I or Esc to close.</p>`;
+}
+function togInfo(force){
+ const p=document.getElementById('ipanel'),b=document.getElementById('ibtn');
+ const on=force===undefined?!p.classList.contains('on'):force;
+ if(on)paintInfo();
+ p.classList.toggle('on',on);b.classList.toggle('on',on);
+}
+addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')show(n+1);
+ else if(e.key==='ArrowLeft'||e.key==='PageUp')show(n-1);
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(N-1);
+ else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+ else if(e.key==='a'||e.key==='A'){document.getElementById('s'+n).classList.toggle('on');}
+ else if(e.key==='i'||e.key==='I'){togInfo();}
+ else if(e.key==='Escape'){togInfo(false);}
+});
+document.querySelectorAll('.rv').forEach(el=>el.addEventListener('click',()=>el.classList.toggle('on')));
+document.querySelectorAll('.au button').forEach(b=>b.addEventListener('click',()=>{
+ const a=b.parentElement.querySelector('audio');a.currentTime=parseFloat(b.dataset.t);a.play();
+}));
+
+
+
+const MP={gate:[545,454],pier:[204,236],mrt:[775,540],museum:[545,500],arun:[82,246]};
+const MNAME={gate:'Wat Pho main gate',pier:'Tha Tien Pier',mrt:'MRT Sanam Chai, Exit 1',museum:'Museum Siam',arun:'Wat Arun'};
+const ROUTES={
+ 'gate>pier':{p:[[545,454],[545,465],[315,465],[315,236],[204,236]],s:["Come out of the main gate and turn right.", "Walk to the end of Chetuphon Road.", "Turn right onto Maharat Road.", "Go straight on, past the pharmacy.", "At the next corner, turn left into Tha Tien Market.", "The pier is at the end, by the river."]},
+ 'gate>museum':{p:[[545,454],[545,500]],s:["Come out of the main gate and cross Chetuphon Road.","Museum Siam is opposite the gate."]},
+ 'gate>mrt':{p:[[545,454],[545,465],[775,465],[775,540]],s:["Come out of the main gate and turn left.","Walk to Sanam Chai Road and turn right.","The MRT exit is on your right, in front of the museum."]},
+ 'pier>gate':{p:[[204,236],[315,236],[315,465],[545,465],[545,454]],s:["Walk through the market to Maharat Road.","Turn right and go straight on.","At the corner, turn left onto Chetuphon Road.","The main gate is on your left."]},
+ 'pier>museum':{p:[[204,236],[315,236],[315,465],[545,465],[545,486]],s:["Walk through the market to Maharat Road.","Turn right and go straight on.","At the corner, turn left onto Chetuphon Road.","Museum Siam is on your right, opposite the main gate."]},
+ 'mrt>gate':{p:[[775,540],[775,465],[545,465],[545,454]],s:["Walk along Sanam Chai Road to Chetuphon Road.","Turn left onto Chetuphon Road.","The main gate is on your right."]},
+ 'pier>arun':{p:[[204,236],[160,222],[120,232],[82,246]],s:["Buy a ticket at the ticket office.","Wait until the boat stops, then get on.","Cross the river. Wat Arun is on the other side."]}
+};
+let mS='gate',mE='pier';
+function mPaint(){
+ const ends=Object.keys(ROUTES).filter(k=>k.startsWith(mS+'>')).map(k=>k.split('>')[1]);
+ if(!ends.includes(mE))mE=ends[0];
+ document.getElementById('mstart').innerHTML=['gate','pier','mrt'].map(k=>`<button class="${k===mS?'on':''}" onclick="mS='${k}';mPaint()">${MNAME[k]}</button>`).join('');
+ document.getElementById('mend').innerHTML=ends.map(k=>`<button class="${k===mE?'on':''}" onclick="mE='${k}';mPaint()">${MNAME[k]}</button>`).join('');
+ document.getElementById('rt').innerHTML='';const o=document.getElementById('msteps');o.innerHTML=ROUTES[mS+'>'+mE].s.map(t=>`<li>${t}</li>`).join('');
+ o.classList.add('hide');document.getElementById('mwb').textContent='Show the words';
+}
+function mShow(){const r=ROUTES[mS+'>'+mE];const a=MP[mS],b=MP[mE];
+ document.getElementById('rt').innerHTML=`<polyline class="route" points="${r.p.map(p=>p.join(',')).join(' ')}"/>`+
+  `<circle cx="${a[0]}" cy="${a[1]}" r="13" fill="#3D4DB7" stroke="#fff" stroke-width="4"/><circle cx="${b[0]}" cy="${b[1]}" r="13" fill="#E5484D" stroke="#fff" stroke-width="4"/>`;}
+function mWords(){const o=document.getElementById('msteps');o.classList.toggle('hide');document.getElementById('mwb').textContent=o.classList.contains('hide')?'Show the words':'Hide the words';}
+if(document.getElementById('mstart'))mPaint();
+
+// timer
+let cur=360,left=360,tick=null;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function paint(){document.querySelectorAll('.clk').forEach(c=>c.textContent=fmt(left));}
+function setClock(s){cur=s;left=s;stopT();paint();}
+function stopT(){clearInterval(tick);tick=null;document.querySelectorAll('.gob').forEach(g=>g.textContent='Start');}
+function startStop(){
+ if(tick){stopT();return;}
+ document.querySelectorAll('.gob').forEach(g=>g.textContent='Pause');
+ tick=setInterval(()=>{if(left>0){left--;paint();if(left===0){beep();stopT();}}},1000);
+}
+function beep(){try{const ac=new (window.AudioContext||window.webkitAudioContext)();
+ const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);
+ o.frequency.value=880;g.gain.setValueAtTime(.4,ac.currentTime);
+ g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+1.2);o.start();o.stop(ac.currentTime+1.2);}catch(e){}}
+
+
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);
+ stage.style.transform=`translate(-50%,-50%) scale(${k})`;}
+addEventListener('resize',fit);fit();
+show(parseInt(location.hash.slice(1)||1)-1);
+
+// dialogue video
+function playVid(src){const o=document.getElementById('vov'),v=document.getElementById('vpl');v.src=src;o.classList.add('on');v.currentTime=0;v.play().catch(()=>{});}
+function closeVid(){const o=document.getElementById('vov'),v=document.getElementById('vpl');v.pause();o.classList.remove('on');}
+document.addEventListener('keydown',e=>{const o=document.getElementById('vov');if(!o||!o.classList.contains('on'))return;
+ if(e.key==='Escape'){closeVid();}e.stopImmediatePropagation();},true);
+
+</script>
+<div id="vov" onclick="if(event.target===this)closeVid()"><button class="x" onclick="closeVid()" title="Close (Esc)">&times;</button><video id="vpl" controls playsinline></video></div>
+</body>
+</html>

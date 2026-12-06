@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1253205 English Conversation in Service · Topic 4</title>
+<style>
+@font-face{font-family:'Google Sans Flex';src:url('Fonts/GoogleSansFlex-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Google Sans Flex';src:url('Fonts/GoogleSansFlex-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'GSF Semi';src:url('Fonts/GoogleSansFlexSemiBold-Regular.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Andika';src:url('Fonts/Andika-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Andika';src:url('Fonts/Andika-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Charis SIL';src:url('Fonts/CharisSIL-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+
+:root{--ink:#000;--mid:#666;--rule:#a6a6a6;--pale:#ededed}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1c1c1c;overflow:hidden}
+body{font-family:'Google Sans Flex',Arial,sans-serif;color:var(--ink)}
+#stage{width:1280px;height:720px;background:#fff;position:absolute;top:50%;left:50%;transform-origin:center;box-shadow:0 0 60px rgba(0,0,0,.5)}
+.slide{position:absolute;inset:0;padding:54px 70px 64px;display:none;flex-direction:column}
+.slide.cur{display:flex}
+.phon{font-family:'Andika',sans-serif}
+
+.kick{font-family:'GSF Semi';font-size:15px;letter-spacing:.22em;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:26px;display:flex;justify-content:space-between}
+.kick .r{color:var(--mid);letter-spacing:.14em}
+h1{font-size:52px;font-weight:700;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:36px;font-weight:700;line-height:1.12;margin-bottom:8px}
+.sub{font-size:21px;color:var(--mid);margin-top:14px}
+.lead{font-size:20px;line-height:1.45;max-width:1010px}
+.note{font-size:17px;color:var(--mid)}
+.grow{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+
+#bar{position:absolute;left:0;bottom:0;height:4px;background:#000;width:0;transition:width .25s}
+#pg{position:absolute;right:70px;bottom:22px;font-family:'GSF Semi';font-size:14px;letter-spacing:.18em;color:var(--mid)}
+#crs{position:absolute;left:70px;bottom:22px;font-family:'GSF Semi';font-size:14px;letter-spacing:.18em;color:var(--mid)}
+#help{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;font-size:13px;color:#bbb;letter-spacing:.08em}
+
+table{border-collapse:collapse;width:100%}
+th{font-family:'GSF Semi';font-size:16px;text-align:left;background:var(--pale);border-top:3px solid #000;border-bottom:1.5px solid #000;padding:9px 14px}
+td{border-bottom:1px solid var(--rule);padding:8px 14px;font-size:21px}
+tr:last-child td{border-bottom:3px solid #000}
+table.tight td{padding:6px 14px;font-size:20px}
+table.vt td{padding:4px 14px;font-size:19px}
+table.vt th{padding:7px 14px;font-size:15px}
+
+.au{display:flex;align-items:center;gap:14px;margin-top:20px;border-top:1px solid var(--rule);padding-top:14px}
+.au .code{font-family:'GSF Semi';font-size:15px;letter-spacing:.12em;white-space:nowrap}
+.au audio{height:36px;flex:1;max-width:430px}
+.au button{font-family:'GSF Semi';font-size:14px;letter-spacing:.06em;background:#fff;border:1.5px solid #000;padding:7px 14px;cursor:pointer}
+.au button:hover{background:#000;color:#fff}
+
+.btn{font-family:'GSF Semi';font-size:15px;letter-spacing:.08em;background:#000;color:#fff;border:1.5px solid #000;padding:9px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:#000}
+.btn:hover{opacity:.82}
+.btn.sm{font-size:13px;padding:6px 13px}
+
+.rv{color:transparent;background:var(--pale);border-bottom:2px dashed var(--rule);border-radius:3px;cursor:pointer;padding:0 5px;transition:background .12s}
+.rv:hover{background:#dcdcdc}
+.on .rv,.rv.on{color:inherit;background:transparent;border-bottom:2px solid #000;cursor:default}
+.ans{font-weight:700}
+
+.cols{display:flex;gap:44px}.col{flex:1}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 50px;font-size:23px}
+.items .n{font-family:'GSF Semi';margin-right:10px}
+
+.tip{border-left:5px solid #000;padding:10px 0 10px 20px;margin-top:16px}
+.tip .lb{font-family:'GSF Semi';font-size:13px;letter-spacing:.2em}
+.tip p{font-size:19px;margin-top:4px}
+
+.dlg{display:grid;grid-template-columns:132px 1fr;row-gap:6px;column-gap:16px;font-size:20px;line-height:1.35}
+.dlg .who{font-family:'GSF Semi';font-size:14px;letter-spacing:.14em;padding-top:4px}
+.dlg .who.k{color:var(--mid)}
+.dlg .ln{border-bottom:1px solid #e4e4e4;padding-bottom:7px}
+.dlg.cz{font-size:17.5px;line-height:1.28;row-gap:3px;grid-template-columns:116px 1fr}
+.dlg.cz .who{font-size:12.5px;padding-top:3px}
+.dlg.cz .ln{padding-bottom:4px}
+
+#clock{font-family:'GSF Semi';font-size:96px;letter-spacing:.04em;text-align:center;margin:4px 0 14px;font-variant-numeric:tabular-nums}
+.trow{display:flex;gap:12px;justify-content:center}
+
+/* price sayer */
+#pfig{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#pfig button{font-family:'GSF Semi';font-size:26px;padding:14px 22px;background:#fff;border:1.5px solid #000;cursor:pointer;font-variant-numeric:tabular-nums}
+#pfig button.open{background:#000;color:#fff}
+#pout{font-size:34px;font-weight:700;min-height:96px;margin-top:26px;text-align:center;line-height:1.3}
+
+/* included or extra sorter */
+#sortwrap{display:flex;gap:26px;align-items:flex-start}
+#pool{flex:0 0 330px;display:flex;flex-wrap:wrap;gap:10px}
+#pool button{font-family:'Google Sans Flex';font-size:19px;padding:9px 15px;background:#fff;border:1.5px solid #000;cursor:pointer}
+#pool button.used{opacity:.26;pointer-events:none}
+.bin{flex:1;border:2px solid #000;min-height:196px;padding:12px 16px}
+.bin h4{font-family:'GSF Semi';font-size:14px;letter-spacing:.18em;border-bottom:1.5px solid #000;padding-bottom:7px;margin-bottom:9px;font-weight:400}
+.bin .it{font-size:19px;padding:3px 0;cursor:pointer}
+.bin .it.bad{text-decoration:line-through;color:#999}
+
+/* itinerary builder */
+#steps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#steps button{font-family:'Google Sans Flex';font-size:19px;padding:9px 15px;background:#fff;border:1.5px solid #000;cursor:pointer}
+#steps button.open{background:#000;color:#fff}
+#iout{font-size:21px;line-height:1.5;min-height:140px;margin-top:20px;padding-left:4px}
+#iout .n{font-family:'GSF Semi';font-size:14px;letter-spacing:.14em;color:var(--mid);margin-right:12px}
+
+/* total calculator */
+#calc{display:flex;gap:34px;align-items:flex-start}
+#calc .pick{flex:0 0 420px}
+#calc .pick button{display:block;width:100%;text-align:left;font-family:'Google Sans Flex';font-size:19px;padding:10px 15px;background:#fff;border:1.5px solid #000;cursor:pointer;margin-bottom:9px}
+#calc .pick button.open{background:#000;color:#fff}
+#pax{display:flex;gap:9px;margin-top:4px}
+#pax button{font-family:'GSF Semi';font-size:19px;padding:9px 0;flex:1;background:#fff;border:1.5px solid #000;cursor:pointer}
+#pax button.open{background:#000;color:#fff}
+#cout{flex:1;border:2.5px solid #000;padding:18px 22px;min-height:214px}
+#cout .say{font-size:23px;line-height:1.46;font-weight:700}
+#cout .sum{font-size:18px;color:var(--mid);margin-top:14px;line-height:1.6;font-variant-numeric:tabular-nums}
+
+.rcs{display:flex;gap:30px}
+.rc{flex:1;border:2px solid #000;padding:18px 22px}
+.rc h3{font-family:'GSF Semi';font-size:14px;letter-spacing:.16em;border-bottom:1.5px solid #000;padding-bottom:8px;margin-bottom:10px;font-weight:400}
+.rc li{font-size:18px;line-height:1.5;margin-left:18px;margin-bottom:4px}
+
+.efrm{border:2.5px solid #000;padding:16px 26px;margin:18px 0 2px}
+.efrm .hd{font-family:'GSF Semi';font-size:14px;letter-spacing:.2em;border-bottom:1.5px solid #000;padding-bottom:7px;margin-bottom:8px}
+.efrm .row{display:grid;grid-template-columns:280px 1fr;font-size:21px;padding:5px 0;border-bottom:1px solid var(--rule)}
+.efrm .row:last-child{border-bottom:none}
+.efrm .lb{font-family:'GSF Semi';font-size:16px;letter-spacing:.06em;padding-top:3px}
+img.fig{display:block;margin:0 auto}
+
+/* teacher info */
+#ibtn{position:absolute;top:14px;right:16px;width:34px;height:34px;border-radius:50%;border:2px solid #000;background:#fff;
+ font-family:'Charis SIL',Georgia,serif;font-style:italic;font-weight:700;font-size:20px;line-height:28px;text-align:center;cursor:pointer;z-index:20;padding:0}
+#ibtn:hover,#ibtn.on{background:#000;color:#fff}
+#ipanel{position:absolute;top:0;right:0;bottom:0;width:520px;background:#fff;border-left:3px solid #000;box-shadow:-18px 0 40px rgba(0,0,0,.18);
+ padding:58px 34px 40px 32px;overflow-y:auto;display:none;z-index:15;font-family:'Google Sans Flex',Tahoma,sans-serif}
+#ipanel.on{display:block}
+#ipanel .ih{font-family:'GSF Semi';font-size:13px;letter-spacing:.2em;color:var(--mid);border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:4px}
+#ipanel h4{font-family:'GSF Semi';font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:16px 0 4px}
+#ipanel p,#ipanel li{font-size:17px;line-height:1.5}
+#ipanel ol{padding-left:22px}
+#ipanel li{margin-bottom:4px}
+#ipanel .ix{font-size:13px;color:var(--mid);margin-top:22px}
+.qa{width:100%;border-collapse:collapse}
+.qa td{border-bottom:1px solid var(--rule);padding:7px 12px;font-size:20px;vertical-align:top}
+.qa td.n{font-family:'GSF Semi';width:44px}
+.qh{font-family:'GSF Semi';font-size:15px;letter-spacing:.18em;margin:0 0 10px}
+
+/* dialogue video */
+.vbtn{font-family:'GSF Semi',sans-serif;font-size:15px;letter-spacing:.06em;margin-left:18px;vertical-align:middle;
+ padding:7px 16px;border:2px solid #000;border-radius:20px;background:#FFC23D;cursor:pointer}
+.vbtn:hover{background:#000;color:#fff}
+#vov{position:fixed;inset:0;background:rgba(10,14,30,.88);display:none;align-items:center;justify-content:center;z-index:99}
+#vov.on{display:flex}
+#vov video{width:min(88vw,calc(78vh*16/9));border-radius:12px;background:#000}
+#vov .x{position:absolute;top:22px;right:30px;font-size:30px;line-height:1;width:48px;height:48px;border-radius:50%;border:0;background:#fff;cursor:pointer}
+.grow{justify-content:safe center}
+.grow .qa td{padding-top:5px;padding-bottom:5px}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+const AU = {
+ A01:{f:'Audio/T04-A01.mp3',parts:[]},
+ A02:{f:'Audio/T04-A02.mp3',parts:[['Part 1',5.9],['Part 2',51.9]]},
+ A03:{f:'Audio/T04-A03.mp3',parts:[['Part 1',5.5],['Part 2',44.7]]},
+ A04:{f:'Audio/T04-A04.mp3',parts:[['Part 1',5.4],['Part 2',40.7]]},
+ A05:{f:'Audio/T04-A05.mp3',parts:[]},
+ A06:{f:'Audio/T04-A06.mp3',parts:[['Part 1',5.7],['Part 2',45.3]]},
+ A07:{f:'Audio/T04-A07.mp3',parts:[['Part 1',7.2],['Part 2',34.9],['Part 3',84.3]]},
+ A08:{f:'Audio/T04-A08.mp3',parts:[['Part 1',5.8],['Part 2',59.7]]}
+};
+function au(code){
+ const a=AU[code];
+ return `<div class="au"><span class="code">&#9679; T04-${code}</span><audio controls preload="none" src="${a.f}"></audio>`+
+  a.parts.map(p=>`<button data-t="${p[1]}">${p[0]} &#9656;</button>`).join('')+`</div>`;
+}
+const RV=s=>`<span class="rv ans">${s}</span>`;
+const ansBtn=`<div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`;
+const CO='UTK Travel';
+function dlg(rows,cz){
+ return `<div class="dlg${cz?' cz':''}">`+rows.map(([w,t])=>
+  `<div class="who${w==='Customer'?' k':''}">${w.toUpperCase()}</div><div class="ln">${t}</div>`).join('')+`</div>`;
+}
+const D1=[
+ ['Clerk',`Thank you for waiting, Mr Price. <b>I have two tours for you.</b>`],
+ ['Customer','Good. What are they?'],
+ ['Clerk','The first one is a <b>full-day tour</b> of the old temples. It leaves at eight in the morning.'],
+ ['Customer','And the second one?'],
+ ['Clerk','The second one is a <b>half-day tour</b> with a boat trip on the river. It leaves at one in the afternoon.'],
+ ['Customer','How much are they?'],
+ ['Clerk','The full-day tour is <b>2,400 baht per person</b>. The half-day tour is <b>1,200 baht</b>.'],
+ ['Customer','Does that include lunch?'],
+ ['Clerk','Lunch <b>is included</b> on the full-day tour. On the half-day tour it is <b>extra</b>.'],
+ ['Customer','I see. Let me think about it.']
+];
+const D2=[
+ ['Clerk','So, Mr Price, <b>I&rsquo;d recommend</b> the full-day temple tour.'],
+ ['Customer','Why that one?'],
+ ['Clerk','You see more on a first visit, <b>and lunch is included</b>.'],
+ ['Customer','What time does it start?'],
+ ['Clerk','We pick you up at your hotel at eight o&rsquo;clock. You are back at about five.'],
+ ['Customer','And how much is it for two people?'],
+ ['Clerk','It&rsquo;s <b>2,400 baht per person</b>, so <b>that comes to 4,800 baht in total</b>.'],
+ ['Customer','Are entrance fees included?'],
+ ['Clerk','No, entrance fees are <b>extra</b>. They are about 200 baht each.'],
+ ['Customer','That&rsquo;s fine. Let&rsquo;s book it.'],
+ ['Clerk','Thank you. <b>Let me repeat that.</b> The full-day temple tour, Saturday the tenth of January, two people, 4,800 baht. <b>Is that right?</b>'],
+ ['Customer','Yes, that&rsquo;s right.']
+];
+const PRICES=[['950 baht','nine hundred and fifty baht'],['1,200 baht','one thousand two hundred baht'],
+ ['1,500 baht','one thousand five hundred baht'],['2,400 baht','two thousand four hundred baht'],
+ ['3,000 baht','three thousand baht'],['4,500 baht','four thousand five hundred baht'],
+ ['6,400 baht','six thousand four hundred baht']];
+const SORT=[['the guide','in'],['lunch on the full-day tour','in'],['the hotel transfer','in'],
+ ['entrance fees','ex'],['drinks','ex'],['lunch on the half-day tour','ex'],['souvenirs','ex'],['tips','ex']];
+const ITIN=[['(pick-up)','We pick you up at your hotel at eight o&rsquo;clock.'],
+ ['First,','First, we visit the Grand Palace.'],
+ ['Then','Then we take a boat across the river to Wat Arun.'],
+ ['After that,','After that, we stop for lunch.'],
+ ['In the afternoon,','In the afternoon, we visit the flower market.'],
+ ['(drop-off)','You are back at your hotel at about five o&rsquo;clock.']];
+const TOURS=[['Full-day temple tour',2400,'per person','lunch included'],
+ ['Half-day boat tour',1200,'per person','lunch extra'],
+ ['Floating market tour',950,'per person','lunch extra'],
+ ['Private city tour',4500,'per group','lunch included']];
+
+
+// answer table: rows of [prompt, answer]; answer revealed by click or A
+const QA=(rows,w)=>`<table class="qa">`+rows.map(([q,a],i)=>`<tr><td class="n">${i+1}</td><td>${q}</td><td style="width:${w||'40%'}">${RV(a)}</td></tr>`).join('')+`</table>`;
+const QH=t=>`<p class="qh">${t}</p>`;
+const S=[];
+const slide=(k,h)=>S.push({k,h});
+
+slide('TOPIC 04 · SELLING THE TOUR|1253205 · ENGLISH CONVERSATION IN SERVICE',`
+ <div class="grow">
+  <h1>Presenting Tours,<br>Prices and Itineraries</h1>
+  <p class="sub">Offering two options, saying what they cost, and explaining the day</p>
+  <p class="note" style="margin-top:40px">Student Book pages 1&ndash;14 &nbsp;·&nbsp; Audio T04-A01 &ndash; T04-A08</p>
+ </div>`);
+
+slide('T04 · LEARNING OUTCOMES|PAGE 1',`
+ <h2>By the end of this unit, you can&hellip;</h2>
+ <div class="grow"><ol style="font-size:21px;line-height:1.72;padding-left:34px">
+  <li>name the common tour types and say what each one includes</li>
+  <li>present two options to a customer and compare them</li>
+  <li>say a price in English, in figures and in words</li>
+  <li>say what the price includes and what costs extra</li>
+  <li>explain an itinerary in order, from pick-up to drop-off</li>
+  <li>recommend one option and give a reason</li>
+  <li>answer a price question correctly from a price list</li>
+  <li>state a total and check it with the customer</li>
+ </ol></div>`);
+
+slide('T04 · KEY IDEA|PAGE 1',`
+ <h2>A customer does not buy a tour. They buy a <em>day</em>.</h2>
+ <div class="grow">
+ <div class="cols" style="align-items:stretch;margin-top:10px">
+  ${[['NAME IT','Say which tour it is and what kind of tour it is.'],
+     ['PLACE IT','Say when it starts and when they are back.'],
+     ['PRICE IT','Say the figure, then <i>baht</i>, then per person or per group.'],
+     ['CHECK IT','Read the booking and the total back. &ldquo;Is that right?&rdquo;']]
+   .map(([t,d],i)=>`<div class="col" style="border:2px solid #000;padding:16px 18px;${i===3?'background:var(--pale)':''}">
+     <p style="font-family:'GSF Semi';font-size:14px;letter-spacing:.18em">${i+1}. ${t}</p>
+     <p style="font-size:18px;line-height:1.45;margin-top:8px">${d}</p></div>`).join('')}
+ </div>
+ <div class="tip"><span class="lb">FROM TOPIC 3 TO TOPIC 4</span>
+  <p>Topic 3 ended with the clerk summarising the customer&rsquo;s <b>requirements</b>. Topic 4 keeps the habit at the other end of the sale: now you read back the <b>booking and its total</b>, because a wrong number here is the one the customer remembers.</p></div>
+ </div>`);
+
+slide('T04 · 4.1 TOUR WORDS|PAGE 2',`
+ <h2>4.1&nbsp; Tour words</h2>
+ ${au('A01')}
+ <div class="grow"><table class="tight vt"><tr><th style="width:36%">Word</th><th>What it means</th></tr>
+ ${[['a half-day tour','a tour of about four hours'],
+    ['a full-day tour','a tour of about eight hours'],
+    ['a private tour','a tour for your group only'],
+    ['a group tour','a tour you join with other travellers'],
+    ['a guide','the person who takes you round and explains'],
+    ['a hotel transfer','the car that takes you from your hotel and back'],
+    ['an entrance fee','the money you pay to go into a temple or a museum'],
+    ['lunch','the midday meal']]
+  .map(([w,d])=>`<tr><td><b>${w}</b></td><td>${d}</td></tr>`).join('')}
+ </table></div>
+ <div class="tip"><span class="lb">WATCH OUT</span>
+  <p>An <b>entrance fee</b> is what you pay to go in. A <b>fare</b> is what you pay to travel.</p></div>`);
+
+slide('T04 · 4.1B MATCH|PAGE 2',`
+ <h2>4.1B&nbsp; Match the word to its meaning</h2>
+ <div class="grow">${QA([['a half-day tour','b &nbsp;a tour of about four hours'],
+   ['a private tour','e &nbsp;a tour for your group only'],
+   ['a guide','f &nbsp;the person who takes you round and explains'],
+   ['a hotel transfer','c &nbsp;the car that takes you from your hotel and back'],
+   ['an entrance fee','a &nbsp;the money you pay to go into a temple'],
+   ['a group tour','d &nbsp;a tour you join with other travellers']],'58%')}</div>${ansBtn}`);
+
+slide('T04 · 4.1 WHICH TOUR?|PAGE 2',`
+ <h2>4.1C&nbsp; Read the customer. Which tour would you offer?</h2>
+ <div class="grow"><table><tr><th style="width:58%">The customer says</th><th>Offer</th></tr>
+ ${[['&ldquo;We only have one free morning.&rdquo;','a half-day tour'],
+    ['&ldquo;We have a whole free day.&rdquo;','a full-day tour'],
+    ['&ldquo;We are a family of five and we want to travel alone.&rdquo;','a private tour'],
+    ['&ldquo;I&rsquo;m travelling by myself and I&rsquo;d like to meet people.&rdquo;','a group tour']]
+  .map(([q,a])=>`<tr><td>${q}</td><td>${RV(a)}</td></tr>`).join('')}
+ </table></div>${ansBtn}`);
+
+slide('T04 · 4.2 PRESENTING THE OPTIONS|PAGE 3',`
+ <h2>4.2&nbsp; Model Dialogue 1 &mdash; two tours, two prices<button class="vbtn" onclick="playVid(&#39;Video/T04_D1_Presenting_the_Options.mp4&#39;)">&#9654; Video</button></h2>
+ <div class="grow">${dlg(D1)}</div>
+ ${au('A02')}`);
+
+slide('T04 · 4.2 COMPARING THE TWO|PAGE 3',`
+ <h2>4.2C&nbsp; Complete the table from the dialogue</h2>
+ <div class="grow"><table><tr><th style="width:26%"></th><th>The full-day tour</th><th>The half-day tour</th></tr>
+ ${[['What you see','the old temples','a boat trip on the river'],
+    ['Start time','eight in the morning','one in the afternoon'],
+    ['Price per person','2,400 baht','1,200 baht'],
+    ['Lunch','included','extra']]
+  .map(([k,a,b])=>`<tr><td><b>${k}</b></td><td>${RV(a)}</td><td>${RV(b)}</td></tr>`).join('')}
+ </table>
+ <div class="tip"><span class="lb">USEFUL ORDER</span>
+  <p><b>Name it, then place it, then price it.</b> <i>The first one is a full-day tour of the old temples. It leaves at eight. It&rsquo;s 2,400 baht per person.</i></p></div>
+ </div>${ansBtn}`);
+
+slide('T04 · 4.3 SAYING PRICES|PAGE 4',`
+ <h2>4.3&nbsp; Say the price <span class="note" style="font-size:19px">&mdash; click a figure</span></h2>
+ <div class="grow">
+  <div id="pfig"></div>
+  <div id="pout">&nbsp;</div>
+  <div class="trow" style="margin-top:6px">
+   <button class="btn sm ghost" onclick="pAll()">Show all</button>
+   <button class="btn sm ghost" onclick="pClear()">Clear</button>
+  </div>
+ </div>
+ <div class="tip"><span class="lb">WATCH OUT</span>
+  <p><b>Baht</b> has no plural <i>-s</i>: 2,400 <b>baht</b>, never <i>bahts</i>. And put <b>and</b> before the last two digits: <i>nine hundred <b>and</b> fifty</i>.</p></div>`);
+
+slide('T04 · 4.3 LISTEN AND WRITE|PAGE 4',`
+ <h2>4.3C&nbsp; Listen and write the price in figures</h2>
+ ${au('A03')}
+ <div class="grow"><table><tr><th style="width:9%">#</th><th>What the clerk says</th><th style="width:22%">Figures</th></tr>
+ ${[['The half-day boat tour is one thousand two hundred baht per person.','1,200 baht'],
+    ['The full-day temple tour is two thousand four hundred baht per person.','2,400 baht'],
+    ['The private city tour is four thousand five hundred baht for the group.','4,500 baht'],
+    ['The floating market tour is nine hundred and fifty baht per person.','950 baht']]
+  .map(([q,a],i)=>`<tr><td>${i+1}</td><td style="font-size:19px">${q}</td><td>${RV(a)}</td></tr>`).join('')}
+ </table></div>${ansBtn}`);
+
+slide('T04 · 4.4 INCLUDED OR EXTRA|PAGE 5',`
+ <h2>4.4&nbsp; Included or extra? <span class="note" style="font-size:19px">&mdash; click each item</span></h2>
+ ${au('A04')}
+ <div class="grow"><div id="sortwrap">
+  <div id="pool"></div>
+  <div class="bin"><h4>THE PRICE INCLUDES</h4><div id="bin-in"></div></div>
+  <div class="bin"><h4>THE CUSTOMER PAYS EXTRA</h4><div id="bin-ex"></div></div>
+ </div>
+ <p class="note" style="margin-top:12px">Click an item, then click the bin you want. Click an item in a bin to send it back. <b>Include</b> takes no preposition: <i>The price includes lunch.</i></p>
+ </div>
+ <div class="trow"><button class="btn sm ghost" onclick="sortCheck()">Check</button><button class="btn sm ghost" onclick="sortReset()">Reset</button></div>`);
+
+slide('T04 · 4.4B · 4.4C|PAGE 5',`
+ <h2>4.4B&nbsp; On the full-day tour &nbsp;·&nbsp; 4.4C&nbsp; Listen and tick</h2>
+ <div class="grow"><div class="cols">
+  <div class="col">${QH('4.4B &nbsp; FROM THE TABLE ON PAGE 5')}
+   ${QA([['the guide','Included'],['entrance fees','Extra'],['lunch','Included'],['drinks','Extra']])}
+   <p class="note" style="margin-top:10px">Lunch is included on the full-day tour only.</p></div>
+  <div class="col">${QH('4.4C &nbsp; PLAY T04-A04, PART 2')}
+   ${QA([['Lunch on the full-day tour','Included'],['Entrance fees','Extra'],['The hotel transfer','Included'],['Drinks','Extra']])}
+   ${au('A04')}</div>
+ </div></div>${ansBtn}`);
+
+slide('T04 · PRACTICE A|PAGE 6',`
+ <h2>Exercise 4B&nbsp; Listen and write the price in figures</h2>
+ ${au('A05')}
+ <div class="grow"><div class="items" style="font-size:25px;gap:18px 60px">
+ ${['850 baht','1,500 baht','2,200 baht','3,000 baht','4,500 baht','6,400 baht']
+  .map((a,i)=>`<div><span class="n">${i+1}</span>${RV(a)}</div>`).join('')}
+ </div>
+ <p class="lead" style="margin-top:34px">Each one begins &ldquo;The tour costs&hellip;&rdquo;. Write only the figure and the word <b>baht</b>.</p>
+ </div>${ansBtn}`);
+
+slide('T04 · 4A · 4C|PAGE 6',`
+ <h2>Practice A &mdash; 4A&nbsp; Match &nbsp;·&nbsp; 4C&nbsp; Answer from the price list</h2>
+ <div class="grow"><div class="cols">
+  <div class="col" style="flex:.8">${QH('4A &nbsp; FIGURES AND WORDS')}
+   ${QA([['850 baht','c'],['1,500 baht','d'],['2,200 baht','a'],['3,000 baht','e'],['6,400 baht','b']],'22%')}</div>
+  <div class="col" style="flex:1.4">${QH('4C &nbsp; ONE FULL SENTENCE')}
+   <div style="font-size:19px;line-height:1.55">
+    <p>1 &ldquo;How much is the floating market tour?&rdquo;<br>${RV('The floating market tour is 950 baht per person.')}</p>
+    <p style="margin-top:10px">2 &ldquo;Is lunch included on the half-day boat tour?&rdquo;<br>${RV('No, lunch is not included. It is extra.')}</p>
+    <p style="margin-top:10px">3 &ldquo;What does the private city tour cost for our group?&rdquo;<br>${RV('It is 4,500 baht for the group.')}</p>
+   </div></div>
+ </div></div>${ansBtn}`);
+
+slide('T04 · 4.5 THE ITINERARY|PAGE 7',`
+ <h2>4.5&nbsp; Build the day <span class="note" style="font-size:19px">&mdash; click the steps in order</span></h2>
+ <div class="grow">
+  <div id="steps"></div>
+  <div id="iout"></div>
+ </div>
+ <div class="trow"><button class="btn sm ghost" onclick="iAll()">Show the whole day</button><button class="btn sm ghost" onclick="iClear()">Clear</button></div>`);
+
+slide('T04 · 4.5B PUT IN ORDER|PAGE 7',`
+ <h2>4.5B&nbsp; Put the itinerary in order, 1 to 6</h2>
+ <div class="grow">${QA([['After that, we stop for lunch near the river.','4'],
+   ['We pick you up at your hotel at eight o&rsquo;clock.','1'],
+   ['You are back at your hotel at about five o&rsquo;clock.','6'],
+   ['First, we visit the Grand Palace.','2'],
+   ['In the afternoon, we visit the flower market.','5'],
+   ['Then we take a boat across the river to Wat Arun.','3']],'14%')}
+ <p class="note" style="margin-top:12px">Then read it aloud in order, with a short pause after each sequencer.</p></div>${ansBtn}`);
+
+slide('T04 · 4.5 LISTEN AND NUMBER|PAGE 7',`
+ <h2>4.5C&nbsp; A different tour. Number the stops 1 to 4.</h2>
+ ${au('A06')}
+ <div class="grow"><table><tr><th>Stop</th><th style="width:20%">Order</th></tr>
+ ${[['the Grand Palace','4'],['Wat Arun','2'],['lunch','3'],['the flower market','1']]
+  .map(([s,n])=>`<tr><td>${s}</td><td>${RV(n)}</td></tr>`).join('')}
+ </table>
+ <div class="tip"><span class="lb">WATCH OUT</span>
+  <p>This recording runs in the <b>opposite order</b> to 4.5A, so listen rather than remember. A tour programme uses the <b>present simple</b>, like a timetable: <i>We leave at eight. We visit the palace.</i></p></div>
+ </div>${ansBtn}`);
+
+slide('T04 · 4.6 RECOMMENDING|PAGE 8',`
+ <h2>4.6&nbsp; Recommending one option</h2>
+ <div class="grow"><table class="tight"><tr><th style="width:34%">Pattern</th><th>Example</th></tr>
+ ${[['I&rsquo;d recommend + noun','I&rsquo;d recommend the full-day tour.'],
+    ['I&rsquo;d recommend + <i>-ing</i>','I&rsquo;d recommend booking today.'],
+    ['&hellip;, because &hellip;','It&rsquo;s better for a first visit, because you see more.'],
+    ['If you prefer &hellip;, &hellip;','If you prefer something shorter, the half-day tour is a good choice.'],
+    ['Would you like me to &hellip;?','Would you like me to book it for you?']]
+  .map(([p,e])=>`<tr><td><b>${p}</b></td><td>${e}</td></tr>`).join('')}
+ </table>
+ <div class="tip"><span class="lb">WATCH OUT</span>
+  <p><b>Recommend</b> takes a noun or an <i>-ing</i> form, never an infinitive: not <i>I&rsquo;d recommend to book</i>. And always give the reason. A recommendation with no reason sounds like a sales push.</p></div>
+ </div>
+ ${au('A07')}`);
+
+slide('T04 · 4.6 WHICH ONE?|PAGE 8',`
+ <h2>4.6C&nbsp; Listen. Which tour does the clerk recommend?</h2>
+ ${au('A07')}
+ <div class="grow"><table><tr><th style="width:9%">#</th><th>What the clerk says</th><th style="width:24%">Recommends</th></tr>
+ ${[['Both tours are good, but&hellip; You see more on a first visit.','full-day tour'],
+    ['You only have one morning, so&hellip;','half-day tour'],
+    ['You are travelling with small children, so&hellip;','private tour'],
+    ['If you would like to meet other travellers&hellip;','group tour']]
+  .map(([q,a],i)=>`<tr><td>${i+1}</td><td style="font-size:19px">${q}</td><td>${RV(a)}</td></tr>`).join('')}
+ </table></div>${ansBtn}`);
+
+slide('T04 · 4.7 THE PRICE LIST|PAGE 9',`
+ <h2>4.7&nbsp; Answering a price question</h2>
+ <div class="grow"><table class="tight vt"><tr><th>Tour</th><th style="width:16%">Price</th><th style="width:18%"></th><th style="width:22%">Lunch</th></tr>
+ ${TOURS.map(([t,p,u,l])=>`<tr><td><b>${t}</b></td><td>${p.toLocaleString()} baht</td><td>${u}</td><td>${l.replace('lunch ','')}</td></tr>`).join('')}
+ </table>
+ <table class="tight vt" style="margin-top:18px"><tr><th style="width:9%">#</th><th>The clerk says</th><th style="width:14%">Right?</th><th style="width:26%">Should be</th></tr>
+ ${[['The full-day temple tour is 2,400 baht per person.','Right','&mdash;'],
+    ['The half-day boat tour is 1,400 baht per person.','Wrong','1,200 baht per person'],
+    ['The private city tour is 4,500 baht for the group.','Right','&mdash;'],
+    ['Lunch is included on both tours.','Wrong','on the full-day tour only']]
+  .map(([q,r,s],i)=>`<tr><td>${i+1}</td><td style="font-size:19px">${q}</td><td>${RV(r)}</td><td>${RV(s)}</td></tr>`).join('')}
+ </table></div>
+ ${au('A07')}${ansBtn}`);
+
+slide('T04 · 4.7A · 4.7C|PAGE 9',`
+ <h2>4.7A&nbsp; Answer from the price list &nbsp;·&nbsp; 4.7C&nbsp; Correct the clerk</h2>
+ <div class="grow"><div style="font-size:20px;line-height:1.5">
+  ${QH('4.7A &nbsp; A FULL SENTENCE')}
+  <p>1 &ldquo;How much is the full-day temple tour for two people?&rdquo;<br>${RV('It&rsquo;s 2,400 baht per person, so that comes to 4,800 baht for two people.')}</p>
+  <p style="margin-top:8px">2 &ldquo;Does the price of the half-day boat tour include lunch?&rdquo;<br>${RV('No, lunch is not included on the half-day boat tour. It is extra.')}</p>
+  <p style="margin-top:8px">3 &ldquo;Is the private city tour per person or per group?&rdquo;<br>${RV('The private city tour is 4,500 baht per group, not per person.')}</p>
+  <p class="qh" style="margin-top:22px">4.7C &nbsp; WHAT THE CLERK SHOULD HAVE SAID</p>
+  <p>Number 2 &nbsp;${RV('The half-day boat tour is 1,200 baht per person.')}</p>
+  <p>Number 4 &nbsp;${RV('Lunch is included on the full-day tour only.')}</p>
+ </div></div>${ansBtn}`);
+
+slide('T04 · 4.8 THE WHOLE PRESENTATION|PAGE 10',`
+ <h2>4.8&nbsp; Model Dialogue 2 &mdash; recommend, price, close<button class="vbtn" onclick="playVid(&#39;Video/T04_D2_The_Whole_Presentation.mp4&#39;)">&#9654; Video</button></h2>
+ <div class="grow" style="justify-content:flex-start">${dlg(D2,1)}</div>
+ ${au('A08')}`);
+
+slide('T04 · 4.8 THE TOTAL|PAGE 10',`
+ <h2>4.8&nbsp; Say the total <span class="note" style="font-size:19px">&mdash; pick a tour and a number of people</span></h2>
+ <div class="grow"><div id="calc">
+  <div class="pick">
+   <div id="tsel"></div>
+   <p style="font-family:'GSF Semi';font-size:13px;letter-spacing:.18em;margin-top:14px">HOW MANY PEOPLE</p>
+   <div id="pax"></div>
+  </div>
+  <div id="cout"><p class="say">&nbsp;</p></div>
+ </div></div>
+ <div class="tip"><span class="lb">CHECK YOUR TOTAL</span>
+  <p>Say the price <b>per person</b> first, then the total. The customer can follow the arithmetic and will trust the number. A private tour is priced <b>per group</b>, so the number of people does not change it.</p></div>`);
+
+slide('T04 · PRACTICE B|PAGE 11',`
+ <h2>Practice B &mdash; check together</h2>
+ <div class="grow"><div class="cols">
+  <div class="col">${QH('4D &nbsp; COMPLETE THE CLERK&rsquo;S LINES')}
+   <div style="font-size:19px;line-height:1.9">
+    <div>1 The full-day tour is 2,400 baht ${RV('per')} person.</div>
+    <div>2 The price ${RV('includes')} the guide and lunch.</div>
+    <div>3 Entrance fees are ${RV('extra')}.</div>
+    <div>4 ${RV('After')} that, we stop for lunch.</div>
+    <div>5 I&rsquo;d ${RV('recommend')} the full-day tour.</div>
+    <div>6 That ${RV('comes')} to 4,800 baht in total.</div>
+   </div>
+  </div>
+  <div class="col">${QH('4E &nbsp; PUT IN ORDER, 1 TO 5')}
+   ${QA([['&ldquo;It&rsquo;s 2,400 baht per person.&rdquo;','3'],['&ldquo;I have two tours for you.&rdquo;','1'],
+         ['&ldquo;The price includes the guide and lunch.&rdquo;','4'],['&ldquo;The first one is a full-day tour &hellip;&rdquo;','2'],
+         ['&ldquo;I&rsquo;d recommend the full-day tour &hellip;&rdquo;','5']],'12%')}
+   <p class="qh" style="margin-top:16px">4F &nbsp; CHECK THE TOTAL</p>
+   ${QA([['1,200 baht &times; 3 people &mdash; clerk says 3,000','Wrong: 3,600 baht'],
+         ['2,400 baht &times; 2 people &mdash; clerk says 4,800','Right'],
+         ['950 baht &times; 4 people &mdash; clerk says 3,600','Wrong: 3,800 baht']],'36%')}
+  </div>
+ </div></div>${ansBtn}`);
+
+slide('T04 · ROLE PLAY 4|PAGE 12',`
+ <h2>Role Play 4 &mdash; present, recommend, total</h2>
+ <div class="grow">
+ <div id="clock">04:00</div>
+ <div class="trow" style="margin-bottom:26px">
+  <button class="btn sm ghost" onclick="setClock(120)">2 min</button>
+  <button class="btn sm ghost" onclick="setClock(180)">3 min</button>
+  <button class="btn sm ghost" onclick="setClock(240)">4 min</button>
+  <button class="btn" id="go" onclick="startStop()">Start</button>
+ </div>
+ <div class="rcs">
+  <div class="rc"><h3>STUDENT A &nbsp;·&nbsp; TRAVEL CLERK</h3><ul>
+   <li>Present <b>two</b> tours: name, start time, price.</li>
+   <li>Say what is <b>included</b> and what is <b>extra</b>.</li>
+   <li>Explain one itinerary in <b>four</b> steps.</li>
+   <li><b>Recommend</b> one tour and give a reason.</li>
+   <li>Say the <b>total</b> for the group and check it.</li></ul></div>
+  <div class="rc"><h3>STUDENT B &nbsp;·&nbsp; CUSTOMER</h3><ul>
+   <li>You are <b>Laura Keller</b>. There are <b>three</b> of you.</li>
+   <li>You have <b>one full day</b> in Bangkok.</li>
+   <li>Ask the price of <b>both</b> tours.</li>
+   <li>Ask whether <b>lunch</b> is included.</li>
+   <li>Ask for the <b>total</b>. Check the clerk&rsquo;s arithmetic.</li></ul></div>
+ </div>
+ <p class="note" style="margin-top:18px">Totals for three people: full-day <b>7,200</b> &nbsp;·&nbsp; half-day boat <b>3,600</b> &nbsp;·&nbsp; floating market <b>2,850</b> &nbsp;·&nbsp; private city tour <b>4,500</b> for the group.</p>
+ </div>`);
+
+slide('T04 · REVIEW|PAGE 13',`
+ <h2>Review &mdash; 4G and 4H</h2>
+ <div class="grow"><div class="cols">
+  <div class="col">${QH('4G &nbsp; WRITE THE PRICE IN WORDS')}
+   ${QA([['2,400 baht','two thousand four hundred baht'],['950 baht','nine hundred and fifty baht'],
+         ['1,500 baht','one thousand five hundred baht'],['4,500 baht','four thousand five hundred baht']],'62%')}</div>
+  <div class="col">${QH('4H &nbsp; COMPLETE THE CLERK&rsquo;S LINES')}
+   ${QA([['It&rsquo;s 1,200 baht ____ person.','per'],['The price ____ the guide and lunch.','includes'],
+         ['Entrance fees are not ____.','included'],['I&rsquo;d ____ the full-day tour, because you see more.','recommend']],'30%')}
+   <div class="tip" style="margin-top:18px"><span class="lb">4I &nbsp; READ AND TICK</span>
+    <p>Seven statements on page 13. Students tick <b>Yes</b> or <b>Not yet</b>, then write the two reflection lines.</p></div></div>
+ </div></div>${ansBtn}`);
+
+slide('T04 · WEEKLY EXIT EXAM|PAGE 14',`
+ <h2>Weekly Exit Exam &middot; WE04 &mdash; one point per level</h2>
+ <div class="grow"><table class="tight"><tr><th style="width:13%">Level</th><th style="width:40%">Task</th><th>Say</th></tr>
+ ${[['1 Phrase','Name one tour type and one thing the price includes.','&ldquo;A full-day tour. The price includes lunch.&rdquo;'],
+    ['2 Price','Say the price the teacher shows you.','&ldquo;It&rsquo;s 2,400 baht per person.&rdquo;'],
+    ['3 Itinerary','Say three steps of a tour in order.','&ldquo;First, &hellip; Then &hellip; After that, &hellip;&rdquo;'],
+    ['4 Exchange','Recommend one tour, give the price, say the total for two people.','&ldquo;I&rsquo;d recommend &hellip; It&rsquo;s &hellip; per person, so that comes to &hellip; Is that right?&rdquo;']]
+  .map(([l,t,s])=>`<tr><td><b>${l}</b></td><td style="font-size:19px">${t}</td><td style="font-size:19px">${s}</td></tr>`).join('')}
+ </table>
+ <p class="note" style="margin-top:14px">Level 2: show the figure on a card, do not say it first. Level 4 is the only level with arithmetic &mdash; keep it at two people so the English is what you are marking.</p>
+ <p class="note" style="margin-top:6px">Score out of 4. WE01&ndash;WE10, 4 points each, make 40% of the course grade.</p>
+ <p class="lead" style="margin-top:12px">Carry forward: <b>name it, place it, price it, check it.</b> Every presentation from now on ends with a total and a checking question.</p>
+ </div>`);
+
+// Teacher info for each slide, keyed by the left side of the kicker.
+const INFO = {
+'TOPIC 04 · SELLING THE TOUR': `
+<h4>Purpose</h4><p>Opening slide. Students have Student Book pages 1–14.</p>
+<h4>15 December</h4><p>Topics 4 and 5 share this one session. Aim for about 2 hours per topic. If time runs short, set Practice A and Practice B of each topic as homework. Both Weekly Exit Exams (WE04 and WE05) fall in this session.</p>
+<h4>Time</h4><p>about 2 minutes</p>`,
+
+'T04 · LEARNING OUTCOMES': `
+<h4>Purpose</h4><p>The 8 things students will be able to do. They tick these again in 4I (page 13).</p>
+<h4>What to do</h4><ol><li>Read them together.</li><li>Group them: 1–2 the tours, 3–4 prices, 5 the day, 6–8 recommending and the total.</li></ol>`,
+
+'T04 · KEY IDEA': `
+<h4>Purpose</h4><p>The four moves of a tour presentation: Name it → Place it → Price it → Check it.</p>
+<h4>What to do</h4><ol><li>Read the four boxes left to right.</li>
+<li>Link to Topic 3: there the clerk read the customer's needs back. Here the clerk reads the <b>booking and the total</b> back.</li>
+<li>Ask: “Which mistake would a customer remember most?” (the price)</li></ol>
+<h4>Time</h4><p>Opener total about 10 minutes</p>`,
+
+'T04 · 4.1 TOUR WORDS': `
+<h4>Purpose</h4><p>Exercise 4.1A (page 2): eight tour words.</p>
+<h4>What to do</h4><ol><li>Play <b>T04-A01</b> (one part). Students repeat.</li>
+<li>Go through the meanings in the table.</li>
+<li>Students then do 4.1B on their own. The answers are on the next slide.</li></ol>
+<h4>Watch for</h4><p>An entrance fee is what you pay to go in. A fare is what you pay to travel. Draw a door and a bus.</p>`,
+
+'T04 · 4.1B MATCH': `
+<h4>Purpose</h4><p>Check answers for 4.1B (page 2).</p>
+<h4>What to do</h4><ol><li>Click each grey box, or press <b>A</b> to show all.</li></ol>
+<h4>Answers</h4><p>1b · 2e · 3f · 4c · 5a · 6d</p>`,
+
+'T04 · 4.1 WHICH TOUR?': `
+<h4>Purpose</h4><p>4.1C (page 2): read what the customer says and choose the tour type.</p>
+<h4>What to do</h4><ol><li>Pairs do 4.1C, then reveal the answers.</li></ol>
+<h4>Watch for</h4><p>Say and write <b>half-day</b> with a hyphen.</p>
+<h4>Time</h4><p>4.1 takes about 20 minutes in total</p>`,
+
+'T04 · 4.2 PRESENTING THE OPTIONS': `
+<h4>Purpose</h4><p>Model Dialogue 1 · 4.2A and 4.2B (page 3): two tours, two prices.</p>
+<h4>What to do</h4><ol><li>Press <b>Part 1 ▸</b>: students listen with books open.</li>
+<li>Press <b>Part 2 ▸</b>: clerk's lines only, with pauses. Students repeat.</li>
+<li>Pairs read the dialogue, then swap roles.</li>
+<li>Press <b>&#9654; Video</b> next to the title to play the clip (D1 Presenting the Options). Esc closes it.</li></ol>
+<h4>Note</h4><p>The customer ends with “Let me think about it.” That is normal and is not a refusal. He says yes in 4.8.</p>`,
+
+'T04 · 4.2 COMPARING THE TWO': `
+<h4>Purpose</h4><p>Check answers for 4.2C, then do 4.2D and 4.2E (page 3).</p>
+<h4>What to do</h4><ol><li>Reveal the table answers.</li>
+<li>4.2D: each student writes one sentence choosing a tour, with a reason (open answer).</li>
+<li>4.2E: pairs. A presents both tours from memory, B asks the price of each.</li></ol>
+<h4>Watch for</h4><p>Students who give the price first. Order: name it, place it, price it.</p>
+<h4>Time</h4><p>4.2 takes about 20 minutes in total</p>`,
+
+'T04 · 4.3 SAYING PRICES': `
+<h4>Purpose</h4><p>4.3 (page 4): saying a price aloud. Use this slide for 4.3A and to check 4.3B.</p>
+<h4>What to do</h4><ol><li>Press <b>Part 1 ▸</b> on the next slide (T04-A03) and drill the six lines, or drill from this slide first.</li>
+<li>Click a figure. The class says it before the words appear.</li>
+<li>4.3B (price in words): check with “Show all”.</li></ol>
+<h4>Watch for</h4><p>No <b>bahts</b>. Put <b>and</b> before the last two digits: nine hundred <b>and</b> fifty.</p>`,
+
+'T04 · 4.3 LISTEN AND WRITE': `
+<h4>Purpose</h4><p>4.3C (page 4): listen and write the price in figures.</p>
+<h4>What to do</h4><ol><li>Press <b>Part 2 ▸</b> (T04-A03). Students write the figure only.</li><li>Reveal the answers.</li></ol>
+<h4>Answers</h4><p>1,200 · 2,400 · 4,500 · 950 baht</p>
+<h4>Time</h4><p>4.3 takes about 25 minutes in total</p>`,
+
+'T04 · 4.4 INCLUDED OR EXTRA': `
+<h4>Purpose</h4><p>4.4A (page 5): what the price includes and what is extra.</p>
+<h4>What to do</h4><ol><li>Press <b>Part 1 ▸</b> (T04-A04). Students repeat.</li>
+<li>Sort the items: click an item, then click a bin. Press “Check”.</li>
+<li>Students then do 4.4B from the table in the book. The answers are on the next slide.</li></ol>
+<h4>Watch for</h4><p>“The price includes lunch.” Not “includes of”, and not “is included lunch”.</p>`,
+
+'T04 · 4.4B · 4.4C': `
+<h4>Purpose</h4><p>Check answers for 4.4B, and play 4.4C (page 5).</p>
+<h4>What to do</h4><ol><li>Reveal the 4.4B answers.</li>
+<li>Press <b>Part 2 ▸</b> (T04-A04) for 4.4C. Students tick Included or Extra.</li></ol>
+<h4>Time</h4><p>4.4 takes about 15 minutes in total</p>`,
+
+'T04 · PRACTICE A': `
+<h4>Purpose</h4><p>4B (page 6): listen and write the price in figures.</p>
+<h4>What to do</h4><ol><li>Students do 4A and 4C on their own first.</li>
+<li>Play <b>T04-A05</b> (one part) for 4B. Play it twice.</li>
+<li>Next slide: answers for 4A and 4C.</li></ol>
+<h4>Time</h4><p>Practice A takes about 15 minutes in total</p>`,
+
+'T04 · 4A · 4C': `
+<h4>Purpose</h4><p>Check answers for 4A and 4C (page 6).</p>
+<h4>Answers</h4><p>4C: any full sentence with the correct figure, plus baht and per person or per group, is correct.</p>`,
+
+'T04 · 4.5 THE ITINERARY': `
+<h4>Purpose</h4><p>4.5A (page 7): the day in order, with sequencers.</p>
+<h4>What to do</h4><ol><li>Read the sequencer table in the book.</li>
+<li>Press <b>Part 1 ▸</b> (T04-A06) on the slide after next, and drill. Pause after each sequencer.</li>
+<li>On this slide, click the steps in order to build the day, or “Show the whole day”.</li>
+<li>Students do 4.5B in writing. The answers are on the next slide.</li></ol>
+<h4>Watch for</h4><p>Present simple, like a timetable: “We visit…”, not “We will visiting”.</p>`,
+
+'T04 · 4.5B PUT IN ORDER': `
+<h4>Purpose</h4><p>Check answers for 4.5B (page 7).</p>
+<h4>Answers</h4><p>pick-up 1 → First 2 → Then 3 → After that 4 → In the afternoon 5 → back at the hotel 6</p>`,
+
+'T04 · 4.5 LISTEN AND NUMBER': `
+<h4>Purpose</h4><p>4.5C (page 7): a different tour. Number the stops.</p>
+<h4>What to do</h4><ol><li>Press <b>Part 2 ▸</b> (T04-A06). Play it twice.</li></ol>
+<h4>Watch for</h4><p>This recording runs in the <b>opposite order</b> to 4.5A. Students who answer from memory get it backwards. That is the point of the exercise.</p>
+<h4>Time</h4><p>4.5 takes about 20 minutes in total</p>`,
+
+'T04 · 4.6 RECOMMENDING': `
+<h4>Purpose</h4><p>4.6A (page 8): recommending one option, with a reason.</p>
+<h4>What to do</h4><ol><li>Press <b>Part 1 ▸</b> (T04-A07). Drill the four lines.</li>
+<li>Students write 4.6B (open answers).</li></ol>
+<h4>4.6B sample answers</h4><p>1 I'd recommend the full-day temple tour, because you see more temples in one day.<br>2 I'd recommend the half-day boat tour, because it leaves at one in the afternoon.<br>3 I'd recommend a private tour, because you can stop when the children are tired.</p>
+<h4>Watch for</h4><p>Not “I'd recommend to book”. Always add <b>because</b>.</p>`,
+
+'T04 · 4.6 WHICH ONE?': `
+<h4>Purpose</h4><p>4.6C (page 8): listen and tick the tour the clerk recommends.</p>
+<h4>What to do</h4><ol><li>Press <b>Part 2 ▸</b> (T04-A07).</li><li>Reveal the answers.</li></ol>
+<h4>Time</h4><p>4.6 takes about 15 minutes in total</p>`,
+
+'T04 · 4.7 THE PRICE LIST': `
+<h4>Purpose</h4><p>4.7B (page 9): is the clerk's answer right or wrong?</p>
+<h4>What to do</h4><ol><li>Students do 4.7A in writing first, from the price list. The answers are on the next slide.</li>
+<li>Press <b>Part 3 ▸</b> (T04-A07) for 4.7B.</li></ol>
+<h4>Watch for</h4><p>Item 2 changes 1,200 to 1,400. Item 4 claims lunch on both tours. These are the two items classes miss.</p>`,
+
+'T04 · 4.7A · 4.7C': `
+<h4>Purpose</h4><p>Check answers for 4.7A and 4.7C (page 9).</p>
+<h4>What to do</h4><ol><li>Reveal the answers, then have students read them aloud as full sentences.</li></ol>
+<h4>Time</h4><p>4.7 takes about 15 minutes in total</p>`,
+
+'T04 · 4.8 THE WHOLE PRESENTATION': `
+<h4>Purpose</h4><p>Model Dialogue 2 · 4.8A (page 10): recommend, price, close the booking.</p>
+<h4>What to do</h4><ol><li>Press <b>Part 1 ▸</b> (T04-A08). Students listen and read.</li>
+<li>Press <b>Part 2 ▸</b> for 4.8B. Students fill in the booking summary.</li>
+<li>Press <b>&#9654; Video</b> next to the title to play the clip (D2 The Whole Presentation). Esc closes it.</li></ol>
+<h4>4.8B answers</h4><p>full-day temple tour · Saturday 10 January · two people · 2,400 baht · 4,800 baht · entrance fees (about 200 baht each)</p>`,
+
+'T04 · 4.8 THE TOTAL': `
+<h4>Purpose</h4><p>Practise saying a total, then 4.8C (page 10).</p>
+<h4>What to do</h4><ol><li>Pick a tour and a number of people. Students say the sentence before you show it.</li>
+<li>Try the private city tour: the total stays 4,500 baht whatever the number of people.</li>
+<li>4.8C: pairs read the booking back, beginning “Let me repeat that…” and ending “Is that right?”</li></ol>`,
+
+'T04 · PRACTICE B': `
+<h4>Purpose</h4><p>Check answers for Practice B: 4D, 4E, 4F (page 11).</p>
+<h4>What to do</h4><ol><li>4D and 4E can be homework.</li>
+<li>Do 4F in class. Calculators are fine. The mistake in item 1 is the kind that reaches a customer.</li></ol>
+<h4>Time</h4><p>4.8 and Practice B take about 15 minutes in total</p>`,
+
+'T04 · ROLE PLAY 4': `
+<h4>Purpose</h4><p>Role Play 4 (page 12): present, recommend, give the total.</p>
+<h4>What to do</h4><ol><li>Seat pairs as in Topic 3. Student A keeps the price list in view.</li>
+<li>B is Laura Keller, a group of three. B must check the clerk's arithmetic.</li>
+<li>Press <b>Start</b> (4 minutes), then swap roles.</li></ol>
+<h4>Totals for three people</h4><p>full-day 7,200 · half-day 3,600 · floating market 2,850 · private city tour 4,500 per group</p>
+<h4>Time</h4><p>about 15 minutes</p>`,
+
+'T04 · REVIEW': `
+<h4>Purpose</h4><p>Check answers for 4G and 4H (page 13).</p>
+<h4>What to do</h4><ol><li>Students do 4G and 4H, then reveal answers.</li><li>4I is a self-check with no marks.</li></ol>`,
+
+'T04 · WEEKLY EXIT EXAM': `
+<h4>Purpose</h4><p>Weekly Exit Exam WE04 (page 14). Individual speaking, out of 4.</p>
+<h4>What to do</h4><ol><li>Call students one at a time, about 1 minute each. Listen once and tick each level.</li>
+<li>Level 2: show the figure on a card or on the board. Do not say it first.</li>
+<li>Level 4: keep it at two people, so the arithmetic is small and you mark the English.</li>
+<li>No calculators.</li>
+<li>Record the score out of 4 in the WE04 column.</li></ol>
+<h4>15 December</h4><p>WE04 and WE05 fall in the same session. You can test both together at the end, at about 2 minutes per student.</p>
+<h4>Scoring</h4><p>WE01–WE10 × 4 points = 40% of the course grade.</p>`
+};
+
+// ---------- engine ----------
+const stage=document.getElementById('stage');
+stage.innerHTML=S.map((s,i)=>{
+ const[l,r]=s.k.split('|');
+ return `<section class="slide" id="s${i}">
+  <div class="kick"><span>${l}</span><span class="r">${r||''}</span></div>${s.h}</section>`;
+}).join('')+`<div id="bar"></div><div id="crs">1253205 · ENGLISH CONVERSATION IN SERVICE</div>
+ <div id="help">&#8592; &#8594; · A answers · I info · F fullscreen</div><div id="pg"></div>
+ <button id="ibtn" title="Teacher info (I)" onclick="togInfo()">i</button><div id="ipanel"></div>`;
+
+let n=0;const N=S.length;
+function show(i){
+ n=Math.max(0,Math.min(N-1,i));
+ document.querySelectorAll('.slide').forEach((el,j)=>el.classList.toggle('cur',j===n));
+ document.getElementById('pg').textContent=`T04 · ${String(n+1).padStart(2,'0')} / ${N}`;
+ document.getElementById('bar').style.width=((n+1)/N*100)+'%';
+ document.querySelectorAll('audio').forEach(a=>a.pause());
+ location.hash=n+1;
+ const ip=document.getElementById('ipanel');if(ip&&ip.classList.contains('on'))paintInfo();
+}
+function togAns(b){b.closest('.slide').classList.toggle('on');}
+function paintInfo(){
+ const k=S[n].k.split('|')[0], p=document.getElementById('ipanel');
+ p.innerHTML=`<div class="ih">TEACHER INFO &nbsp;·&nbsp; SLIDE ${n+1}</div>`+(INFO[k]||'<p>No notes for this slide.</p>')+
+  `<p class="ix">Press I or Esc to close.</p>`;
+}
+function togInfo(force){
+ const p=document.getElementById('ipanel'),b=document.getElementById('ibtn');
+ const on=force===undefined?!p.classList.contains('on'):force;
+ if(on)paintInfo();
+ p.classList.toggle('on',on);b.classList.toggle('on',on);
+}
+addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')show(n+1);
+ else if(e.key==='ArrowLeft'||e.key==='PageUp')show(n-1);
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(N-1);
+ else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+ else if(e.key==='a'||e.key==='A'){document.getElementById('s'+n).classList.toggle('on');}
+ else if(e.key==='i'||e.key==='I'){togInfo();}
+ else if(e.key==='Escape'){togInfo(false);}
+});
+document.querySelectorAll('.rv').forEach(el=>el.addEventListener('click',()=>el.classList.toggle('on')));
+document.querySelectorAll('.au button').forEach(b=>b.addEventListener('click',()=>{
+ const a=b.parentElement.querySelector('audio');a.currentTime=parseFloat(b.dataset.t);a.play();
+}));
+
+// price sayer
+const pfig=document.getElementById('pfig');
+if(pfig)PRICES.forEach(([f,w])=>{
+ const b=document.createElement('button');b.textContent=f;
+ b.onclick=()=>{document.querySelectorAll('#pfig button').forEach(x=>x.classList.remove('open'));
+  b.classList.add('open');const o=document.getElementById('pout');o.style.fontSize='';o.textContent=w+'.';};
+ pfig.appendChild(b);
+});
+function pAll(){document.querySelectorAll('#pfig button').forEach(b=>b.classList.add('open'));
+ const o=document.getElementById('pout');o.style.fontSize='21px';
+ o.innerHTML=PRICES.map(([f,w])=>`${f} &nbsp;&rarr;&nbsp; ${w}`).join('<br>');}
+function pClear(){document.querySelectorAll('#pfig button').forEach(b=>b.classList.remove('open'));
+ const o=document.getElementById('pout');o.style.fontSize='';o.innerHTML='&nbsp;';}
+
+// included or extra sorter
+let held=null;
+const pool=document.getElementById('pool');
+function sortReset(){
+ if(!pool)return;
+ held=null;pool.innerHTML='';
+ document.getElementById('bin-in').innerHTML='';
+ document.getElementById('bin-ex').innerHTML='';
+ SORT.forEach(([t,side],i)=>{
+  const b=document.createElement('button');b.textContent=t;b.dataset.i=i;
+  b.onclick=()=>{document.querySelectorAll('#pool button').forEach(x=>x.style.background='');
+   held=b;b.style.background='#ededed';};
+  pool.appendChild(b);
+ });
+}
+function drop(binId){
+ if(!held)return;
+ const i=held.dataset.i, t=SORT[i][0];
+ const d=document.createElement('div');d.className='it';d.textContent=t;d.dataset.i=i;
+ d.onclick=()=>{d.remove();const b=pool.querySelector(`button[data-i="${i}"]`);
+  b.classList.remove('used');b.style.background='';};
+ document.getElementById(binId).appendChild(d);
+ held.classList.add('used');held.style.background='';held=null;
+}
+function sortCheck(){
+ ['bin-in','bin-ex'].forEach(id=>{
+  const want=id==='bin-in'?'in':'ex';
+  document.querySelectorAll('#'+id+' .it').forEach(d=>{
+   d.classList.toggle('bad',SORT[d.dataset.i][1]!==want);});
+ });
+}
+if(pool){
+ sortReset();
+ document.querySelector('#sortwrap .bin:nth-of-type(1)');
+ document.querySelectorAll('#sortwrap .bin').forEach((bin,k)=>{
+  bin.style.cursor='pointer';
+  bin.onclick=e=>{if(e.target.classList.contains('it'))return;drop(k===0?'bin-in':'bin-ex');};
+ });
+}
+
+// itinerary builder
+let ipick=[];
+const steps=document.getElementById('steps');
+function paintItin(){
+ const o=document.getElementById('iout');if(!o)return;
+ o.innerHTML=ipick.length
+  ? ipick.map((k,j)=>`<div><span class="n">${String(j+1).padStart(2,'0')}</span>${ITIN[k][1]}</div>`).join('')
+  : `<p class="note">Click the steps in the order the day happens.</p>`;
+}
+if(steps){
+ ITIN.forEach(([lb],k)=>{
+  const b=document.createElement('button');b.innerHTML=lb;b.dataset.k=k;
+  b.onclick=()=>{if(ipick.includes(k)){ipick=ipick.filter(x=>x!==k);b.classList.remove('open');}
+   else{ipick.push(k);b.classList.add('open');}paintItin();};
+  steps.appendChild(b);
+ });
+ paintItin();
+}
+function iAll(){ipick=ITIN.map((_,k)=>k);
+ document.querySelectorAll('#steps button').forEach(b=>b.classList.add('open'));paintItin();}
+function iClear(){ipick=[];
+ document.querySelectorAll('#steps button').forEach(b=>b.classList.remove('open'));paintItin();}
+
+// total calculator
+let tsel=0, pax=2;
+const tselEl=document.getElementById('tsel');
+function paintCalc(){
+ const o=document.getElementById('cout');if(!o)return;
+ const [name,price,unit,lunch]=TOURS[tsel];
+ const group=unit==='per group';
+ const total=group?price:price*pax;
+ o.innerHTML=`<p class="say">&ldquo;The ${name.toLowerCase()} is <b>${price.toLocaleString()} baht ${unit}</b>, `+
+  (group?`so it&rsquo;s <b>${total.toLocaleString()} baht</b> for your group of ${pax}.`
+        :`so for ${pax} ${pax===1?'person':'people'} that comes to <b>${total.toLocaleString()} baht in total</b>.`)+
+  ` ${lunch==='lunch included'?'Lunch is included.':'Lunch is extra.'}&rdquo;</p>`+
+  `<p class="sum">${group?`priced per group, so ${pax} people pay the same`
+    :`${price.toLocaleString()} &times; ${pax} = ${total.toLocaleString()}`}<br>`+
+  `entrance fees are extra, about 200 baht each</p>`;
+}
+if(tselEl){
+ TOURS.forEach(([name,price,unit],k)=>{
+  const b=document.createElement('button');
+  b.innerHTML=`${name} &nbsp;&middot;&nbsp; ${price.toLocaleString()} ${unit}`;
+  b.onclick=()=>{tsel=k;document.querySelectorAll('#tsel button').forEach(x=>x.classList.remove('open'));
+   b.classList.add('open');paintCalc();};
+  if(k===0)b.classList.add('open');
+  tselEl.appendChild(b);
+ });
+ [1,2,3,4,5].forEach(p=>{
+  const b=document.createElement('button');b.textContent=p;
+  b.onclick=()=>{pax=p;document.querySelectorAll('#pax button').forEach(x=>x.classList.remove('open'));
+   b.classList.add('open');paintCalc();};
+  if(p===2)b.classList.add('open');
+  document.getElementById('pax').appendChild(b);
+ });
+ paintCalc();
+}
+
+// timer
+let cur=240,left=240,tick=null;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function paint(){const c=document.getElementById('clock');if(c)c.textContent=fmt(left);}
+function setClock(s){cur=s;left=s;stopT();paint();}
+function stopT(){clearInterval(tick);tick=null;const g=document.getElementById('go');if(g)g.textContent='Start';}
+function startStop(){
+ if(tick){stopT();return;}
+ document.getElementById('go').textContent='Pause';
+ tick=setInterval(()=>{if(left>0){left--;paint();if(left===0){beep();stopT();}}},1000);
+}
+function beep(){try{const ac=new (window.AudioContext||window.webkitAudioContext)();
+ const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);
+ o.frequency.value=880;g.gain.setValueAtTime(.4,ac.currentTime);
+ g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+1.2);o.start();o.stop(ac.currentTime+1.2);}catch(e){}}
+
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);
+ stage.style.transform=`translate(-50%,-50%) scale(${k})`;}
+addEventListener('resize',fit);fit();
+show(parseInt(location.hash.slice(1)||1)-1);
+
+// dialogue video
+function playVid(src){const o=document.getElementById('vov'),v=document.getElementById('vpl');v.src=src;o.classList.add('on');v.currentTime=0;v.play().catch(()=>{});}
+function closeVid(){const o=document.getElementById('vov'),v=document.getElementById('vpl');v.pause();o.classList.remove('on');}
+document.addEventListener('keydown',e=>{const o=document.getElementById('vov');if(!o||!o.classList.contains('on'))return;
+ if(e.key==='Escape'){closeVid();}e.stopImmediatePropagation();},true);
+</script>
+<div id="vov" onclick="if(event.target===this)closeVid()"><button class="x" onclick="closeVid()" title="Close (Esc)">&times;</button><video id="vpl" controls playsinline></video></div>
+</body>
+</html>

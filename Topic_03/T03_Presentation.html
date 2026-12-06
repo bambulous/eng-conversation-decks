@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1253205 English Conversation in Service · Topic 3</title>
+<style>
+@font-face{font-family:'Google Sans Flex';src:url('Fonts/GoogleSansFlex-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Google Sans Flex';src:url('Fonts/GoogleSansFlex-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'GSF Semi';src:url('Fonts/GoogleSansFlexSemiBold-Regular.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Andika';src:url('Fonts/Andika-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Andika';src:url('Fonts/Andika-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Charis SIL';src:url('Fonts/CharisSIL-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+
+:root{--ink:#000;--mid:#666;--rule:#a6a6a6;--pale:#ededed}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1c1c1c;overflow:hidden}
+body{font-family:'Google Sans Flex',Arial,sans-serif;color:var(--ink)}
+#stage{width:1280px;height:720px;background:#fff;position:absolute;top:50%;left:50%;transform-origin:center;box-shadow:0 0 60px rgba(0,0,0,.5)}
+.slide{position:absolute;inset:0;padding:54px 70px 64px;display:none;flex-direction:column}
+.slide.cur{display:flex}
+.phon{font-family:'Andika',sans-serif}
+
+.kick{font-family:'GSF Semi';font-size:15px;letter-spacing:.22em;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:26px;display:flex;justify-content:space-between}
+.kick .r{color:var(--mid);letter-spacing:.14em}
+h1{font-size:52px;font-weight:700;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:36px;font-weight:700;line-height:1.12;margin-bottom:8px}
+.sub{font-size:21px;color:var(--mid);margin-top:14px}
+.lead{font-size:20px;line-height:1.45;max-width:1010px}
+.note{font-size:17px;color:var(--mid)}
+.grow{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+
+#bar{position:absolute;left:0;bottom:0;height:4px;background:#000;width:0;transition:width .25s}
+#pg{position:absolute;right:70px;bottom:22px;font-family:'GSF Semi';font-size:14px;letter-spacing:.18em;color:var(--mid)}
+#crs{position:absolute;left:70px;bottom:22px;font-family:'GSF Semi';font-size:14px;letter-spacing:.18em;color:var(--mid)}
+#help{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;font-size:13px;color:#bbb;letter-spacing:.08em}
+
+table{border-collapse:collapse;width:100%}
+th{font-family:'GSF Semi';font-size:16px;text-align:left;background:var(--pale);border-top:3px solid #000;border-bottom:1.5px solid #000;padding:9px 14px}
+td{border-bottom:1px solid var(--rule);padding:8px 14px;font-size:21px}
+tr:last-child td{border-bottom:3px solid #000}
+table.tight td{padding:6px 14px;font-size:20px}
+
+.au{display:flex;align-items:center;gap:14px;margin-top:20px;border-top:1px solid var(--rule);padding-top:14px}
+.au .code{font-family:'GSF Semi';font-size:15px;letter-spacing:.12em;white-space:nowrap}
+.au audio{height:36px;flex:1;max-width:430px}
+.au button{font-family:'GSF Semi';font-size:14px;letter-spacing:.06em;background:#fff;border:1.5px solid #000;padding:7px 14px;cursor:pointer}
+.au button:hover{background:#000;color:#fff}
+
+.btn{font-family:'GSF Semi';font-size:15px;letter-spacing:.08em;background:#000;color:#fff;border:1.5px solid #000;padding:9px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:#000}
+.btn:hover{opacity:.82}
+.btn.sm{font-size:13px;padding:6px 13px}
+
+.rv{color:transparent;background:var(--pale);border-bottom:2px dashed var(--rule);border-radius:3px;cursor:pointer;padding:0 5px;transition:background .12s}
+.rv:hover{background:#dcdcdc}
+.on .rv,.rv.on{color:inherit;background:transparent;border-bottom:2px solid #000;cursor:default}
+.ans{font-weight:700}
+
+.cols{display:flex;gap:44px}.col{flex:1}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 50px;font-size:23px}
+.items .n{font-family:'GSF Semi';margin-right:10px}
+
+.tip{border-left:5px solid #000;padding:10px 0 10px 20px;margin-top:16px}
+.tip .lb{font-family:'GSF Semi';font-size:13px;letter-spacing:.2em}
+.tip p{font-size:19px;margin-top:4px}
+
+.dlg{display:grid;grid-template-columns:132px 1fr;row-gap:6px;column-gap:16px;font-size:20px;line-height:1.35}
+.dlg .who{font-family:'GSF Semi';font-size:14px;letter-spacing:.14em;padding-top:4px}
+.dlg .who.k{color:var(--mid)}
+.dlg .ln{border-bottom:1px solid #e4e4e4;padding-bottom:7px}
+
+/* clock greeter */
+#clockwrap{display:flex;align-items:center;gap:44px;justify-content:center}
+#dial{flex:0 0 230px}
+#ctime{font-family:'GSF Semi';font-size:62px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+#cgreet{font-size:38px;font-weight:700;margin-top:6px;min-height:50px}
+#cwhy{font-size:18px;color:var(--mid);margin-top:4px}
+input[type=range]{width:520px;accent-color:#000}
+
+/* question builder */
+#qb{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#qb button{font-family:'GSF Semi';font-size:17px;padding:13px 6px;background:#fff;border:1.5px solid #000;cursor:pointer}
+#qb button.open{background:#000;color:#fff}
+#qout{font-size:30px;font-weight:700;min-height:82px;margin-top:22px;text-align:center;line-height:1.3}
+
+/* summary builder */
+#chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#chips button{font-family:'Google Sans Flex';font-size:20px;padding:10px 18px;background:#fff;border:1.5px solid #000;cursor:pointer}
+#chips button.open{background:#000;color:#fff}
+#sout{font-size:26px;line-height:1.45;min-height:110px;margin-top:22px;text-align:center}
+
+#clock{font-family:'GSF Semi';font-size:96px;letter-spacing:.04em;text-align:center;margin:4px 0 14px;font-variant-numeric:tabular-nums}
+.trow{display:flex;gap:12px;justify-content:center}
+
+.rcs{display:flex;gap:30px}
+.rc{flex:1;border:2px solid #000;padding:18px 22px}
+.rc h3{font-family:'GSF Semi';font-size:14px;letter-spacing:.16em;border-bottom:1.5px solid #000;padding-bottom:8px;margin-bottom:10px;font-weight:400}
+.rc li{font-size:18px;line-height:1.5;margin-left:18px;margin-bottom:4px}
+
+.efrm{border:2.5px solid #000;padding:16px 26px;margin:18px 0 2px}
+.efrm .hd{font-family:'GSF Semi';font-size:14px;letter-spacing:.2em;border-bottom:1.5px solid #000;padding-bottom:7px;margin-bottom:8px}
+.efrm .row{display:grid;grid-template-columns:280px 1fr;font-size:21px;padding:5px 0;border-bottom:1px solid var(--rule)}
+.efrm .row:last-child{border-bottom:none}
+.efrm .lb{font-family:'GSF Semi';font-size:16px;letter-spacing:.06em;padding-top:3px}
+img.fig{display:block;margin:0 auto}
+
+/* teacher info */
+#ibtn{position:absolute;top:14px;right:16px;width:34px;height:34px;border-radius:50%;border:2px solid #000;background:#fff;
+ font-family:'Charis SIL',Georgia,serif;font-style:italic;font-weight:700;font-size:20px;line-height:28px;text-align:center;cursor:pointer;z-index:20;padding:0}
+#ibtn:hover,#ibtn.on{background:#000;color:#fff}
+#ipanel{position:absolute;top:0;right:0;bottom:0;width:520px;background:#fff;border-left:3px solid #000;box-shadow:-18px 0 40px rgba(0,0,0,.18);
+ padding:58px 34px 40px 32px;overflow-y:auto;display:none;z-index:15;font-family:'Google Sans Flex',Tahoma,'Leelawadee UI',sans-serif}
+#ipanel.on{display:block}
+#ipanel .ih{font-family:'GSF Semi';font-size:13px;letter-spacing:.2em;color:var(--mid);border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:4px}
+#ipanel h4{font-family:'GSF Semi';font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:16px 0 4px}
+#ipanel p,#ipanel li{font-size:17px;line-height:1.5}
+#ipanel ol{padding-left:22px}
+#ipanel li{margin-bottom:4px}
+#ipanel .ix{font-size:13px;color:var(--mid);margin-top:22px}
+
+/* dialogue video */
+.vbtn{font-family:'GSF Semi',sans-serif;font-size:15px;letter-spacing:.06em;margin-left:18px;vertical-align:middle;
+ padding:7px 16px;border:2px solid #000;border-radius:20px;background:#FFC23D;cursor:pointer}
+.vbtn:hover{background:#000;color:#fff}
+#vov{position:fixed;inset:0;background:rgba(10,14,30,.88);display:none;align-items:center;justify-content:center;z-index:99}
+#vov.on{display:flex}
+#vov video{width:min(88vw,calc(78vh*16/9));border-radius:12px;background:#000}
+#vov .x{position:absolute;top:22px;right:30px;font-size:30px;line-height:1;width:48px;height:48px;border-radius:50%;border:0;background:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+const AU = {
+ A01:{f:'Audio/T03-A01.mp3',parts:[]},
+ A02:{f:'Audio/T03-A02.mp3',parts:[['Part 1',6.1],['Part 2',36.4]]},
+ A03:{f:'Audio/T03-A03.mp3',parts:[['Part 1',6.6],['Part 2',37.3]]},
+ A04:{f:'Audio/T03-A04.mp3',parts:[['Part 1',6.1],['Part 2',39.5]]},
+ A05:{f:'Audio/T03-A05.mp3',parts:[]},
+ A06:{f:'Audio/T03-A06.mp3',parts:[]},
+ A07:{f:'Audio/T03-A07.mp3',parts:[['Part 1',6.3],['Part 2',37.0],['Part 3',90.0]]},
+ A08:{f:'Audio/T03-A08.mp3',parts:[['Part 1',5.9],['Part 2',44.5]]}
+};
+function au(code){
+ const a=AU[code];
+ return `<div class="au"><span class="code">&#9679; T03-${code}</span><audio controls preload="none" src="${a.f}"></audio>`+
+  a.parts.map(p=>`<button data-t="${p[1]}">${p[0]} &#9656;</button>`).join('')+`</div>`;
+}
+const RV=s=>`<span class="rv ans">${s}</span>`;
+const ansBtn=`<div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`;
+const CO='UTK Travel';
+function dlg(rows){
+ return `<div class="dlg">`+rows.map(([w,t])=>
+  `<div class="who${w==='Customer'?' k':''}">${w.toUpperCase()}</div><div class="ln">${t}</div>`).join('')+`</div>`;
+}
+const D1=[
+ ['Clerk',`Good afternoon. Welcome to <b>${CO}</b>. How may I help you?`],
+ ['Customer','Hello. I&rsquo;m looking for a tour of Bangkok.'],
+ ['Clerk','Certainly. <b>Please take a seat.</b>'],
+ ['Customer','Thank you.'],
+ ['Clerk','My name is Nok. <b>May I have your name, please?</b>'],
+ ['Customer','I&rsquo;m David Price.'],
+ ['Clerk','Nice to meet you, Mr Price. Would you like a cup of tea or some water?'],
+ ['Customer','Water, please. Thank you.']
+];
+const D2=[
+ ['Clerk','So, Mr Price, <b>what kind of tour</b> are you looking for?'],
+ ['Customer','Something with temples and a boat trip.'],
+ ['Clerk','<b>How long</b> would you like the tour to be?'],
+ ['Customer','Just one day.'],
+ ['Clerk','<b>Would you prefer</b> a morning start <b>or</b> an afternoon start?'],
+ ['Customer','A morning start, please.'],
+ ['Clerk','And <b>how many people</b> are travelling?'],
+ ['Customer','Two. My wife and me.'],
+ ['Clerk','<b>Let me summarise.</b> A one-day tour, temples and a boat trip, a morning start, two people. <b>Is that right?</b>'],
+ ['Customer','Yes, that&rsquo;s right.']
+];
+const NEEDQ=[['What','What kind of tour are you looking for?'],['Where','Where would you like to go?'],
+ ['How long','How long would you like the tour to be?'],['When','When would you like to travel?'],
+ ['How many','How many people are travelling?'],['Who','Who is travelling with you?']];
+
+const S=[];
+const slide=(k,h)=>S.push({k,h});
+
+slide('TOPIC 03 · FACE TO FACE|1253205 · ENGLISH CONVERSATION IN SERVICE',`
+ <div class="grow">
+  <h1>Greeting Customers<br>and Asking About Their Needs</h1>
+  <p class="sub">Welcoming a visitor at the tour desk and finding out what they want</p>
+  <p class="note" style="margin-top:40px">Student Book pages 1&ndash;14 &nbsp;·&nbsp; Audio T03-A01 &ndash; T03-A08</p>
+ </div>`);
+
+slide('T03 · LEARNING OUTCOMES|PAGE 1',`
+ <h2>By the end of this unit, you can&hellip;</h2>
+ <div class="grow"><ol style="font-size:23px;line-height:1.9;padding-left:34px">
+  <li>greet a customer at the right time of day and welcome them to the company</li>
+  <li>offer help, invite a customer to sit down, and exchange names</li>
+  <li>ask open questions about what a customer needs</li>
+  <li>say and ask what someone would like or would prefer</li>
+  <li>give a customer a choice between two options</li>
+  <li>summarise a customer&rsquo;s requirements and check that you have them right</li>
+ </ol></div>`);
+
+slide('T03 · KEY IDEA|PAGE 1',`
+ <h2>The customer can see you, so the welcome matters.</h2>
+ <div class="grow">
+ <div class="cols" style="align-items:stretch;margin-top:10px">
+  ${[['GREET','Right for the time of day, then welcome them to the company.'],
+     ['OFFER','A seat, a drink, your name. Settle them before you sell anything.'],
+     ['ASK','Open questions first. A choice when an open question stalls.'],
+     ['SUMMARISE','Read it all back, then check: &ldquo;Is that right?&rdquo;']]
+   .map(([t,d],i)=>`<div class="col" style="border:2px solid #000;padding:16px 18px;${i===3?'background:var(--pale)':''}">
+     <p class="semi" style="font-family:'GSF Semi';font-size:14px;letter-spacing:.18em">${i+1}. ${t}</p>
+     <p style="font-size:18px;line-height:1.45;margin-top:8px">${d}</p></div>`).join('')}
+ </div>
+ <div class="tip"><span class="lb">FROM TOPIC 2 TO TOPIC 3</span>
+  <p>Topic 2 ended with the clerk reading <b>names, numbers and times</b> back to check them. Topic 3 keeps that habit and widens it: now you repeat the <b>whole set of requirements</b> back before the booking goes any further.</p></div>
+ </div>`);
+
+slide('T03 · 3.1 GREETING AND WELCOMING|PAGE 2',`
+ <h2>3.1&nbsp; Which greeting? <span class="note" style="font-size:19px">&mdash; move the slider</span></h2>
+ <div class="grow"><div id="clockwrap">
+  <svg id="dial" viewBox="0 0 100 100" width="200" height="200">
+   <circle cx="50" cy="50" r="46" fill="none" stroke="#000" stroke-width="2"/>
+   ${Array.from({length:12},(_,i)=>{const a=(i*30-90)*Math.PI/180;
+     return `<line x1="${50+40*Math.cos(a)}" y1="${50+40*Math.sin(a)}" x2="${50+44*Math.cos(a)}" y2="${50+44*Math.sin(a)}" stroke="#000" stroke-width="1.6"/>`}).join('')}
+   <line id="hh" x1="50" y1="50" x2="50" y2="26" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+   <line id="mh" x1="50" y1="50" x2="50" y2="14" stroke="#000" stroke-width="2.4" stroke-linecap="round"/>
+   <circle cx="50" cy="50" r="3" fill="#000"/>
+  </svg>
+  <div>
+   <div id="ctime">9:00 a.m.</div>
+   <div id="cgreet">Good morning.</div>
+   <div id="cwhy">before 12 noon</div>
+  </div>
+ </div>
+ <div style="text-align:center;margin-top:22px"><input type="range" id="csl" min="0" max="287" value="108"></div>
+ <div class="tip"><span class="lb">THE TWO BOUNDARIES</span><p><b>12 noon</b> and about <b>6 p.m.</b> &nbsp;·&nbsp; 5 p.m. is still <i>Good afternoon</i>, which surprises most students.</p></div>
+ ${au('A01')}</div>`);
+
+slide('T03 · 3.1B · 3.1C|PAGE 2',`
+ <h2>3.1B&nbsp; Write the greeting &nbsp;·&nbsp; 3.1C&nbsp; Put the opening in order</h2>
+ <div class="grow">
+ <div class="items" style="grid-template-columns:repeat(3,1fr);font-size:22px;margin-bottom:26px">
+  ${[['9.00 a.m.','Good morning.'],['2.30 p.m.','Good afternoon.'],['7.15 p.m.','Good evening.'],
+     ['11.45 a.m.','Good morning.'],['5.00 p.m.','Good afternoon.'],['8.30 p.m.','Good evening.']]
+   .map(([t,g],i)=>`<div><span class="n">${i+1}</span>${t} &nbsp;${RV(g)}</div>`).join('')}
+ </div>
+ <p class="semi" style="font-family:'GSF Semi';font-size:15px;letter-spacing:.18em;margin-bottom:12px">3.1C &nbsp; THE CLERK&rsquo;S FIRST THREE LINES</p>
+ <div class="items" style="grid-template-columns:1fr;font-size:23px;gap:12px">
+  <div>${RV('3')} &nbsp; How may I help you?</div>
+  <div>${RV('1')} &nbsp; Good afternoon.</div>
+  <div>${RV('2')} &nbsp; Welcome to ${CO}.</div>
+ </div></div>${ansBtn}`);
+
+slide('T03 · 3.2 WELCOMING A CUSTOMER|PAGE 3',`
+ <h2>Model Dialogue 1 <span class="note" style="font-size:19px">&mdash; a customer walks up to the desk</span><button class="vbtn" onclick="playVid(&#39;Video/T03_D1_Welcoming_a_Customer.mp4&#39;)">&#9654; Video</button></h2>
+ <div class="grow">${dlg(D1)}${au('A02')}</div>`);
+
+slide('T03 · 3.2C FIND THE PHRASE|PAGE 3',`
+ <h2>3.2C&nbsp; Find the phrase in the dialogue</h2>
+ <div class="grow"><div style="font-size:21px;line-height:2.1">
+  <div><span style="font-family:'GSF Semi'">1</span>&nbsp; The clerk greets the customer and offers help. &nbsp; ${RV('&ldquo;Good afternoon. Welcome to '+CO+'. How may I help you?&rdquo;')}</div>
+  <div><span style="font-family:'GSF Semi'">2</span>&nbsp; The clerk invites the customer to sit down. &nbsp; ${RV('&ldquo;Certainly. Please take a seat.&rdquo;')}</div>
+  <div><span style="font-family:'GSF Semi'">3</span>&nbsp; The clerk gives their own name. &nbsp; ${RV('&ldquo;My name is Nok.&rdquo;')}</div>
+  <div><span style="font-family:'GSF Semi'">4</span>&nbsp; The clerk asks for the customer&rsquo;s name. &nbsp; ${RV('&ldquo;May I have your name, please?&rdquo;')}</div>
+ </div>
+ <div class="tip"><span class="lb">WATCH OUT</span><p><b>How may I help you?</b> is a little more formal than <b>How can I help you?</b> Both are correct. Use <i>may</i> at a desk, where the customer can see you.</p></div>
+ ${au('A02')}</div>${ansBtn}`);
+
+slide('T03 · 3.3 OFFERING HELP AND SEATING|PAGE 4',`
+ <h2>3.3&nbsp; Settle the customer first</h2>
+ <div class="grow">
+ <div class="items" style="grid-template-columns:repeat(2,1fr);font-size:21px;gap:8px 50px;margin-bottom:4px">
+  ${['Please take a seat.','Would you like a cup of tea?','May I have your name, please?',
+     'Just a moment, please.','Here you are.','Thank you for waiting.']
+   .map((p,i)=>`<div><span class="n">${i+1}</span><b>${p}</b></div>`).join('')}
+ </div>
+ <table class="tight" style="margin-top:12px">
+  <tr><th>Situation</th><th style="width:44%">Phrase</th></tr>
+  ${[['The customer is standing.','Please take a seat.'],
+     ['The customer looks thirsty.','Would you like a cup of tea?'],
+     ['You need to write the booking.','May I have your name, please?'],
+     ['You must check the computer.','Just a moment, please.'],
+     ['You hand over a brochure.','Here you are.'],
+     ['The customer waited five minutes.','Thank you for waiting.']]
+   .map(([s,p],i)=>`<tr><td>${i+1}&nbsp; ${s}</td><td>${RV(p)}</td></tr>`).join('')}
+ </table>
+ ${au('A03')}</div>${ansBtn}`);
+
+slide('T03 · 3.3C LISTEN AND WRITE|PAGE 4',`
+ <h2>3.3C&nbsp; Listen and write the missing word</h2>
+ <p class="lead note">Play T03-A03, Part 2.</p>
+ <div class="grow"><div class="items" style="grid-template-columns:repeat(2,1fr);font-size:26px;gap:26px 50px">
+  <div><span class="n">1</span>Please take a ${RV('seat')}.</div>
+  <div><span class="n">2</span>Would you like a cup of ${RV('tea')}?</div>
+  <div><span class="n">3</span>Just a ${RV('moment')}, please.</div>
+  <div><span class="n">4</span>Thank you for ${RV('waiting')}.</div>
+ </div>
+ <div class="tip"><span class="lb">THAI LEARNERS</span><p>The final <b>/t/</b> in <i>seat</i> and the final <b>/s/</b> in <i>please</i> are easy to drop. Hold each for a beat during the drill.</p></div>
+ ${au('A03')}</div>${ansBtn}`);
+
+slide('T03 · 3.4 ASKING ABOUT NEEDS|PAGE 5',`
+ <h2>3.4&nbsp; Six questions <span class="note" style="font-size:19px">&mdash; click a question word</span></h2>
+ <div class="grow"><div id="qb"></div>
+ <div id="qout">&nbsp;</div>
+ <div style="display:flex;gap:12px;justify-content:center">
+  <button class="btn sm" onclick="qbAll()">Show all</button>
+  <button class="btn ghost sm" onclick="qbClear()">Clear</button>
+ </div>
+ ${au('A04')}</div>`);
+
+slide('T03 · 3.4B · 3.4C|PAGE 5',`
+ <h2>3.4B&nbsp; Which question word? &nbsp;·&nbsp; 3.4C&nbsp; Listen and write</h2>
+ <div class="grow">
+ <div class="items" style="grid-template-columns:repeat(2,1fr);font-size:21px;margin-bottom:24px">
+  ${NEEDQ.map(([w,q],i)=>`<div><span class="n">${i+1}</span>${RV(w)} ${q.replace(new RegExp('^'+w+'\\\\s*'),'')}</div>`).join('')}
+ </div>
+ <p class="semi" style="font-family:'GSF Semi';font-size:15px;letter-spacing:.18em;margin-bottom:12px">3.4C &nbsp; PLAY T03-A04, PART 2</p>
+ <div class="items" style="grid-template-columns:repeat(2,1fr);font-size:22px">
+  <div><span class="n">1</span>${RV('temples and a boat trip')}</div>
+  <div><span class="n">2</span>${RV('one day')}</div>
+  <div><span class="n">3</span>${RV('Saturday')}</div>
+  <div><span class="n">4</span>${RV('two')}</div>
+ </div>
+ ${au('A04')}</div>${ansBtn}`);
+
+slide('T03 · 3.5 WOULD LIKE AND PREFER|PAGE 6',`
+ <h2>3.5&nbsp; Saying what you would like</h2>
+ <div class="grow"><table class="tight">
+  <tr><th style="width:34%">Pattern</th><th>Example</th></tr>
+  ${[['would like + noun','I&rsquo;d like a half-day tour.'],
+     ['would like + to + verb','I&rsquo;d like to visit the Grand Palace.'],
+     ['prefer A to B','I prefer temples <b>to</b> museums.'],
+     ['would prefer + noun','I&rsquo;d prefer a morning start.'],
+     ['Would you like &hellip;?','Would you like a guide?'],
+     ['Which would you prefer &hellip;?','Which would you prefer, a boat trip or a market?']]
+   .map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}
+ </table>
+ <div class="tip"><span class="lb">TWO THINGS TO WATCH</span>
+  <p><b>Prefer</b> needs <i>to</i>, not <i>than</i>: I prefer temples <b>to</b> museums.<br>
+  <b>I&rsquo;d</b> is one syllable, not two words.</p></div>
+ ${au('A05')}</div>`);
+
+slide('T03 · 3.5B · 3.5D|PAGE 6',`
+ <h2>3.5B&nbsp; Like or prefer? &nbsp;·&nbsp; 3.5D&nbsp; Make it polite</h2>
+ <div class="grow">
+ <div class="items" style="grid-template-columns:1fr;font-size:22px;gap:14px;margin-bottom:26px">
+  <div><span class="n">1</span>I&rsquo;d ${RV('like')} a half-day tour.</div>
+  <div><span class="n">2</span>I ${RV('prefer')} temples to museums.</div>
+  <div><span class="n">3</span>Would you ${RV('like')} a guide?</div>
+  <div><span class="n">4</span>I&rsquo;d ${RV('prefer')} a morning start.</div>
+  <div><span class="n">5</span>Which would you ${RV('prefer')}, a boat trip or a market?</div>
+ </div>
+ <p class="semi" style="font-family:'GSF Semi';font-size:15px;letter-spacing:.18em;margin-bottom:12px">3.5D &nbsp; A CUSTOMER SAID THIS. MAKE IT POLITE.</p>
+ <div style="font-size:21px;line-height:2">
+  <div>1 &ldquo;I want a half-day tour.&rdquo; &nbsp;&#8594;&nbsp; ${RV('I&rsquo;d like a half-day tour.')}</div>
+  <div>2 &ldquo;I want to visit the floating market.&rdquo; &nbsp;&#8594;&nbsp; ${RV('I&rsquo;d like to visit the floating market.')}</div>
+  <div>3 &ldquo;Morning is better for me.&rdquo; &nbsp;&#8594;&nbsp; ${RV('I&rsquo;d prefer a morning start.')}</div>
+ </div>
+ </div>${ansBtn}`);
+
+slide('T03 · PRACTICE A|PAGE 7',`
+ <h2>Practice A &mdash; check together</h2>
+ <div class="grow"><div class="cols">
+  <div class="col">
+   <p class="semi" style="font-family:'GSF Semi';font-size:15px;letter-spacing:.18em;margin-bottom:10px">3A &nbsp; WHAT IS THE CLERK DOING?</p>
+   <div style="font-size:19px;line-height:2">
+    <div>1 &ldquo;Welcome to ${CO}.&rdquo; ${RV('c &nbsp;greeting')}</div>
+    <div>2 &ldquo;Please take a seat.&rdquo; ${RV('a &nbsp;making comfortable')}</div>
+    <div>3 &ldquo;What kind of tour &hellip;?&rdquo; ${RV('e &nbsp;asking about needs')}</div>
+    <div>4 &ldquo;Morning or afternoon?&rdquo; ${RV('b &nbsp;giving a choice')}</div>
+    <div>5 &ldquo;Is that right?&rdquo; ${RV('d &nbsp;checking')}</div>
+   </div>
+   <p class="semi" style="font-family:'GSF Semi';font-size:15px;letter-spacing:.18em;margin:18px 0 8px">3C &nbsp; THE POLITE FORM IS ALWAYS B</p>
+   <p class="note" style="font-size:18px">The polite version is longer and adds <i>please</i> or turns the instruction into a question.</p>
+  </div>
+  <div class="col">
+   <p class="semi" style="font-family:'GSF Semi';font-size:15px;letter-spacing:.18em;margin-bottom:10px">3B &nbsp; LISTEN AND WRITE THE ANSWER</p>
+   <table class="tight">
+    ${[['Where would you like to go?','Chiang Mai'],
+       ['How long would you like to stay?','three days'],
+       ['When would you like to travel?','January'],
+       ['How many people are travelling?','five'],
+       ['Who is travelling with you?','my family'],
+       ['What kind of tour &hellip;?','a food tour']]
+     .map(([q,a],i)=>`<tr><td style="font-size:18px">${i+1}&nbsp; ${q}</td><td style="width:40%">${RV(a)}</td></tr>`).join('')}
+   </table>
+   ${au('A06')}
+  </div>
+ </div></div>${ansBtn}`);
+
+slide('T03 · 3.6 GIVING A CHOICE|PAGE 8',`
+ <h2>3.6&nbsp; When an open question stalls, offer two</h2>
+ <div class="grow">
+ <div style="font-size:23px;line-height:2;margin-bottom:6px">
+  ${['Would you prefer a half-day tour or a full-day tour?',
+     'Would you prefer a morning start or an afternoon start?',
+     'Would you prefer a private tour or a group tour?',
+     'Would you prefer a hotel pick-up or a meeting point?']
+   .map((q,i)=>`<div><span class="n" style="font-family:'GSF Semi';margin-right:10px">${i+1}</span><b>${q}</b></div>`).join('')}
+ </div>
+ <svg viewBox="0 0 600 70" width="600" height="70" style="display:block;margin:6px auto 0">
+  <path d="M30 48 C 120 48 170 20 250 20" fill="none" stroke="#000" stroke-width="2"/>
+  <path d="M250 20 L 244 26 M250 20 L 244 14" fill="none" stroke="#000" stroke-width="2"/>
+  <path d="M330 20 C 410 20 460 48 560 48" fill="none" stroke="#000" stroke-width="2"/>
+  <path d="M560 48 L 554 42 M560 48 L 554 54" fill="none" stroke="#000" stroke-width="2"/>
+  <text x="140" y="66" font-family="Google Sans Flex" font-size="17" text-anchor="middle">a morning start &#8599;</text>
+  <text x="290" y="26" font-family="GSF Semi" font-size="17" text-anchor="middle">or</text>
+  <text x="460" y="66" font-family="Google Sans Flex" font-size="17" text-anchor="middle">an afternoon start &#8600;</text>
+ </svg>
+ <div class="tip" style="margin-top:4px"><span class="lb">INTONATION</span><p>Rise on the first option, fall on the second. A flat tone sounds like a list, and customers answer <i>yes</i>.</p></div>
+ ${au('A07')}</div>`);
+
+slide('T03 · 3.6B WRITE THE QUESTION|PAGE 8',`
+ <h2>3.6B&nbsp; Write an alternative question for each pair</h2>
+ <div class="grow"><div style="font-size:22px;line-height:2.05">
+  ${[['a boat trip / a bus tour','Would you prefer a boat trip or a bus tour?'],
+     ['tea / coffee','Would you prefer tea or coffee?'],
+     ['a guide in English / a guide in Thai','Would you prefer a guide in English or a guide in Thai?'],
+     ['Saturday / Sunday','Would you prefer Saturday or Sunday?']]
+   .map(([p,a],i)=>`<div><span style="font-family:'GSF Semi'">${i+1}</span>&nbsp; <span class="note" style="font-size:19px">${p}</span><br>&nbsp;&nbsp;&nbsp;&nbsp;${RV(a)}</div>`).join('')}
+ </div>
+ <p class="note" style="margin-top:10px"><i>Would you like &hellip; or &hellip;?</i> is also correct. Read each one aloud: rise on the first option, fall on the second.</p>
+ </div>${ansBtn}`);
+
+slide('T03 · 3.6C LISTEN AND TICK|PAGE 8',`
+ <h2>3.6C&nbsp; Which option does the customer choose?</h2>
+ <p class="lead note">Play T03-A07, Part 2.</p>
+ <div class="grow"><table>
+  <tr><th style="width:52px"></th><th>Option A</th><th>Option B</th><th style="width:22%">Chooses</th></tr>
+  ${[['a half-day tour','a full-day tour','full-day'],
+     ['a morning start','an afternoon start','morning'],
+     ['a private tour','a group tour','group'],
+     ['a hotel pick-up','a meeting point','hotel pick-up']]
+   .map(([a,b,c],i)=>`<tr><td>${i+1}</td><td>${a}</td><td>${b}</td><td>${RV(c)}</td></tr>`).join('')}
+ </table>
+ ${au('A07')}</div>${ansBtn}`);
+
+slide('T03 · 3.7 SUMMARISING THE NEEDS|PAGE 9',`
+ <h2>3.7&nbsp; Build the summary <span class="note" style="font-size:19px">&mdash; click the details in order</span></h2>
+ <div class="grow"><div id="chips"></div>
+ <div id="sout">&ldquo;Let me summarise. &hellip;&rdquo;</div>
+ <div style="display:flex;gap:12px;justify-content:center">
+  <button class="btn sm" onclick="sumAll()">Whole summary</button>
+  <button class="btn ghost sm" onclick="sumClear()">Clear</button>
+ </div>
+ <div class="tip"><span class="lb">WHY SUMMARISE?</span><p>A wrong detail costs a few seconds now. The same wrong detail on the day of the tour costs the customer their morning.</p></div>
+ </div>`);
+
+slide('T03 · 3.7B RIGHT OR WRONG?|PAGE 9',`
+ <h2>3.7B&nbsp; Listen. Is the clerk&rsquo;s summary right or wrong?</h2>
+ <p class="lead note">Play T03-A07, Part 3. The customer wanted: a one-day tour &nbsp;·&nbsp; temples and a boat trip &nbsp;·&nbsp; a morning start &nbsp;·&nbsp; two people.</p>
+ <div class="grow"><table>
+  <tr><th style="width:52px"></th><th>The clerk says</th><th style="width:140px">Answer</th><th style="width:34%">Why</th></tr>
+  ${[['So that&rsquo;s a one-day tour.','Right','&mdash;'],
+     ['So that&rsquo;s temples and a museum.','Wrong','the customer said a boat trip'],
+     ['So that&rsquo;s a morning start.','Right','&mdash;'],
+     ['So that&rsquo;s three people.','Wrong','the customer said two people']]
+   .map(([s,v,w],i)=>`<tr><td>${i+1}</td><td>${s}</td><td>${RV(v)}</td><td class="note">${w==='&mdash;'?w:RV(w)}</td></tr>`).join('')}
+ </table>
+ ${au('A07')}</div>${ansBtn}`);
+
+slide('T03 · 3.7A · 3.7C|PAGE 9',`
+ <h2>3.7A&nbsp; Complete the summary &nbsp;·&nbsp; 3.7C&nbsp; Correct the clerk</h2>
+ <div class="grow">
+ <p class="semi" style="font-family:'GSF Semi';font-size:15px;letter-spacing:.18em;margin-bottom:12px">3.7A &nbsp; NOTES: ONE-DAY TOUR · TEMPLES AND A BOAT TRIP · MORNING START · TWO PEOPLE</p>
+ <p style="font-size:26px;line-height:1.8">&ldquo;Let me ${RV('summarise')}. A ${RV('one-day')} tour, temples and a ${RV('boat trip')}, a ${RV('morning')} start, ${RV('two')} people. Is that ${RV('right')}?&rdquo;</p>
+ <p class="semi" style="font-family:'GSF Semi';font-size:15px;letter-spacing:.18em;margin:30px 0 12px">3.7C &nbsp; WHAT THE CLERK SHOULD HAVE SAID</p>
+ <div style="font-size:23px;line-height:2">
+  <div>Number 2 &nbsp; ${RV('&ldquo;So that&rsquo;s temples and a boat trip.&rdquo;')}</div>
+  <div>Number 4 &nbsp; ${RV('&ldquo;So that&rsquo;s two people.&rdquo;')}</div>
+ </div>
+ </div>${ansBtn}`);
+
+slide('T03 · 3.8 THE WHOLE EXCHANGE|PAGE 10',`
+ <h2>Model Dialogue 2 <span class="note" style="font-size:19px">&mdash; the same customer, a few minutes later</span><button class="vbtn" onclick="playVid(&#39;Video/T03_D2_Asking_About_Needs.mp4&#39;)">&#9654; Video</button></h2>
+ <div class="grow">${dlg(D2)}${au('A08')}</div>`);
+
+slide('T03 · 3.8B THE NEEDS FORM|PAGE 10',`
+ <h2>3.8B&nbsp; Listen again and complete the customer needs form</h2>
+ <div class="grow"><div class="efrm">
+  <div class="hd">${CO.toUpperCase()} &nbsp;·&nbsp; CUSTOMER NEEDS</div>
+  ${[['Name','David Price'],['Kind of tour','temples and a boat trip'],['Length','one day'],
+     ['Start','morning'],['Number of people','two']]
+   .map(([k,v])=>`<div class="row"><div class="lb">${k}</div><div>${RV(v)}</div></div>`).join('')}
+ </div>
+ <div class="tip"><span class="lb">3.8C &nbsp; THEN PRACTISE</span><p>Read your form back to your partner as the clerk does. Begin: &ldquo;Let me summarise. So that&rsquo;s &hellip; Is that right?&rdquo;</p></div>
+ ${au('A08')}</div>${ansBtn}`);
+
+slide('T03 · PRACTICE B|PAGE 11',`
+ <h2>Practice B &mdash; check together</h2>
+ <div class="grow"><div class="cols">
+  <div class="col">
+   <p class="semi" style="font-family:'GSF Semi';font-size:15px;letter-spacing:.18em;margin-bottom:10px">3E &nbsp; COMPLETE THE CLERK&rsquo;S LINES</p>
+   <div style="font-size:20px;line-height:1.95">
+    <div>1 Good afternoon. ${RV('Welcome')} to ${CO}.</div>
+    <div>2 How ${RV('may')} I help you?</div>
+    <div>3 Please take a ${RV('seat')}.</div>
+    <div>4 ${RV('What')} kind of tour are you looking for?</div>
+    <div>5 Would you ${RV('prefer')} a morning start or an afternoon start?</div>
+    <div>6 Let me ${RV('summarise')}. Is that right?</div>
+   </div>
+  </div>
+  <div class="col">
+   <p class="semi" style="font-family:'GSF Semi';font-size:15px;letter-spacing:.18em;margin-bottom:10px">3F &nbsp; PUT THE LINES IN ORDER</p>
+   <div style="font-size:19px;line-height:1.9">
+    <div>${RV('1')} &nbsp;&ldquo;Good morning. Welcome to ${CO}.&rdquo;</div>
+    <div>${RV('2')} &nbsp;&ldquo;Please take a seat.&rdquo;</div>
+    <div>${RV('3')} &nbsp;&ldquo;What kind of tour are you looking for?&rdquo;</div>
+    <div>${RV('4')} &nbsp;&ldquo;Would you prefer a morning or an afternoon start?&rdquo;</div>
+    <div>${RV('5')} &nbsp;&ldquo;Let me summarise. Is that right?&rdquo;</div>
+   </div>
+   <p class="semi" style="font-family:'GSF Semi';font-size:15px;letter-spacing:.18em;margin:20px 0 8px">3G &nbsp; THE MISSING QUESTION</p>
+   <p style="font-size:20px">${RV('&ldquo;How many people are travelling?&rdquo;')}</p>
+  </div>
+ </div></div>${ansBtn}`);
+
+slide('T03 · ROLE PLAY|PAGE 12',`
+ <h2>Role Play 3 <span class="note" style="font-size:19px">&mdash; do not show your card to your partner</span></h2>
+ <div class="grow"><div class="rcs">
+  <div class="rc">
+   <h3>STUDENT A &nbsp;·&nbsp; TRAVEL CLERK</h3>
+   <ul>
+    <li>A customer comes to your desk at ${CO}.</li>
+    <li>Greet them for the time of day and welcome them.</li>
+    <li>Invite them to sit down. Give your name and ask for theirs.</li>
+    <li>Ask <b>four</b> questions about what they need.</li>
+    <li>Give them <b>one</b> choice between two options.</li>
+    <li>Summarise everything back and check that it is right.</li>
+   </ul>
+  </div>
+  <div class="rc" style="background:var(--pale)">
+   <h3>STUDENT B &nbsp;·&nbsp; CUSTOMER</h3>
+   <ul>
+    <li>Your name is <b>Laura Keller</b>.</li>
+    <li>You want a <b>cooking class and a market visit</b>.</li>
+    <li>You have <b>two days</b>, and prefer an <b>afternoon start</b>.</li>
+    <li>There are <b>three</b> people.</li>
+    <li>You prefer a <b>group tour</b>, not a private one.</li>
+    <li>Say &ldquo;yes, that&rsquo;s right&rdquo; only when the summary is correct.</li>
+   </ul>
+  </div>
+ </div>
+ <div id="clock">03:00</div>
+ <div class="trow">
+  <button class="btn ghost sm" onclick="setClock(60)">1:00</button>
+  <button class="btn ghost sm" onclick="setClock(120)">2:00</button>
+  <button class="btn ghost sm" onclick="setClock(180)">3:00</button>
+  <button class="btn sm" id="go" onclick="startStop()">Start</button>
+  <button class="btn ghost sm" onclick="setClock(cur)">Reset</button>
+ </div>
+ </div>`);
+
+slide('T03 · REVIEW|PAGE 13',`
+ <h2>Review &mdash; 3H and 3I</h2>
+ <div class="grow">
+ <p class="semi" style="font-family:'GSF Semi';font-size:15px;letter-spacing:.18em;margin-bottom:12px">3H &nbsp; WRITE THE GREETING</p>
+ <div class="items" style="grid-template-columns:repeat(4,1fr);font-size:22px">
+  ${[['10.00 a.m.','Good morning.'],['3.00 p.m.','Good afternoon.'],['8.00 p.m.','Good evening.'],['11.00 a.m.','Good morning.']]
+   .map(([t,g],i)=>`<div><span class="n">${i+1}</span>${t}<br>${RV(g)}</div>`).join('')}
+ </div>
+ <p class="semi" style="font-family:'GSF Semi';font-size:15px;letter-spacing:.18em;margin:26px 0 12px">3I &nbsp; COMPLETE THE CLERK&rsquo;S QUESTIONS</p>
+ <div class="items" style="grid-template-columns:repeat(2,1fr);font-size:21px;gap:16px 50px">
+  <div><span class="n">1</span>${RV('What')} kind of tour are you looking for?</div>
+  <div><span class="n">2</span>How ${RV('long')} would you like the tour to be?</div>
+  <div><span class="n">3</span>${RV('How')} many people are travelling?</div>
+  <div><span class="n">4</span>Would you ${RV('prefer')} a private tour or a group tour?</div>
+ </div>
+ <div class="tip"><span class="lb">3J &nbsp; READ AND TICK</span><p>Seven statements on page 13. Students tick <b>Yes</b> or <b>Not yet</b>, then answer the two reflection questions.</p></div>
+ </div>${ansBtn}`);
+
+slide('T03 · WEEKLY EXIT EXAM|PAGE 14',`
+ <h2>Weekly Exit Exam &middot; WE03 &mdash; one point per level</h2>
+ <div class="grow"><table class="tight">
+  <tr><th style="width:19%">Level</th><th>Task</th><th style="width:33%">Say</th><th style="width:10%">Score</th></tr>
+  <tr><td><b>1</b> · Phrase</td><td>Greet the teacher for the time of day and offer help.</td><td>&ldquo;Good afternoon. How may I help you?&rdquo;</td><td>/ 1</td></tr>
+  <tr><td><b>2</b> · Questions</td><td>Ask two different questions about what a customer needs.</td><td>&ldquo;What kind of tour &hellip;?&rdquo; &ldquo;How many people &hellip;?&rdquo;</td><td>/ 1</td></tr>
+  <tr><td><b>3</b> · Choice</td><td>Ask one question that gives a choice between two options.</td><td>&ldquo;Would you prefer a morning start or an afternoon start?&rdquo;</td><td>/ 1</td></tr>
+  <tr><td><b>4</b> · Exchange</td><td>Greet, ask one question, listen, and summarise the answer back.</td><td>&ldquo;So that&rsquo;s a one-day tour. Is that right?&rdquo;</td><td>/ 1</td></tr>
+ </table>
+ <p class="note" style="margin-top:14px">Level 2 scores nothing if the two questions are the same question in different words. Level 4 is the only level where the teacher speaks: give one short answer, then wait.</p>
+ <p class="note" style="margin-top:6px">Score out of 4. WE01&ndash;WE10, 4 points each, make 40% of the course grade.</p>
+ <p class="lead" style="margin-top:14px">Carry forward: <b>greet, offer, ask, summarise.</b> Every enquiry from now on ends with a checking question.</p>
+ </div>`);
+
+// Teacher info for each slide, keyed by the left side of the kicker.
+// Opened with the i button or the I key. Esc or I closes it.
+const INFO = {
+'TOPIC 03 · FACE TO FACE': `
+<h4>Purpose</h4><p>Opening slide. Students have Student Book pages 1–14 in front of them.</p>
+<h4>What to do</h4><ol><li>Greet the class and say today's topic: welcoming a customer at the desk and asking what they need.</li>
+<li>Have students open page 1.</li></ol>
+<h4>Time</h4><p>Session 1 · about 2 minutes</p>`,
+
+'T03 · LEARNING OUTCOMES': `
+<h4>Purpose</h4><p>Show the 6 things students will be able to do by the end of the topic. They tick these again in 3J (page 13).</p>
+<h4>What to do</h4><ol><li>Read all 6 together.</li><li>Point out that 1–2 are greeting and welcoming, 3–5 are asking about needs, and 6 is summarising back.</li></ol>
+<h4>Time</h4><p>about 3 minutes</p>`,
+
+'T03 · KEY IDEA': `
+<h4>Purpose</h4><p>Show the 4 steps that carry the whole topic: Greet → Offer → Ask → Summarise.</p>
+<h4>What to do</h4><ol><li>Read the 4 boxes from left to right.</li>
+<li>Link back to Topic 2: there the clerk read names and numbers back. Here the clerk reads back <b>the whole set of requirements</b>.</li>
+<li>Ask: “What happens if the clerk writes down three people when there are really two?”</li></ol>
+<h4>Time</h4><p>about 5 minutes (opener total 10 minutes)</p>`,
+
+'T03 · 3.1 GREETING AND WELCOMING': `
+<h4>Purpose</h4><p>Exercise 3.1A (page 2): choosing the greeting by the time of day.</p>
+<h4>What to do</h4><ol><li>Play <b>T03-A01</b> (one part only). Students repeat after each phrase.</li>
+<li>Drag the slider to different times and have the class say the greeting before you let go.</li>
+<li>Stop at 5 p.m. Most students say Good evening, but the answer is Good afternoon.</li></ol>
+<h4>Watch for</h4><p>Boundaries: 12 noon and about 6 p.m.</p>
+<h4>Time</h4><p>3.1 takes about 20 minutes in total (including the next slide)</p>`,
+
+'T03 · 3.1B · 3.1C': `
+<h4>Purpose</h4><p>Check answers for 3.1B and 3.1C (page 2).</p>
+<h4>What to do</h4><ol><li>Students do 3.1B on their own (2–3 minutes), then 3.1C in pairs.</li>
+<li>Click the grey boxes one at a time to reveal answers, or press <b>A</b> to reveal them all.</li></ol>
+<h4>Answers</h4><p>3.1C: Good afternoon (1) → Welcome to UTK Travel (2) → How may I help you? (3)</p>`,
+
+'T03 · 3.2 WELCOMING A CUSTOMER': `
+<h4>Purpose</h4><p>Model Dialogue 1 · Exercises 3.2A and 3.2B (page 3).</p>
+<h4>What to do</h4><ol><li>Press <b>Part 1 ▸</b>: students listen with books open (3.2A).</li>
+<li>Press <b>Part 2 ▸</b>: the audio says only the clerk's lines, with pauses. Students repeat (3.2B).</li>
+<li>Students read the dialogue in pairs, then swap roles.</li>
+<li>Press <b>&#9654; Video</b> next to the title to play the clip (D1 Welcoming a Customer). Esc closes it.</li></ol>
+<h4>Watch for</h4><p>Students who skip “Please take a seat.” At the desk, the seat comes before the questions.</p>`,
+
+'T03 · 3.2C FIND THE PHRASE': `
+<h4>Purpose</h4><p>Check answers for 3.2C, then do 3.2D (page 3).</p>
+<h4>What to do</h4><ol><li>Students find the phrases in the dialogue and write them, then check with this slide.</li>
+<li>3.2D: pairs change 3 details (time of day, city, drink) and act it out. Any answer that still fits the dialogue is correct.</li></ol>
+<h4>Time</h4><p>3.2 takes about 20 minutes in total</p>`,
+
+'T03 · 3.3 OFFERING HELP AND SEATING': `
+<h4>Purpose</h4><p>3.3A Listen and repeat, and check answers for 3.3B Match (page 4).</p>
+<h4>What to do</h4><ol><li>Press <b>Part 1 ▸</b> (T03-A03). Students repeat the 6 phrases.</li>
+<li>Students do 3.3B in writing, then check the table on this slide.</li></ol>
+<h4>Answers</h4><p>1c · 2e · 3f · 4a · 5b · 6d</p>`,
+
+'T03 · 3.3C LISTEN AND WRITE': `
+<h4>Purpose</h4><p>3.3C Listen and write the missing word, and 3.3D pair work (page 4).</p>
+<h4>What to do</h4><ol><li>Press <b>Part 2 ▸</b> (T03-A03). Students write one word per item.</li>
+<li>3.3D: A acts out a situation (a–d), B says the right phrase.<br>a → Please take a seat · b → Just a moment, please · c → Please come in · d → Thank you for waiting</li></ol>
+<h4>Watch for</h4><p>Dropped final sounds: /t/ in seat and /s/ in please.</p>`,
+
+'T03 · 3.4 ASKING ABOUT NEEDS': `
+<h4>Purpose</h4><p>3.4A: six questions about needs (page 5).</p>
+<h4>What to do</h4><ol><li>Press <b>Part 1 ▸</b> (T03-A04). Drill chorally, then call on individuals.</li>
+<li>Click a question word (What, Where, …). The full question appears. Have students say it before you click.</li>
+<li>Click “Show all” to show all 6 at once.</li></ol>
+<h4>Watch for</h4><p>How long = time · How many = number. Write two columns on the board.<br>Wh- questions fall at the end. They do not rise.</p>`,
+
+'T03 · 3.4B · 3.4C': `
+<h4>Purpose</h4><p>Check answers for 3.4B, do 3.4C, and close with 3.4D (page 5).</p>
+<h4>What to do</h4><ol><li>3.4B: students write the question word, then reveal answers.</li>
+<li>Press <b>Part 2 ▸</b> (T03-A04) for 3.4C. Students write the customer's answer, a short one is enough.</li>
+<li>3.4D: pairs. A asks 3 questions, B answers, then swap.</li></ol>
+<h4>Time</h4><p>3.4 takes about 20 minutes in total · end of Session 1</p>`,
+
+'T03 · 3.5 WOULD LIKE AND PREFER': `
+<h4>Purpose</h4><p>3.5A: patterns with would like and prefer (page 6). Start of Session 2.</p>
+<h4>What to do</h4><ol><li>Read the table with the class.</li>
+<li>Play <b>T03-A05</b>. Students repeat.</li>
+<li>Students do 3.5B and 3.5D in writing, then 3.5C (two true sentences about themselves).</li></ol>
+<h4>Watch for</h4><p>prefer A <b>to</b> B (not than). This is the most common error in the topic.<br>I'd is one syllable. A short Thai explanation is fine here.</p>`,
+
+'T03 · 3.5B · 3.5D': `
+<h4>Purpose</h4><p>Check answers for 3.5B and 3.5D (page 6).</p>
+<h4>What to do</h4><ol><li>Reveal answers one by one, or press <b>A</b>.</li>
+<li>3.5C has no fixed answer. Have 2–3 students read theirs aloud.</li></ol>
+<h4>Answers</h4><p>3.5D item 3 also accepts “I'd like a morning start.”</p>
+<h4>Time</h4><p>3.5 takes about 20 minutes in total</p>`,
+
+'T03 · PRACTICE A': `
+<h4>Purpose</h4><p>Check answers for Practice A: 3A, 3B, 3C (page 7).</p>
+<h4>What to do</h4><ol><li>Students do 3A and 3C on their own.</li>
+<li>Play <b>T03-A06</b> (one part) for 3B. Play it twice: once to write, once to check.</li>
+<li>3D: pairs. A greets B at the desk and offers help, then swap.</li></ol>
+<h4>Answers</h4><p>3C: the polite form is b in every item.</p>
+<h4>Time</h4><p>about 15 minutes</p>`,
+
+'T03 · 3.6 GIVING A CHOICE': `
+<h4>Purpose</h4><p>3.6A: choice questions (A or B?) and their intonation (page 8).</p>
+<h4>What to do</h4><ol><li>Press <b>Part 1 ▸</b> (T03-A07). Students repeat.</li>
+<li>Use your hand: raise it on the first option, lower it on the second.</li>
+<li>Next slide: students write 3.6B.</li></ol>
+<h4>Watch for</h4><p>A flat tone on both options sounds like a list. The customer just answers “Yes”.</p>`,
+
+'T03 · 3.6B WRITE THE QUESTION': `
+<h4>Purpose</h4><p>Check answers for 3.6B (page 8).</p>
+<h4>What to do</h4><ol><li>Students write 4 choice questions from the word pairs (3 minutes).</li>
+<li>Reveal the answers, then have students read them aloud with rising–falling intonation.</li></ol>
+<h4>Answers</h4><p>“Would you like … or …?” is also correct.</p>`,
+
+'T03 · 3.6C LISTEN AND TICK': `
+<h4>Purpose</h4><p>3.6C: listen and tick the option the customer chooses (page 8).</p>
+<h4>What to do</h4><ol><li>Press <b>Part 2 ▸</b> (T03-A07).</li><li>Check answers in the “Chooses” column.</li></ol>
+<h4>Time</h4><p>3.6 takes about 15 minutes in total</p>`,
+
+'T03 · 3.7 SUMMARISING THE NEEDS': `
+<h4>Purpose</h4><p>Introduce 3.7: summarising the customer's needs (page 9). Use with 3.7A.</p>
+<h4>What to do</h4><ol><li>Read the phrase table on page 9 with the class.</li>
+<li>Click the chips in order to build the sentence, or click “Whole summary”.</li>
+<li>Students do 3.7A in writing (filling gaps from the notes). The answer is on slide 3.7A · 3.7C.</li></ol>
+<h4>Link</h4><p>This is the same move as reading names and numbers back in Topic 2, only bigger.</p>`,
+
+'T03 · 3.7B RIGHT OR WRONG?': `
+<h4>Purpose</h4><p>3.7B: listen to the clerk's summary and decide if it is right or wrong (page 9).</p>
+<h4>What to do</h4><ol><li>Press <b>Part 3 ▸</b> (T03-A07).</li>
+<li>If the class misses items 2 and 4, play them again.</li>
+<li>Next slide: 3.7C, write the correct version.</li></ol>
+<h4>Answers</h4><p>2 is wrong (museum → boat trip) · 4 is wrong (three → two)</p>`,
+
+'T03 · 3.7A · 3.7C': `
+<h4>Purpose</h4><p>Check answers for 3.7A and 3.7C (page 9).</p>
+<h4>What to do</h4><ol><li>Reveal the 3.7A answer, then have the class say the whole sentence together.</li>
+<li>3.7C: students write the correct summaries for items 2 and 4.</li></ol>
+<h4>Time</h4><p>3.7 takes about 15 minutes in total</p>`,
+
+'T03 · 3.8 THE WHOLE EXCHANGE': `
+<h4>Purpose</h4><p>Model Dialogue 2 · 3.8A (page 10): the same customer, a few minutes later.</p>
+<h4>What to do</h4><ol><li>Press <b>Part 1 ▸</b> (T03-A08). Students listen and read.</li>
+<li>Point out the order: ask → give a choice → summarise → check.</li>
+<li>Press <b>&#9654; Video</b> next to the title to play the clip (D2 Asking About Needs). Esc closes it.</li></ol>`,
+
+'T03 · 3.8B THE NEEDS FORM': `
+<h4>Purpose</h4><p>3.8B: listen again and fill in the form, then 3.8C (page 10).</p>
+<h4>What to do</h4><ol><li>Press <b>Part 2 ▸</b> (T03-A08). Students fill in the 5 fields.</li>
+<li>Reveal the answers.</li>
+<li>3.8C: pairs. Students read their form back: “Let me summarise. So that's … Is that right?” Walk round and listen.</li></ol>`,
+
+'T03 · PRACTICE B': `
+<h4>Purpose</h4><p>Check answers for Practice B: 3E, 3F, 3G (page 11).</p>
+<h4>What to do</h4><ol><li>These are written exercises. Do them in class, or set them as homework if time is short.</li>
+<li>3G: ask which line is blank. The answer is the number of people.</li></ol>
+<h4>Time</h4><p>3.8 and Practice B take about 15 minutes in total</p>`,
+
+'T03 · ROLE PLAY': `
+<h4>Purpose</h4><p>Role Play 3 (page 12): the whole sequence, Greet → Offer → Ask → Summarise.</p>
+<h4>What to do</h4><ol><li>Pairs sit facing each other, with a table between them if possible. They must see each other.</li>
+<li>A is the clerk, B is the customer (Laura Keller). Each student sees only their own card.</li>
+<li>Press <b>Start</b> for 3 minutes, then swap roles.</li>
+<li>Afterwards, compare A's notes with B's card. Are all 5 details there?</li></ol>
+<h4>Watch for</h4><p>This is a good time to note who is ready for the Weekly Exit Exam.</p>
+<h4>Time</h4><p>about 15 minutes</p>`,
+
+'T03 · REVIEW': `
+<h4>Purpose</h4><p>Check answers for 3H and 3I (page 13).</p>
+<h4>What to do</h4><ol><li>Students do 3H and 3I, then reveal answers.</li>
+<li>3J is a self-check with no marks. Students tick Yes or Not yet and write 2 reflection lines.</li></ol>`,
+
+'T03 · WEEKLY EXIT EXAM': `
+<h4>Purpose</h4><p>Weekly Exit Exam WE03 (page 14). Individual speaking, out of 4.</p>
+<h4>What to do</h4><ol><li>Call students one at a time, about 1 minute each. Listen once and tick each level.</li>
+<li>Before you start, tell the class: Level 2 needs two <b>different</b> questions. Two ways of asking the same question score 0.</li>
+<li>Level 4 is the only level where the teacher speaks. Give one short answer, for example “a one-day tour”, and wait for the student to summarise it back.</li>
+<li>Record the score out of 4 in the WE03 column.</li></ol>
+<h4>Scoring</h4><p>WE01–WE10 × 4 points = 40% of the course grade. Topic 11 has no exam.</p>`
+};
+
+// ---------- engine ----------
+const stage=document.getElementById('stage');
+stage.innerHTML=S.map((s,i)=>{
+ const[l,r]=s.k.split('|');
+ return `<section class="slide" id="s${i}">
+  <div class="kick"><span>${l}</span><span class="r">${r||''}</span></div>${s.h}</section>`;
+}).join('')+`<div id="bar"></div><div id="crs">1253205 · ENGLISH CONVERSATION IN SERVICE</div>
+ <div id="help">&#8592; &#8594; · A answers · I info · F fullscreen</div><div id="pg"></div>
+ <button id="ibtn" title="Teacher info (I)" onclick="togInfo()">i</button><div id="ipanel"></div>`;
+
+let n=0;const N=S.length;
+function show(i){
+ n=Math.max(0,Math.min(N-1,i));
+ document.querySelectorAll('.slide').forEach((el,j)=>el.classList.toggle('cur',j===n));
+ document.getElementById('pg').textContent=`T03 · ${String(n+1).padStart(2,'0')} / ${N}`;
+ document.getElementById('bar').style.width=((n+1)/N*100)+'%';
+ document.querySelectorAll('audio').forEach(a=>a.pause());
+ location.hash=n+1;
+ const ip=document.getElementById('ipanel');if(ip&&ip.classList.contains('on'))paintInfo();
+}
+function togAns(b){b.closest('.slide').classList.toggle('on');}
+function paintInfo(){
+ const k=S[n].k.split('|')[0], p=document.getElementById('ipanel');
+ p.innerHTML=`<div class="ih">TEACHER INFO &nbsp;·&nbsp; SLIDE ${n+1}</div>`+(INFO[k]||'<p>No notes for this slide.</p>')+
+  `<p class="ix">Press I or Esc to close.</p>`;
+}
+function togInfo(force){
+ const p=document.getElementById('ipanel'),b=document.getElementById('ibtn');
+ const on=force===undefined?!p.classList.contains('on'):force;
+ if(on)paintInfo();
+ p.classList.toggle('on',on);b.classList.toggle('on',on);
+}
+addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')show(n+1);
+ else if(e.key==='ArrowLeft'||e.key==='PageUp')show(n-1);
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(N-1);
+ else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+ else if(e.key==='a'||e.key==='A'){document.getElementById('s'+n).classList.toggle('on');}
+ else if(e.key==='i'||e.key==='I'){togInfo();}
+ else if(e.key==='Escape'){togInfo(false);}
+});
+document.querySelectorAll('.rv').forEach(el=>el.addEventListener('click',()=>el.classList.toggle('on')));
+document.querySelectorAll('.au button').forEach(b=>b.addEventListener('click',()=>{
+ const a=b.parentElement.querySelector('audio');a.currentTime=parseFloat(b.dataset.t);a.play();
+}));
+
+// clock greeter: slider 0..287 = 05:00 to 28:35 in 5-minute steps
+const sl=document.getElementById('csl');
+function paintClock(){
+ const mins=300+parseInt(sl.value)*5;      // minutes from midnight
+ const h24=Math.floor(mins/60)%24, mm=mins%60;
+ const h12=((h24+11)%12)+1, ap=h24<12?'a.m.':'p.m.';
+ document.getElementById('ctime').textContent=`${h12}:${String(mm).padStart(2,'0')} ${ap}`;
+ const ha=((h24%12)+mm/60)*30-90, ma=mm*6-90, R=Math.PI/180;
+ document.getElementById('hh').setAttribute('x2',50+24*Math.cos(ha*R));
+ document.getElementById('hh').setAttribute('y2',50+24*Math.sin(ha*R));
+ document.getElementById('mh').setAttribute('x2',50+36*Math.cos(ma*R));
+ document.getElementById('mh').setAttribute('y2',50+36*Math.sin(ma*R));
+ let g,w;
+ if(h24<12){g='Good morning.';w='before 12 noon';}
+ else if(h24<18){g='Good afternoon.';w='12 noon to about 6 p.m.';}
+ else {g='Good evening.';w='after about 6 p.m.';}
+ document.getElementById('cgreet').textContent=g;
+ document.getElementById('cwhy').textContent=w;
+}
+if(sl){sl.addEventListener('input',paintClock);paintClock();}
+
+// question builder
+const qb=document.getElementById('qb');
+if(qb)NEEDQ.forEach(([w,q])=>{
+ const b=document.createElement('button');b.textContent=w;
+ b.onclick=()=>{document.querySelectorAll('#qb button').forEach(x=>x.classList.remove('open'));
+  b.classList.add('open');document.getElementById('qout').textContent=q;};
+ qb.appendChild(b);
+});
+function qbAll(){document.querySelectorAll('#qb button').forEach(b=>b.classList.add('open'));
+ document.getElementById('qout').innerHTML=NEEDQ.map(x=>x[1]).join('<br>');
+ document.getElementById('qout').style.fontSize='19px';}
+function qbClear(){document.querySelectorAll('#qb button').forEach(b=>b.classList.remove('open'));
+ const o=document.getElementById('qout');o.style.fontSize='';o.innerHTML='&nbsp;';}
+
+// summary builder
+const PARTS=['a one-day tour','temples and a boat trip','a morning start','two people'];
+let picked=[];
+const chips=document.getElementById('chips');
+if(chips)PARTS.forEach(p=>{
+ const b=document.createElement('button');b.textContent=p;
+ b.onclick=()=>{if(picked.includes(p)){picked=picked.filter(x=>x!==p);b.classList.remove('open');}
+  else{picked.push(p);b.classList.add('open');}paintSum();};
+ chips.appendChild(b);
+});
+function paintSum(){
+ const o=document.getElementById('sout');
+ o.innerHTML=picked.length
+  ? `&ldquo;Let me summarise. <b>${picked.join(', ')}</b>.`+(picked.length===PARTS.length?' <b>Is that right?</b>':' &hellip;')+'&rdquo;'
+  : '&ldquo;Let me summarise. &hellip;&rdquo;';
+}
+function sumAll(){picked=PARTS.slice();document.querySelectorAll('#chips button').forEach(b=>b.classList.add('open'));paintSum();}
+function sumClear(){picked=[];document.querySelectorAll('#chips button').forEach(b=>b.classList.remove('open'));paintSum();}
+
+// timer
+let cur=180,left=180,tick=null;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function paint(){const c=document.getElementById('clock');if(c)c.textContent=fmt(left);}
+function setClock(s){cur=s;left=s;stopT();paint();}
+function stopT(){clearInterval(tick);tick=null;const g=document.getElementById('go');if(g)g.textContent='Start';}
+function startStop(){
+ if(tick){stopT();return;}
+ document.getElementById('go').textContent='Pause';
+ tick=setInterval(()=>{if(left>0){left--;paint();if(left===0){beep();stopT();}}},1000);
+}
+function beep(){try{const ac=new (window.AudioContext||window.webkitAudioContext)();
+ const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);
+ o.frequency.value=880;g.gain.setValueAtTime(.4,ac.currentTime);
+ g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+1.2);o.start();o.stop(ac.currentTime+1.2);}catch(e){}}
+
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);
+ stage.style.transform=`translate(-50%,-50%) scale(${k})`;}
+addEventListener('resize',fit);fit();
+show(parseInt(location.hash.slice(1)||1)-1);
+
+// dialogue video
+function playVid(src){const o=document.getElementById('vov'),v=document.getElementById('vpl');v.src=src;o.classList.add('on');v.currentTime=0;v.play().catch(()=>{});}
+function closeVid(){const o=document.getElementById('vov'),v=document.getElementById('vpl');v.pause();o.classList.remove('on');}
+document.addEventListener('keydown',e=>{const o=document.getElementById('vov');if(!o||!o.classList.contains('on'))return;
+ if(e.key==='Escape'){closeVid();}e.stopImmediatePropagation();},true);
+</script>
+<div id="vov" onclick="if(event.target===this)closeVid()"><button class="x" onclick="closeVid()" title="Close (Esc)">&times;</button><video id="vpl" controls playsinline></video></div>
+</body>
+</html>

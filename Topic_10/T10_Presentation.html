@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1253205 English Conversation in Service · Topic 10</title>
+<style>
+
+@font-face{font-family:'Google Sans Flex';src:url('Fonts/GoogleSansFlex-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Google Sans Flex';src:url('Fonts/GoogleSansFlex-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'GSF Semi';src:url('Fonts/GoogleSansFlexSemiBold-Regular.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Andika';src:url('Fonts/Andika-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Andika';src:url('Fonts/Andika-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Charis SIL';src:url('Fonts/CharisSIL-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+
+:root{--ink:#000;--mid:#666;--rule:#a6a6a6;--pale:#ededed}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1c1c1c;overflow:hidden}
+body{font-family:'Google Sans Flex',Arial,sans-serif;color:var(--ink)}
+#stage{width:1280px;height:720px;background:#fff;position:absolute;top:50%;left:50%;transform-origin:center;box-shadow:0 0 60px rgba(0,0,0,.5)}
+.slide{position:absolute;inset:0;padding:54px 70px 64px;display:none;flex-direction:column}
+.slide.cur{display:flex}
+.phon{font-family:'Andika',sans-serif}
+
+.kick{font-family:'GSF Semi';font-size:15px;letter-spacing:.22em;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:26px;display:flex;justify-content:space-between}
+.kick .r{color:var(--mid);letter-spacing:.14em}
+h1{font-size:52px;font-weight:700;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:36px;font-weight:700;line-height:1.12;margin-bottom:8px}
+.sub{font-size:21px;color:var(--mid);margin-top:14px}
+.lead{font-size:20px;line-height:1.45;max-width:1010px}
+.note{font-size:17px;color:var(--mid)}
+.grow{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+
+#bar{position:absolute;left:0;bottom:0;height:4px;background:#000;width:0;transition:width .25s}
+#pg{position:absolute;right:70px;bottom:22px;font-family:'GSF Semi';font-size:14px;letter-spacing:.18em;color:var(--mid)}
+#crs{position:absolute;left:70px;bottom:22px;font-family:'GSF Semi';font-size:14px;letter-spacing:.18em;color:var(--mid)}
+#help{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;font-size:13px;color:#bbb;letter-spacing:.08em}
+
+table{border-collapse:collapse;width:100%}
+th{font-family:'GSF Semi';font-size:16px;text-align:left;background:var(--pale);border-top:3px solid #000;border-bottom:1.5px solid #000;padding:9px 14px}
+td{border-bottom:1px solid var(--rule);padding:8px 14px;font-size:21px}
+tr:last-child td{border-bottom:3px solid #000}
+table.tight td{padding:6px 14px;font-size:20px}
+table.vt td{padding:4px 14px;font-size:19px}
+table.vt th{padding:7px 14px;font-size:15px}
+
+.au{display:flex;align-items:center;gap:14px;margin-top:20px;border-top:1px solid var(--rule);padding-top:14px}
+.au .code{font-family:'GSF Semi';font-size:15px;letter-spacing:.12em;white-space:nowrap}
+.au audio{height:36px;flex:1;max-width:430px}
+.au button{font-family:'GSF Semi';font-size:14px;letter-spacing:.06em;background:#fff;border:1.5px solid #000;padding:7px 14px;cursor:pointer}
+.au button:hover{background:#000;color:#fff}
+
+.btn{font-family:'GSF Semi';font-size:15px;letter-spacing:.08em;background:#000;color:#fff;border:1.5px solid #000;padding:9px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:#000}
+.btn:hover{opacity:.82}
+.btn.sm{font-size:13px;padding:6px 13px}
+
+.rv{color:transparent;background:var(--pale);border-bottom:2px dashed var(--rule);border-radius:3px;cursor:pointer;padding:0 5px;transition:background .12s}
+.rv:hover{background:#dcdcdc}
+.on .rv,.rv.on{color:inherit;background:transparent;border-bottom:2px solid #000;cursor:default}
+.ans{font-weight:700}
+
+.cols{display:flex;gap:44px}.col{flex:1}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 50px;font-size:23px}
+.items .n{font-family:'GSF Semi';margin-right:10px}
+
+.tip{border-left:5px solid #000;padding:10px 0 10px 20px;margin-top:16px}
+.tip .lb{font-family:'GSF Semi';font-size:13px;letter-spacing:.2em}
+.tip p{font-size:19px;margin-top:4px}
+
+.dlg{display:grid;grid-template-columns:132px 1fr;row-gap:6px;column-gap:16px;font-size:20px;line-height:1.35}
+.dlg .who{font-family:'GSF Semi';font-size:14px;letter-spacing:.14em;padding-top:4px}
+.dlg .who.k{color:var(--mid)}
+.dlg .ln{border-bottom:1px solid #e4e4e4;padding-bottom:7px}
+.dlg.cz{font-size:17.5px;line-height:1.28;row-gap:3px;grid-template-columns:116px 1fr}
+.dlg.cz .who{font-size:12.5px;padding-top:3px}
+.dlg.cz .ln{padding-bottom:4px}
+
+#clock{font-family:'GSF Semi';font-size:96px;letter-spacing:.04em;text-align:center;margin:4px 0 14px;font-variant-numeric:tabular-nums}
+.trow{display:flex;gap:12px;justify-content:center}
+
+.rcs{display:flex;gap:30px}
+.rc{flex:1;border:2px solid #000;padding:18px 22px}
+.rc h3{font-family:'GSF Semi';font-size:14px;letter-spacing:.16em;border-bottom:1.5px solid #000;padding-bottom:8px;margin-bottom:10px;font-weight:400}
+.rc li{font-size:18px;line-height:1.5;margin-left:18px;margin-bottom:4px}
+.rc.tt li{font-size:17px;line-height:1.42;margin-bottom:2px}
+.rc.tt{padding:15px 19px}
+
+.efrm{border:2.5px solid #000;padding:16px 26px;margin:18px 0 2px}
+.efrm .hd{font-family:'GSF Semi';font-size:14px;letter-spacing:.2em;border-bottom:1.5px solid #000;padding-bottom:7px;margin-bottom:8px}
+.efrm .row{display:grid;grid-template-columns:280px 1fr;font-size:21px;padding:5px 0;border-bottom:1px solid var(--rule)}
+.efrm .row:last-child{border-bottom:none}
+.efrm .lb{font-family:'GSF Semi';font-size:16px;letter-spacing:.06em;padding-top:3px}
+img.fig{display:block;margin:0 auto}
+
+/* teacher info */
+#ibtn{position:absolute;top:14px;right:16px;width:34px;height:34px;border-radius:50%;border:2px solid #000;background:#fff;
+ font-family:'Charis SIL',Georgia,serif;font-style:italic;font-weight:700;font-size:20px;line-height:28px;text-align:center;cursor:pointer;z-index:20;padding:0}
+#ibtn:hover,#ibtn.on{background:#000;color:#fff}
+#ipanel{position:absolute;top:0;right:0;bottom:0;width:520px;background:#fff;border-left:3px solid #000;box-shadow:-18px 0 40px rgba(0,0,0,.18);
+ padding:58px 34px 40px 32px;overflow-y:auto;display:none;z-index:15;font-family:'Google Sans Flex',Tahoma,sans-serif}
+#ipanel.on{display:block}
+#ipanel .ih{font-family:'GSF Semi';font-size:13px;letter-spacing:.2em;color:var(--mid);border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:4px}
+#ipanel h4{font-family:'GSF Semi';font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:16px 0 4px}
+#ipanel p,#ipanel li{font-size:17px;line-height:1.5}
+#ipanel ol{padding-left:22px}
+#ipanel li{margin-bottom:4px}
+#ipanel .ix{font-size:13px;color:var(--mid);margin-top:22px}
+.qa{width:100%;border-collapse:collapse}
+.qa td{border-bottom:1px solid var(--rule);padding:7px 12px;font-size:20px;vertical-align:top}
+.qa td.n{font-family:'GSF Semi';width:44px}
+.qh{font-family:'GSF Semi';font-size:15px;letter-spacing:.18em;margin:0 0 10px}
+
+/* dialogue video */
+.vbtn{font-family:'GSF Semi',sans-serif;font-size:15px;letter-spacing:.06em;margin-left:18px;vertical-align:middle;
+ padding:7px 16px;border:2px solid #000;border-radius:20px;background:#FFC23D;cursor:pointer}
+.vbtn:hover{background:#000;color:#fff}
+#vov{position:fixed;inset:0;background:rgba(10,14,30,.88);display:none;align-items:center;justify-content:center;z-index:99}
+#vov.on{display:flex}
+#vov video{width:min(88vw,calc(78vh*16/9));border-radius:12px;background:#000}
+#vov .x{position:absolute;top:22px;right:30px;font-size:30px;line-height:1;width:48px;height:48px;border-radius:50%;border:0;background:#fff;cursor:pointer}
+
+/* Topic 6 colour */
+:root{--coral:#FF6B5B;--teal:#1FB5A8;--sun:#FFC23D;--indigo:#3D4DB7;--pink:#FF8FB1;--sky:#8FD3FF;--mint:#BFF0D9;--cream:#FFF6E5;--purple:#8E6CEF}
+.th{font-family:'Google Sans Flex',Tahoma,'Leelawadee UI',sans-serif;color:#555;font-size:15px;display:block;margin-bottom:2px}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.map .st{border:2px solid #000;border-radius:14px;padding:12px 14px;min-height:118px}
+.map .st b{font-family:'GSF Semi';font-weight:400;font-size:13px;letter-spacing:.16em;display:block}
+.map .st span{font-size:17px;line-height:1.35;display:block;margin-top:6px}
+.pill{display:inline-block;font-family:'GSF Semi';font-size:13px;letter-spacing:.16em;border:2px solid #000;border-radius:20px;padding:4px 12px;background:#fff}
+.say{border:2.5px solid #000;border-radius:16px;padding:14px 20px;margin-bottom:12px;background:#fff}
+.say .en{font-size:23px;line-height:1.38;font-weight:700}
+.say .lb{font-family:'GSF Semi';font-size:12.5px;letter-spacing:.18em;color:#555;display:block;margin-bottom:4px}
+.pcard{border:2.5px solid #000;border-radius:16px;padding:14px 18px}
+.pcard h3{font-family:'GSF Semi';font-weight:400;font-size:14px;letter-spacing:.16em;margin-bottom:8px}
+.pcard li{font-size:18px;line-height:1.45;margin-left:20px;margin-bottom:3px}
+.tl{display:flex;gap:0;align-items:stretch;margin-top:10px}
+.tl .d{flex:1;border:2.5px solid #000;border-radius:16px;padding:16px 18px;margin-right:16px;position:relative}
+.tl .d:last-child{margin-right:0}
+.tl .d .dt{font-family:'GSF Semi';font-size:15px;letter-spacing:.14em}
+.tl .d .tx{font-size:18px;line-height:1.42;margin-top:8px}
+.ck li{list-style:none;font-size:19px;line-height:1.5;padding-left:34px;position:relative;margin-bottom:4px}
+.ck li:before{content:'';position:absolute;left:0;top:5px;width:20px;height:20px;border:2px solid #000;border-radius:4px;background:#fff}
+.ck li.on:before{background:var(--teal)}
+.ck li{cursor:pointer}
+.steps{counter-reset:s}
+.steps li{list-style:none;counter-increment:s;font-size:19px;line-height:1.45;padding:8px 0 8px 52px;position:relative;border-bottom:1px solid #e4e4e4}
+.steps li:before{content:counter(s);position:absolute;left:0;top:6px;width:34px;height:34px;border-radius:50%;background:#000;color:#fff;font-family:'GSF Semi';font-size:16px;text-align:center;line-height:34px}
+/* NATO speller */
+#nin{font-family:'GSF Semi';font-size:34px;letter-spacing:.12em;text-transform:uppercase;border:2.5px solid #000;border-radius:12px;padding:10px 18px;width:360px;text-align:center}
+#nout{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px;min-height:120px}
+#nout .c{border:2.5px solid #000;border-radius:14px;padding:10px 14px;text-align:center;min-width:104px}
+#nout .c b{font-size:40px;display:block;line-height:1}
+#nout .c span{font-size:18px}
+#nsay{font-size:22px;text-align:center;margin-top:18px;min-height:60px;line-height:1.4}
+/* game runner */
+#gpool{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-bottom:16px}
+#gpool button{font-family:'Google Sans Flex';font-size:16px;padding:7px 13px;border:1.5px solid #000;border-radius:18px;background:#fff;cursor:pointer}
+#gpool button.used{opacity:.35}
+#gpool button.q{background:var(--sun)}
+#gq{display:flex;gap:28px;justify-content:center;align-items:stretch}
+#gq .opt{flex:0 0 360px;border:3px solid #000;border-radius:18px;padding:16px 20px;cursor:pointer;background:#fff}
+#gq .opt:hover{background:var(--cream)}
+#gq .opt b{font-size:28px;display:block}
+#gq .opt span{font-size:17px;line-height:1.4;display:block;margin-top:6px;color:#333}
+#gq .or{align-self:center;font-family:'GSF Semi';font-size:22px}
+/* timers */
+.clk{font-family:'GSF Semi';letter-spacing:.04em;text-align:center;font-variant-numeric:tabular-nums}
+#gline{font-size:22px;text-align:center;margin-top:16px;font-weight:700;min-height:34px}
+#gchain{text-align:center;margin-top:12px;font-family:'GSF Semi';font-size:15px;letter-spacing:.06em;color:#555;min-height:22px}
+
+.grow{justify-content:safe center}
+.dlg .who.h{color:var(--indigo)}
+.dlg.cx{font-size:15.5px;line-height:1.22;row-gap:2px;grid-template-columns:96px 1fr}
+.dlg.cx .who{font-size:11.5px;padding-top:2px}
+.dlg.cx .ln{padding-bottom:3px}
+.dont{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.dont span{border:2px solid #000;border-radius:10px;padding:5px 12px;font-size:17px;background:#FFE1DD;text-decoration:line-through}
+/* complaint trainer */
+#ctProb{border:3px solid #000;border-radius:16px;background:#FFF0C7;padding:10px 16px;font-size:22px;margin-bottom:10px}
+#ctProb b{font-family:'GSF Semi';font-weight:400;font-size:12.5px;letter-spacing:.12em;display:block}
+.ctRow{display:grid;grid-template-columns:150px 1fr 1fr 1fr;gap:8px;margin-bottom:7px;align-items:stretch}
+.ctRow .st{font-family:'GSF Semi';font-size:14px;letter-spacing:.06em;display:flex;align-items:center}
+.ctOpt{border:2px solid #000;border-radius:11px;padding:6px 10px;cursor:pointer;background:#fff;font-size:15.5px;line-height:1.25}
+.ctOpt.on{background:var(--sky)}
+.ctOpt.ok{background:#DFF6EA}.ctOpt.bad{background:#FFE1DD}
+#ctRes{font-size:18px;font-weight:700;min-height:26px}
+
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+const S=[];
+const slide=(k,h)=>S.push({k,h});
+slide("TOPIC 10 \u00b7 THE LAST DAY OF THE TRIP|1253205 \u00b7 ENGLISH CONVERSATION IN SERVICE",`
+ <div class="grow" style="flex-direction:row;align-items:center;gap:30px"><div style="flex:1">
+ <h1>Handling Complaints, Changes and Special Requests</h1><p class="sub">Listening to a problem, saying sorry, fixing it, changing a booking, and closing the trip</p>
+ <p class="note" style="margin-top:34px">Student Book pages 1&ndash;14 &nbsp;·&nbsp; Audio T10-A01 &ndash; T10-A08</p></div><img class="fig" src="Illustrations/opener.png" style="width:470px;"></div>`);
+slide("T10 \u00b7 LEARNING OUTCOMES|PAGE 1",`<h2>By the end of this unit, you can&hellip;</h2><div class="grow"><ol style="font-size:22px;line-height:1.75;padding-left:34px"><li>describe common problems at a hotel and on a tour</li><li>handle a complaint in four steps</li><li>offer a solution with I&rsquo;ll &hellip;, We can &hellip; and Would you like &hellip;?</li><li>change a booking and read the change back</li><li>arrange a special request</li><li>say no politely and close a trip</li></ol></div>`);
+slide("T10 \u00b7 KEY IDEA|PAGE 1",`<h2>Listen. Say sorry. Fix it. Check.</h2><div class="grow">
+ <p class="lead">A guest with a problem remembers how you helped, not the problem.</p><img class="fig" src="Illustrations/steps.png" style="width:760px;margin:14px auto"><div class="tip" style="border-color:#000"><span class="lb">FROM TOPIC 9 TO TOPIC 10</span><p>In Topic 9 you looked after the group at dinner. In Topic 10 things go wrong, and plans change. You use the same polite requests and read-backs from Topics 7 to 9.</p></div>
+ <p class="lead" style="margin-top:12px">Today: <b>Alice</b> from UTK Travel, <b>Mrs Shivani Mehta</b> and her group, and <b>Leon</b> at the Riverside Hotel.</p></div>`);
+slide("T10 \u00b7 10.1 PROBLEMS|PAGE 2",`<h2>10.1&nbsp; Problems and saying sorry</h2><div class="grow"><img class="fig" src="Illustrations/problems.png" style="width:640px;margin:0 auto 8px"><div class="cols"><div class="col"><table class="tight"><tr><th>The guest says</th></tr><tr><td>The air-con isn&rsquo;t working.</td></tr><tr><td>The room is too noisy.</td></tr><tr><td>There&rsquo;s no hot water.</td></tr><tr><td>The Wi-Fi isn&rsquo;t working.</td></tr><tr><td>The bus is late.</td></tr><tr><td>This isn&rsquo;t what I ordered.</td></tr></table></div><div class="col"><table class="tight"><tr><th>You say</th></tr><tr><td><b>I&rsquo;m sorry to hear that.</b></td></tr><tr><td><b>I&rsquo;m very sorry about this.</b></td></tr><tr><td><b>I understand. Let me help.</b></td></tr></table></div></div><div class="au"><span class="code">&#9679; T10-A01</span><audio controls preload="none" src="Audio/T10-A01.mp3"></audio></div></div>`);
+slide("T10 \u00b7 10.1B \u00b7 10.1C|PAGE 2",`<h2>10.1B&nbsp; What is the problem? &nbsp;·&nbsp; 10.1C&nbsp; One word</h2><div class="grow"><div class="cols"><div class="col"><table class="qa"><tr><td class="n">1</td><td>The room is hot. The air-con makes no noise.</td><td style="width:44%"><span class="rv ans">The air-con isn&rsquo;t working.</span></td></tr><tr><td class="n">2</td><td>The shower water is cold.</td><td style="width:44%"><span class="rv ans">There&rsquo;s no hot water.</span></td></tr><tr><td class="n">3</td><td>The tour started forty minutes late.</td><td style="width:44%"><span class="rv ans">The bus was late.</span></td></tr><tr><td class="n">4</td><td>The guest ordered chicken, but the waiter brought fish.</td><td style="width:44%"><span class="rv ans">This isn&rsquo;t what I ordered.</span></td></tr></table></div><div class="col"><table class="qa"><tr><td class="n">1</td><td>I&rsquo;m sorry ___ hear that.</td><td style="width:22%"><span class="rv ans">to</span></td></tr><tr><td class="n">2</td><td>The air-con ___ working.</td><td style="width:22%"><span class="rv ans">isn&rsquo;t</span></td></tr><tr><td class="n">3</td><td>There&rsquo;s ___ hot water in the shower.</td><td style="width:22%"><span class="rv ans">no</span></td></tr><tr><td class="n">4</td><td>I&rsquo;m very sorry ___ this.</td><td style="width:22%"><span class="rv ans">about</span></td></tr></table></div></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T10 \u00b7 10.2 THE FOUR STEPS|PAGE 3",`<h2>10.2&nbsp; The four steps</h2><div class="grow"><table class="tight"><tr><th>Step</th><th>What you do</th><th>Say</th></tr><tr><td><b>1  Listen</b></td><td>Let the guest finish. Ask a question.</td><td>What happened? · Which room is it?</td></tr><tr><td><b>2  Say sorry</b></td><td>Say sorry first, even if it is not your fault.</td><td>I&rsquo;m very sorry about that.</td></tr><tr><td><b>3  Offer a solution</b></td><td>Say what you will do, or give a choice.</td><td>I&rsquo;ll call the hotel now. · Would you like another room?</td></tr><tr><td><b>4  Check</b></td><td>Check the guest is happy.</td><td>Is that all right? · Is there anything else?</td></tr></table><p class="qh" style="margin-top:14px">DON&rsquo;T SAY</p><div class="dont"><span>That&rsquo;s not my problem.</span><span>Calm down.</span><span>It&rsquo;s not our fault.</span><span>You&rsquo;re wrong.</span></div><div class="au"><span class="code">&#9679; T10-A02</span><audio controls preload="none" src="Audio/T10-A02.mp3"></audio></div></div>`);
+slide("T10 \u00b7 COMPLAINT TRAINER|PAGE 3",`<h2>Try it: answer the guest in four steps</h2><div class="grow">
+ <div id="ctProb"></div><div id="ctRows"></div>
+ <div class="trow" style="margin-top:6px;align-items:center;gap:14px"><button class="btn gob" onclick="ctCheck()">Check</button>
+ <button class="btn ghost" onclick="ctNew()">New guest</button><span id="ctRes"></span></div></div>`);
+slide("T10 \u00b7 10.2B|PAGE 3",`<h2>10.2B&nbsp; Which step is it?</h2><div class="grow"><table class="qa"><tr><td class="n">1</td><td>&ldquo;Would you like a quieter room?&rdquo;</td><td style="width:14%"><span class="rv ans">3</span></td></tr><tr><td class="n">2</td><td>&ldquo;What happened?&rdquo;</td><td style="width:14%"><span class="rv ans">1</span></td></tr><tr><td class="n">3</td><td>&ldquo;Is there anything else?&rdquo;</td><td style="width:14%"><span class="rv ans">4</span></td></tr><tr><td class="n">4</td><td>&ldquo;I&rsquo;m very sorry about that.&rdquo;</td><td style="width:14%"><span class="rv ans">2</span></td></tr><tr><td class="n">5</td><td>&ldquo;I&rsquo;ll call the hotel now.&rdquo;</td><td style="width:14%"><span class="rv ans">3</span></td></tr></table></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T10 \u00b7 10.3 A PROBLEM WITH THE ROOM|PAGE 4",`<h2>10.3&nbsp; Model Dialogue 1 &mdash; a problem with the room<button class="vbtn" onclick="playVid(&#39;Video/T10_D1_A_Problem_with_the_Room.mp4&#39;)">&#9654; Video</button></h2><div class="grow"><div class="dlg cx"><div class="who k">SHIVANI</div><div class="ln">Alice, I&rsquo;m sorry, but there&rsquo;s a problem. Kavita and Sunita didn&rsquo;t sleep last night.</div><div class="who">ALICE</div><div class="ln">Oh no. What happened?</div><div class="who k">SHIVANI</div><div class="ln">The air-con in their room isn&rsquo;t working, and the room is very noisy. It&rsquo;s next to the lift.</div><div class="who">ALICE</div><div class="ln">I&rsquo;m very sorry about that. Which room are they in?</div><div class="who k">SHIVANI</div><div class="ln">Room 5, on the third floor.</div><div class="who">ALICE</div><div class="ln">Thank you. I&rsquo;ll call the hotel now.</div><div class="who h">LEON</div><div class="ln">Riverside Hotel, reservations. Leon speaking.</div><div class="who">ALICE</div><div class="ln">Hello, Leon. It&rsquo;s Alice from UTK Travel, the Mehta group. I&rsquo;m afraid there&rsquo;s a problem in room 5. The air-con isn&rsquo;t working, and it&rsquo;s very noisy.</div><div class="who h">LEON</div><div class="ln">I&rsquo;m very sorry. We can move them to a quiet room on the fourth floor this morning.</div><div class="who">ALICE</div><div class="ln">Shivani, the hotel can move them to a quiet room on the fourth floor this morning. Is that all right?</div><div class="who k">SHIVANI</div><div class="ln">Yes, that&rsquo;s perfect. Thank you.</div><div class="who">ALICE</div><div class="ln">I&rsquo;ll check with them this evening. Is there anything else?</div><div class="who k">SHIVANI</div><div class="ln">No, that&rsquo;s everything.</div></div><div class="au"><span class="code">&#9679; T10-A03</span><audio controls preload="none" src="Audio/T10-A03.mp3"></audio><button data-t="6.1">Part 1 &#9656;</button><button data-t="73.0">Part 2 &#9656;</button></div></div>`);
+slide("T10 \u00b7 10.3C|PAGE 4",`<h2>10.3C&nbsp; Answer from the dialogue</h2><div class="grow"><table class="qa"><tr><td class="n">1</td><td>What are the two problems?</td><td style="width:56%"><span class="rv ans">The air-con isn&rsquo;t working, and the room is very noisy.</span></td></tr><tr><td class="n">2</td><td>Why is the room noisy?</td><td style="width:56%"><span class="rv ans">It&rsquo;s next to the lift.</span></td></tr><tr><td class="n">3</td><td>What is the hotel&rsquo;s solution?</td><td style="width:56%"><span class="rv ans">a quiet room on the fourth floor, this morning</span></td></tr><tr><td class="n">4</td><td>How does Alice check?</td><td style="width:56%"><span class="rv ans">Is that all right? · I&rsquo;ll check with them this evening. Is there anything else?</span></td></tr></table></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T10 \u00b7 10.4 OFFERING A SOLUTION|PAGE 5",`<h2>10.4&nbsp; Offering a solution</h2><div class="grow"><table class="tight"><tr><th>Use</th><th>Example</th></tr><tr><td><b>I&rsquo;ll &hellip;</b></td><td>I&rsquo;ll call the hotel now.</td></tr><tr><td><b>We can &hellip; or &hellip;</b></td><td>We can move you to another room, or fix the air-con today.</td></tr><tr><td><b>Would you like &hellip;?</b></td><td>Would you like a quieter room?</td></tr><tr><td><b>I&rsquo;ll make sure &hellip;</b></td><td>I&rsquo;ll make sure it doesn&rsquo;t happen again.</td></tr></table><div class="tip" style="border-color:#000"><span class="lb">A PROMISE</span><p>I&rsquo;ll call the hotel now. &rarr; Then do it. A promise you forget is a new complaint.</p></div><div class="au"><span class="code">&#9679; T10-A04</span><audio controls preload="none" src="Audio/T10-A04.mp3"></audio><button data-t="6.0">Part 1 &#9656;</button><button data-t="32.7">Part 2 &#9656;</button></div></div>`);
+slide("T10 \u00b7 10.4B \u00b7 10.4C|PAGE 5",`<h2>10.4B&nbsp; What will Alice do? &nbsp;·&nbsp; 10.4C</h2><div class="grow"><table class="qa"><tr><td class="n">1</td><td>No hot water in room 4</td><td style="width:52%"><span class="rv ans">The hotel will send someone now.</span></td></tr><tr><td class="n">2</td><td>The bus was late</td><td style="width:52%"><span class="rv ans">Alice will talk to the driver. It won&rsquo;t happen again.</span></td></tr><tr><td class="n">3</td><td>Peanuts in Vikram&rsquo;s salad</td><td style="width:52%"><span class="rv ans">Alice asks if he is all right and will speak to the restaurant manager.</span></td></tr></table><p class="qh"><br>10.4C &nbsp; A GUEST SAYS: &ldquo;THE WI-FI IN MY ROOM ISN&rsquo;T WORKING.&rdquo;</p><p style="font-size:19px"><span class="rv ans">I&rsquo;m sorry to hear that. I&rsquo;ll call the hotel now. Would you like to use the Wi-Fi in the lobby for now?</span></p><div class="au"><span class="code">&#9679; T10-A04</span><audio controls preload="none" src="Audio/T10-A04.mp3"></audio><button data-t="6.0">Part 1 &#9656;</button><button data-t="32.7">Part 2 &#9656;</button></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T10 \u00b7 10.5 CHANGING A BOOKING|PAGE 6",`<h2>10.5&nbsp; Changing a booking</h2><div class="grow"><table class="tight"><tr><th>Word</th><th>Example</th></tr><tr><td><b>change</b></td><td>Can we change the time?</td></tr><tr><td><b>move</b></td><td>Can you move the dinner to Friday?</td></tr><tr><td><b>cancel</b></td><td>I&rsquo;d like to cancel one room.</td></tr><tr><td><b>earlier / later</b></td><td>The flight is later now.</td></tr><tr><td><b>instead of</b></td><td>Eleven o&rsquo;clock instead of half past six.</td></tr></table><div class="tip" style="border-color:#000"><span class="lb">READ THE CHANGE BACK</span><p><b>new</b> + <b>not</b> + <b>old</b> + <b>Is that right?</b><br>So the new time is eleven o&rsquo;clock, not half past six. Is that right?</p></div><div class="au"><span class="code">&#9679; T10-A05</span><audio controls preload="none" src="Audio/T10-A05.mp3"></audio><button data-t="5.8">Part 1 &#9656;</button><button data-t="43.9">Part 2 &#9656;</button></div></div>`);
+slide("T10 \u00b7 10.5B \u00b7 10.5C|PAGE 6",`<h2>10.5B&nbsp; Right or wrong? &nbsp;·&nbsp; 10.5C</h2><div class="grow"><table class="tight"><tr><th>Notes</th><th>Alice says</th><th>Right / Wrong</th></tr><tr><td><b>dinner: Thursday → Friday, 7 p.m.</b></td><td>So the dinner is on Friday now, not Thursday, at seven p.m. Is that right?</td><td><span class="rv ans">Right</span></td></tr><tr><td><b>van: 6.30 → 11.00</b></td><td>So the van leaves at eleven thirty now, not six thirty. Is that right?</td><td><span class="rv ans">Wrong (11.00, not 11.30)</span></td></tr><tr><td><b>rooms: 6 → 5 (cancel one)</b></td><td>So that&rsquo;s five rooms now, not six. Is that right?</td><td><span class="rv ans">Right</span></td></tr></table><p class="qh"><br>10.5C &nbsp; YOUR NOTES: THE TOUR ON MONDAY → TUESDAY, 9 A.M.</p><p style="font-size:19px"><span class="rv ans">So the tour is on Tuesday now, not Monday, at nine a.m. Is that right?</span></p><div class="au"><span class="code">&#9679; T10-A05</span><audio controls preload="none" src="Audio/T10-A05.mp3"></audio><button data-t="5.8">Part 1 &#9656;</button><button data-t="43.9">Part 2 &#9656;</button></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T10 \u00b7 PRACTICE A|PAGE 7",`<h2>Practice A &mdash; 10A&nbsp; Match &nbsp;·&nbsp; 10B&nbsp; One word</h2><div class="grow"><div class="cols"><div class="col"><table class="qa"><tr><td class="n">1</td><td>The air-con isn&rsquo;t working.</td><td style="width:52%"><span class="rv ans">b  Would you like another room?</span></td></tr><tr><td class="n">2</td><td>The bus is late.</td><td style="width:52%"><span class="rv ans">d  I&rsquo;ll call the driver and find out where he is.</span></td></tr><tr><td class="n">3</td><td>There&rsquo;s no hot water.</td><td style="width:52%"><span class="rv ans">a  I&rsquo;ll ask the hotel to send someone now.</span></td></tr><tr><td class="n">4</td><td>This isn&rsquo;t what I ordered.</td><td style="width:52%"><span class="rv ans">c  I&rsquo;ll ask the kitchen to change it.</span></td></tr></table></div><div class="col"><table class="qa"><tr><td class="n">1</td><td>I&rsquo;m sorry ___ hear that.</td><td style="width:20%"><span class="rv ans">to</span></td></tr><tr><td class="n">2</td><td>___ you like a quieter room?</td><td style="width:20%"><span class="rv ans">Would</span></td></tr><tr><td class="n">3</td><td>I&rsquo;ll make ___ it doesn&rsquo;t happen again.</td><td style="width:20%"><span class="rv ans">sure</span></td></tr><tr><td class="n">4</td><td>So the new time is eleven, ___ six thirty.</td><td style="width:20%"><span class="rv ans">not</span></td></tr><tr><td class="n">5</td><td>Is there ___ else?</td><td style="width:20%"><span class="rv ans">anything</span></td></tr></table></div></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T10 \u00b7 PRACTICE A \u00b7 10C|PAGE 7",`<h2>Practice A &mdash; 10C&nbsp; Correct it</h2><div class="grow"><table class="qa"><tr><td class="n">1</td><td>I&rsquo;m sorry for hear that.</td><td style="width:50%"><span class="rv ans">I&rsquo;m sorry to hear that.</span></td></tr><tr><td class="n">2</td><td>I will to call the hotel.</td><td style="width:50%"><span class="rv ans">I&rsquo;ll call the hotel.</span></td></tr><tr><td class="n">3</td><td>The air-con doesn&rsquo;t working.</td><td style="width:50%"><span class="rv ans">The air-con isn&rsquo;t working.</span></td></tr><tr><td class="n">4</td><td>The new time is eleven, not six. Is right?</td><td style="width:50%"><span class="rv ans">The new time is eleven, not six. Is that right?</span></td></tr></table></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T10 \u00b7 10.6 THE FLIGHT HAS CHANGED|PAGE 8",`<h2>10.6&nbsp; Model Dialogue 2 &mdash; the flight has changed<button class="vbtn" onclick="playVid(&#39;Video/T10_D2_The_Flight_Has_Changed.mp4&#39;)">&#9654; Video</button></h2><div class="grow"><div class="dlg cx"><div class="who k">SHIVANI</div><div class="ln">Alice, the airline sent me a message. Our flight tomorrow is now at two twenty in the afternoon, not nine fifty.</div><div class="who">ALICE</div><div class="ln">Thank you for telling me. Let me check. The new flight time is two twenty p.m., not nine fifty a.m. Is that right?</div><div class="who k">SHIVANI</div><div class="ln">Yes. It&rsquo;s the same flight number, A I three three one.</div><div class="who">ALICE</div><div class="ln">Then the van can leave later. I&rsquo;ll change the pick-up time from six thirty to eleven o&rsquo;clock.</div><div class="who k">SHIVANI</div><div class="ln">Great. And the wake-up calls?</div><div class="who">ALICE</div><div class="ln">I&rsquo;ll ask the hotel to change them.</div><div class="who">ALICE</div><div class="ln">Hello, Leon. It&rsquo;s Alice again. The Mehta group&rsquo;s flight is later tomorrow. Could you change the wake-up calls from five thirty to eight thirty, please?</div><div class="who h">LEON</div><div class="ln">Of course. All six rooms at eight thirty. Check-out is still at twelve noon.</div><div class="who">ALICE</div><div class="ln">That&rsquo;s fine. The van leaves at eleven. Thank you, Leon.</div><div class="who">ALICE</div><div class="ln">Shivani, everything is changed. The wake-up calls are at eight thirty, and the van leaves the hotel at eleven o&rsquo;clock.</div><div class="who k">SHIVANI</div><div class="ln">Thank you, Alice. You&rsquo;re very helpful.</div></div><div class="au"><span class="code">&#9679; T10-A06</span><audio controls preload="none" src="Audio/T10-A06.mp3"></audio></div></div>`);
+slide("T10 \u00b7 10.6B \u00b7 10.6C|PAGE 8",`<h2>10.6B&nbsp; Before and now &nbsp;·&nbsp; 10.6C</h2><div class="grow"><div class="cols"><div class="col"><table class="tight"><tr><th></th><th>Before</th><th>Now</th></tr><tr><td><b>Flight AI 331</b></td><td>9.50 a.m.</td><td><span class="rv ans">2.20 p.m.</span></td></tr><tr><td><b>Van pick-up</b></td><td>6.30 a.m.</td><td><span class="rv ans">11.00 a.m.</span></td></tr><tr><td><b>Wake-up calls</b></td><td>5.30 a.m.</td><td><span class="rv ans">8.30 a.m.</span></td></tr><tr><td><b>Check-out</b></td><td>12 noon</td><td><span class="rv ans">12 noon (no change)</span></td></tr></table></div><div class="col"><table class="qa"><tr><td class="n">1</td><td>Who tells Alice about the change?</td><td style="width:58%"><span class="rv ans">Shivani. The airline sent her a message.</span></td></tr><tr><td class="n">2</td><td>How does Alice check the new time?</td><td style="width:58%"><span class="rv ans">The new flight time is two twenty p.m., not nine fifty a.m. Is that right?</span></td></tr><tr><td class="n">3</td><td>What does Alice ask Leon to change?</td><td style="width:58%"><span class="rv ans">the wake-up calls, from 5.30 to 8.30</span></td></tr></table></div></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T10 \u00b7 10.7 SPECIAL REQUESTS|PAGE 9",`<h2>10.7&nbsp; Special requests</h2><div class="grow"><img class="fig" src="Illustrations/special.png" style="width:560px;margin:0 auto 10px"><table class="tight"><tr><th>Request</th><th>Ask</th></tr><tr><td><b>a birthday cake</b></td><td>Could you arrange a birthday cake for Anika at dinner tonight?</td></tr><tr><td><b>a wheelchair</b></td><td>Could you arrange a wheelchair at the airport for Mr Patel?</td></tr><tr><td><b>a quiet table</b></td><td>Would it be possible to have a quiet table by the window?</td></tr><tr><td><b>help with bags</b></td><td>Could someone help the guests with their bags at eleven?</td></tr></table><div class="au"><span class="code">&#9679; T10-A07</span><audio controls preload="none" src="Audio/T10-A07.mp3"></audio><button data-t="5.9">Part 1 &#9656;</button><button data-t="36.5">Part 2 &#9656;</button></div></div>`);
+slide("T10 \u00b7 10.7B \u00b7 10.7C|PAGE 9",`<h2>10.7B&nbsp; Can the hotel do it? &nbsp;·&nbsp; 10.7C</h2><div class="grow"><table class="qa"><tr><td class="n">1</td><td>Birthday cake</td><td style="width:56%"><span class="rv ans">yes, chocolate, at 7 p.m., &ldquo;Happy Birthday, Anika&rdquo;</span></td></tr><tr><td class="n">2</td><td>Wheelchair at the airport</td><td style="width:56%"><span class="rv ans">no, but the airline can, Leon gives the number</span></td></tr><tr><td class="n">3</td><td>Help with bags</td><td style="width:56%"><span class="rv ans">yes, two porters in the lobby at 10.55</span></td></tr></table><p class="qh"><br>10.7C &nbsp; A GUEST IS VEGETARIAN AND HAS A LONG FLIGHT. ASK THE AIRLINE FOR A MEAL.</p><p style="font-size:19px"><span class="rv ans">Could you arrange a vegetarian meal on the flight for Mrs Iyer, please?</span></p><div class="au"><span class="code">&#9679; T10-A07</span><audio controls preload="none" src="Audio/T10-A07.mp3"></audio><button data-t="5.9">Part 1 &#9656;</button><button data-t="36.5">Part 2 &#9656;</button></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T10 \u00b7 10.8 SAYING NO AND GOODBYE|PAGE 10",`<h2>10.8&nbsp; Saying no and saying goodbye</h2><div class="grow"><table class="tight"><tr><th>Say</th><th>Example</th></tr><tr><td><b>I&rsquo;m afraid we can&rsquo;t &hellip;, but &hellip;</b></td><td>I&rsquo;m afraid the hotel is full, but I can book a room nearby.</td></tr><tr><td><b>I&rsquo;m sorry, that isn&rsquo;t possible. Instead, &hellip;</b></td><td>I&rsquo;m sorry, that isn&rsquo;t possible. Instead, you can leave your bags here.</td></tr></table><p class="qh"><br>SAYING GOODBYE TO THE GROUP</p><ol class="steps"><li>Thank you for travelling with UTK Travel.</li><li>I hope you enjoyed your trip.</li><li>Have a safe flight home.</li><li>Could you fill in our feedback form, please?</li></ol><div class="au"><span class="code">&#9679; T10-A08</span><audio controls preload="none" src="Audio/T10-A08.mp3"></audio><button data-t="7.0">Part 1 &#9656;</button><button data-t="47.9">Part 2 &#9656;</button></div></div>`);
+slide("T10 \u00b7 10.8B \u00b7 10.8C|PAGE 10",`<h2>10.8B&nbsp; Rohan&rsquo;s request &nbsp;·&nbsp; 10.8C</h2><div class="grow"><table class="qa"><tr><td class="n">1</td><td>What does Rohan want?</td><td style="width:46%"><span class="rv ans">to stay one more night</span></td></tr><tr><td class="n">2</td><td>Why can&rsquo;t he stay at the Riverside Hotel?</td><td style="width:46%"><span class="rv ans">It is full on the fifth.</span></td></tr><tr><td class="n">3</td><td>What does Alice offer?</td><td style="width:46%"><span class="rv ans">a room at a hotel nearby, 2,200 baht</span></td></tr></table><p class="qh"><br>10.8C &nbsp; A GUEST ASKS FOR A SEA-VIEW ROOM. THE HOTEL IS BY THE RIVER, NOT THE SEA. SAY NO POLITELY.</p><p style="font-size:19px"><span class="rv ans">I&rsquo;m afraid there are no sea-view rooms, but we can give you a room with a river view.</span></p><div class="au"><span class="code">&#9679; T10-A08</span><audio controls preload="none" src="Audio/T10-A08.mp3"></audio><button data-t="7.0">Part 1 &#9656;</button><button data-t="47.9">Part 2 &#9656;</button></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T10 \u00b7 PRACTICE B|PAGE 11",`<h2>Practice B &mdash; 10D&nbsp; Order &nbsp;·&nbsp; 10F&nbsp; One word</h2><div class="grow"><div class="cols"><div class="col"><table class="qa"><tr><td class="n">1</td><td>&ldquo;I&rsquo;ll ask the hotel to move you today. Would that be all right?&rdquo;</td><td style="width:12%"><span class="rv ans">3</span></td></tr><tr><td class="n">2</td><td>&ldquo;Oh no. What happened?&rdquo;</td><td style="width:12%"><span class="rv ans">1</span></td></tr><tr><td class="n">3</td><td>&ldquo;Is there anything else I can do?&rdquo;</td><td style="width:12%"><span class="rv ans">4</span></td></tr><tr><td class="n">4</td><td>&ldquo;I&rsquo;m very sorry about that.&rdquo;</td><td style="width:12%"><span class="rv ans">2</span></td></tr></table></div><div class="col"><table class="qa"><tr><td class="n">1</td><td>I&rsquo;m ___ the hotel is full, but I can book a room nearby.</td><td style="width:22%"><span class="rv ans">afraid</span></td></tr><tr><td class="n">2</td><td>I&rsquo;m sorry, that isn&rsquo;t possible. ___, you can leave your bags here.</td><td style="width:22%"><span class="rv ans">Instead</span></td></tr><tr><td class="n">3</td><td>Thank you for ___ with UTK Travel.</td><td style="width:22%"><span class="rv ans">travelling</span></td></tr><tr><td class="n">4</td><td>Have a ___ flight home.</td><td style="width:22%"><span class="rv ans">safe</span></td></tr></table></div></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T10 \u00b7 PRACTICE B \u00b7 10E|PAGE 11",`<h2>Practice B &mdash; 10E&nbsp; Four steps</h2><div class="grow"><p class="lead">A guest says: &ldquo;Our breakfast was cold, and we waited thirty minutes.&rdquo; Answer in four steps.</p><p style="font-size:21px;line-height:1.5;margin-top:14px"><span class="rv ans">Oh no. Which restaurant was it? · I&rsquo;m very sorry about that. · I&rsquo;ll speak to the manager, and I&rsquo;ll make sure it doesn&rsquo;t happen again. · Is there anything else?</span></p></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T10 \u00b7 ROLE PLAY|PAGE 12",`<h2>Role Play &mdash; the last day of the trip</h2><div class="grow">
+ <div class="clk" data-s="300" style="font-size:72px;margin:0 0 8px">05:00</div>
+ <div class="trow" style="margin-bottom:16px"><button class="btn sm ghost" onclick="setClock(240)">4 min</button>
+ <button class="btn sm ghost" onclick="setClock(300)">5 min</button><button class="btn sm ghost" onclick="setClock(420)">7 min</button>
+ <button class="btn gob" onclick="startStop()">Start</button></div><div class="rcs"><div class="rc" style="background:#FFE1DD"><h3>STUDENT A · UTK TRAVEL</h3><ul><li>Listen to the guest. Use the four steps for the problem.</li><li>Change the booking. Read the change back.</li><li>Arrange the special request, or say no politely.</li><li>Close: thank the guest and say goodbye.</li></ul></div><div class="rc" style="background:#DDF1FF"><h3>STUDENT B · THE GUEST</h3><ul><li>Use a guest card. Do not show it.</li><li>Tell Student A your problem. Then your change. Then your request.</li><li>Check the read-back. Say if it is wrong.</li><li>At the end, say if you are happy.</li></ul></div></div></div>`);
+slide("T10 \u00b7 GUEST CARDS|PAGE 12",`<h2>Guest cards (Student B) &nbsp;·&nbsp; solutions (Student A)</h2><div class="grow"><div class="rcs"><div class="rc" style="background:#E3F9EE"><h3>GUEST 1</h3><ul><li><b>Problem:</b> The shower has no hot water.</li><li><b>Change:</b> Your flight is now at 4.30 p.m., not 1.30 p.m.</li><li><b>Request:</b> a birthday cake for your husband tonight</li></ul></div><div class="rc" style="background:#FFF0C7"><h3>GUEST 2</h3><ul><li><b>Problem:</b> Your room is next to the lift and very noisy.</li><li><b>Change:</b> Cancel the dinner on Friday.</li><li><b>Request:</b> a wheelchair at the airport</li></ul></div><div class="rc" style="background:#FFE1DD"><h3>GUEST 3</h3><ul><li><b>Problem:</b> The tour bus was 30 minutes late.</li><li><b>Change:</b> Two more people want to join the Ayutthaya tour.</li><li><b>Request:</b> one more night (the hotel is full)</li></ul></div></div><p class="qh" style="margin-top:14px">SOLUTIONS YOU CAN OFFER</p><p style="font-size:17px">send someone to fix it now &middot; move the guest to another room &middot; talk to the driver / the manager &middot; change the van time &middot; arrange a cake (the hotel can) &middot; a wheelchair: the airline can, give their number &middot; hotel full: book a room nearby</p></div>`);
+slide("T10 \u00b7 REVIEW|PAGE 13",`<h2>Review &mdash; 10G and 10H</h2><div class="grow"><div class="cols"><div class="col"><p class="qh">10G &nbsp; MATCH</p><table class="qa"><tr><td class="n">1</td><td>What happened?</td><td style="width:50%"><span class="rv ans">c  The air-con isn&rsquo;t working.</span></td></tr><tr><td class="n">2</td><td>Would you like another room?</td><td style="width:50%"><span class="rv ans">a  Yes, please. A quiet one.</span></td></tr><tr><td class="n">3</td><td>So the new time is 11, not 6.30. Is that right?</td><td style="width:50%"><span class="rv ans">d  Yes, that&rsquo;s right.</span></td></tr><tr><td class="n">4</td><td>Is there anything else?</td><td style="width:50%"><span class="rv ans">b  No, that&rsquo;s everything. Thank you.</span></td></tr></table></div><div class="col"><p class="qh">10H &nbsp; YOUR REPLY</p><table class="qa"><tr><td class="n">1</td><td>&ldquo;There&rsquo;s no hot water in my room.&rdquo;</td><td style="width:56%"><span class="rv ans">I&rsquo;m sorry to hear that. I&rsquo;ll ask the hotel to send someone now. Is that all right?</span></td></tr><tr><td class="n">2</td><td>&ldquo;Our tour is on Tuesday now, not Monday.&rdquo;</td><td style="width:56%"><span class="rv ans">So the tour is on Tuesday now, not Monday. Is that right?</span></td></tr><tr><td class="n">3</td><td>&ldquo;Can we stay one more night?&rdquo; (The hotel is full.)</td><td style="width:56%"><span class="rv ans">I&rsquo;m afraid the hotel is full, but I can book a room nearby.</span></td></tr><tr><td class="n">4</td><td>The group is leaving.</td><td style="width:56%"><span class="rv ans">Thank you for travelling with UTK Travel. Have a safe flight home.</span></td></tr></table></div></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T10 \u00b7 WEEKLY EXIT EXAM|PAGE 14",`<h2>Weekly Exit Exam &middot; WE10 &mdash; one point per level</h2><div class="grow"><table class="tight"><tr><th>Level</th><th>Task</th><th>Say</th></tr><tr><td><b>1 Words</b></td><td>Say four problems from page 2.</td><td><span style="font-size:18px">&ldquo;The air-con isn&rsquo;t working. There&rsquo;s no hot water &hellip;&rdquo;</span></td></tr><tr><td><b>2 Solve</b></td><td>The teacher gives a problem. Say sorry and offer a solution.</td><td><span style="font-size:18px">&ldquo;I&rsquo;m very sorry about that. I&rsquo;ll &hellip; / Would you like &hellip;?&rdquo;</span></td></tr><tr><td><b>3 Change</b></td><td>The teacher gives a change. Read it back.</td><td><span style="font-size:18px">&ldquo;So the new time is &hellip;, not &hellip; Is that right?&rdquo;</span></td></tr><tr><td><b>4 Exchange</b></td><td>The teacher is an unhappy guest. Handle the complaint in four steps.</td><td><span style="font-size:18px">&ldquo;What happened? · I&rsquo;m very sorry. · I&rsquo;ll &hellip; · Is there anything else?&rdquo;</span></td></tr></table><p class="note" style="margin-top:14px">Your teacher plays the guest. One point per level. WE10 is the last of ten Weekly Exit Exams, 4 points each, 40% of the course grade.</p></div>`);
+const INFO={
+"TOPIC 10 \u00b7 THE LAST DAY OF THE TRIP":`<h4>Purpose</h4><p>Opening slide. Topic 10 is taught on 9 February 2027. It closes the Mehta group story from Topics 8 and 9.</p><h4>What to do</h4><ol><li>Ask: what can go wrong on a trip? Collect ideas on the board.</li></ol><h4>Time</h4><p>Plan about 225 minutes. Practice A and B can be homework.</p>`,
+"T10 \u00b7 LEARNING OUTCOMES":`<h4>Purpose</h4><p>The six things students will be able to do. They tick them again in 10I (page 13).</p><h4>What to do</h4><ol><li>Read them together.</li></ol>`,
+"T10 \u00b7 KEY IDEA":`<h4>Purpose</h4><p>The four steps are the core of the topic and of WE10.</p><h4>What to do</h4><ol><li>Say the four steps together: listen, say sorry, fix it, check.</li></ol><h4>Time</h4><p>Opener about 8 minutes</p>`,
+"T10 \u00b7 10.1 PROBLEMS":`<h4>Purpose</h4><p>10.1 (page 2): problem sentences and ways to say sorry.</p><h4>What to do</h4><ol><li>Play T10-A01. Students repeat.</li><li>Mime a problem. The class says the sentence.</li></ol><h4>Watch for</h4><p>isn&rsquo;t working, not doesn&rsquo;t working. sorry to hear, not sorry for hear.</p>`,
+"T10 \u00b7 10.1B \u00b7 10.1C":`<h4>Purpose</h4><p>Answers to 10.1B and 10.1C. Click or press A.</p>`,
+"T10 \u00b7 10.2 THE FOUR STEPS":`<h4>Purpose</h4><p>10.2 (page 3): the four steps and what not to say.</p><h4>What to do</h4><ol><li>Play T10-A02. Students repeat.</li><li>Discuss the DON&rsquo;T SAY lines in Thai: why do they make a guest angry?</li></ol>`,
+"T10 \u00b7 COMPLAINT TRAINER":`<h4>Purpose</h4><p>Tool. A guest card shows a problem. Students choose one line for each step, then press Check. Green is right, red is wrong.</p><h4>What to do</h4><ol><li>Read the problem aloud as the guest.</li><li>Pairs agree on four lines, then one pair says them aloud.</li><li>Press New guest for another problem.</li></ol><h4>Watch for</h4><p>Every row has one line that is never right: Calm down, It&rsquo;s not our fault, That&rsquo;s not my problem.</p><h4>Time</h4><p>About 8 minutes. Use again before the role play.</p>`,
+"T10 \u00b7 10.2B":`<h4>Purpose</h4><p>Check 10.2B (page 3).</p>`,
+"T10 \u00b7 10.3 A PROBLEM WITH THE ROOM":`<h4>Purpose</h4><p>Model Dialogue 1 (page 4): Shivani tells Alice. Alice calls Leon.</p><h4>What to do</h4><ol><li>Press <b>&#9654; Video</b> or play T10-A03 Part 1.</li><li>Part 2: students repeat Alice&rsquo;s lines.</li><li>Groups of three read and swap.</li></ol><h4>Watch for</h4><p>Alice passes the hotel&rsquo;s answer back to the guest and checks: Is that all right?</p>`,
+"T10 \u00b7 10.3C":`<h4>Purpose</h4><p>Check 10.3C (page 4).</p>`,
+"T10 \u00b7 10.4 OFFERING A SOLUTION":`<h4>Purpose</h4><p>10.4 (page 5): I&rsquo;ll, We can, Would you like, I&rsquo;ll make sure.</p><h4>What to do</h4><ol><li>Play T10-A04 Part 1.</li></ol><h4>Watch for</h4><p>I will to call. Drill I&rsquo;ll + verb.</p>`,
+"T10 \u00b7 10.4B \u00b7 10.4C":`<h4>Purpose</h4><p>Check 10.4B (T10-A04 Part 2) and 10.4C.</p>`,
+"T10 \u00b7 10.5 CHANGING A BOOKING":`<h4>Purpose</h4><p>10.5 (page 6): change words and the read-back.</p><h4>What to do</h4><ol><li>Play T10-A05 Part 1.</li><li>Drill: new + not + old + Is that right?</li></ol>`,
+"T10 \u00b7 10.5B \u00b7 10.5C":`<h4>Purpose</h4><p>Check 10.5B (T10-A05 Part 2) and 10.5C.</p><h4>Answers</h4><p>Number 2 is wrong: Alice says eleven thirty, but the notes say 11.00.</p>`,
+"T10 \u00b7 PRACTICE A":`<h4>Purpose</h4><p>Check 10A and 10B (page 7). Practice A can be homework.</p>`,
+"T10 \u00b7 PRACTICE A \u00b7 10C":`<h4>Purpose</h4><p>Check 10C (page 7). Students say why each line is wrong.</p>`,
+"T10 \u00b7 10.6 THE FLIGHT HAS CHANGED":`<h4>Purpose</h4><p>Model Dialogue 2 (page 8).</p><h4>What to do</h4><ol><li>Press <b>&#9654; Video</b> or play T10-A06.</li><li>Groups of three read and swap.</li></ol><h4>Watch for</h4><p>One change causes others: flight, van, wake-up calls. Alice checks each one.</p>`,
+"T10 \u00b7 10.6B \u00b7 10.6C":`<h4>Purpose</h4><p>Check 10.6B and 10.6C.</p>`,
+"T10 \u00b7 10.7 SPECIAL REQUESTS":`<h4>Purpose</h4><p>10.7 (page 9): special requests.</p><h4>What to do</h4><ol><li>Play T10-A07 Part 1.</li></ol><h4>Watch for</h4><p>Could you arrange …? Would it be possible to …?</p>`,
+"T10 \u00b7 10.7B \u00b7 10.7C":`<h4>Purpose</h4><p>Check 10.7B (T10-A07 Part 2) and 10.7C.</p><h4>Watch for</h4><p>Leon says no to the wheelchair, but gives another way. Students copy this.</p>`,
+"T10 \u00b7 10.8 SAYING NO AND GOODBYE":`<h4>Purpose</h4><p>10.8 (page 10): saying no politely and closing the trip.</p><h4>What to do</h4><ol><li>Play T10-A08 Part 1.</li></ol>`,
+"T10 \u00b7 10.8B \u00b7 10.8C":`<h4>Purpose</h4><p>Check 10.8B (T10-A08 Part 2) and 10.8C.</p>`,
+"T10 \u00b7 PRACTICE B":`<h4>Purpose</h4><p>Check 10D and 10F (page 11). Practice B can be homework.</p>`,
+"T10 \u00b7 PRACTICE B \u00b7 10E":`<h4>Purpose</h4><p>Check 10E. Accept any answer that uses all four steps in order.</p>`,
+"T10 \u00b7 ROLE PLAY":`<h4>Purpose</h4><p>Role Play (page 12). Pairs, then change roles with a new guest card.</p><h4>What to do</h4><ol><li>Student B gives a problem, then a change, then a request.</li><li>Start the timer.</li><li>Listen for: four steps, a read-back with not, arrange or say no politely, a closing.</li></ol><h4>Time</h4><p>About 25 minutes. Run WE10 at the same time.</p>`,
+"T10 \u00b7 GUEST CARDS":`<h4>Purpose</h4><p>The three guest cards and the solutions, for checking after the role play.</p><h4>Answers</h4><p>Guest 1: the hotel can arrange a cake. Guest 2: the airline arranges the wheelchair. Guest 3: the hotel is full, so book a room nearby.</p>`,
+"T10 \u00b7 REVIEW":`<h4>Purpose</h4><p>Check 10G and 10H (page 13). 10I is a self-check.</p>`,
+"T10 \u00b7 WEEKLY EXIT EXAM":`<h4>Purpose</h4><p>WE10 (page 14). 4 points, one per level. This is the last of the ten exams (40% of the course grade).</p><h4>What to do</h4><ol><li>Each student speaks to you alone, about 2 minutes. You play an unhappy guest.</li><li>Level 2: a problem from page 2. Level 3: a change from page 6. Level 4: a guest card from page 12.</li></ol>`};
+
+// ---------- engine ----------
+const stage=document.getElementById('stage');
+stage.innerHTML=S.map((s,i)=>{
+ const[l,r]=s.k.split('|');
+ return `<section class="slide" id="s${i}">
+  <div class="kick"><span>${l}</span><span class="r">${r||''}</span></div>${s.h}</section>`;
+}).join('')+`<div id="bar"></div><div id="crs">1253205 · ENGLISH CONVERSATION IN SERVICE</div>
+ <div id="help">&#8592; &#8594; · A answers · I info · F fullscreen</div><div id="pg"></div>
+ <button id="ibtn" title="Teacher info (I)" onclick="togInfo()">i</button><div id="ipanel"></div>`;
+
+let n=0;const N=S.length;
+function show(i){
+ n=Math.max(0,Math.min(N-1,i));
+ document.querySelectorAll('.slide').forEach((el,j)=>el.classList.toggle('cur',j===n));
+ document.getElementById('pg').textContent=`T10 · ${String(n+1).padStart(2,'0')} / ${N}`;
+ document.getElementById('bar').style.width=((n+1)/N*100)+'%';
+ document.querySelectorAll('audio').forEach(a=>a.pause());
+ location.hash=n+1;
+ const ip=document.getElementById('ipanel');if(ip&&ip.classList.contains('on'))paintInfo();
+ {const ck=document.querySelector('#s'+n+' .clk');if(ck&&typeof setClock==='function')setClock(+ck.dataset.s);}
+}
+function togAns(b){b.closest('.slide').classList.toggle('on');}
+function paintInfo(){
+ const k=S[n].k.split('|')[0], p=document.getElementById('ipanel');
+ p.innerHTML=`<div class="ih">TEACHER INFO &nbsp;·&nbsp; SLIDE ${n+1}</div>`+(INFO[k]||'<p>No notes for this slide.</p>')+
+  `<p class="ix">Press I or Esc to close.</p>`;
+}
+function togInfo(force){
+ const p=document.getElementById('ipanel'),b=document.getElementById('ibtn');
+ const on=force===undefined?!p.classList.contains('on'):force;
+ if(on)paintInfo();
+ p.classList.toggle('on',on);b.classList.toggle('on',on);
+}
+addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')show(n+1);
+ else if(e.key==='ArrowLeft'||e.key==='PageUp')show(n-1);
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(N-1);
+ else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+ else if(e.key==='a'||e.key==='A'){document.getElementById('s'+n).classList.toggle('on');}
+ else if(e.key==='i'||e.key==='I'){togInfo();}
+ else if(e.key==='Escape'){togInfo(false);}
+});
+document.querySelectorAll('.rv').forEach(el=>el.addEventListener('click',()=>el.classList.toggle('on')));
+document.querySelectorAll('.au button').forEach(b=>b.addEventListener('click',()=>{
+ const a=b.parentElement.querySelector('audio');a.currentTime=parseFloat(b.dataset.t);a.play();
+}));
+
+
+
+const TRAINER=[{"p": "The air-con in my room isn\u2019t working.", "ok": "I\u2019ll ask the hotel to fix it, or move you to another room.", "no": ["I\u2019ll book you a table by the window.", "The bus leaves at nine."]}, {"p": "There\u2019s no hot water.", "ok": "I\u2019ll ask the hotel to send someone now.", "no": ["Would you like a birthday cake?", "The Wi-Fi password is river2027."]}, {"p": "The bus was very late this morning.", "ok": "I\u2019ll talk to the driver, and I\u2019ll make sure it doesn\u2019t happen again.", "no": ["I\u2019ll change your room.", "Breakfast is from 6.30."]}, {"p": "This isn\u2019t what I ordered.", "ok": "I\u2019ll ask the kitchen to bring the right dish now.", "no": ["I\u2019ll call the airline.", "The pool is on the fifth floor."]}, {"p": "The room is too noisy.", "ok": "Would you like a quieter room? I\u2019ll ask the hotel.", "no": ["I\u2019ll send someone to fix the shower.", "It\u2019s six hundred and fifty baht."]}];
+const STEPO={"listen": [["What happened?", "Which room is it?"], "Calm down."], "sorry": [["I\u2019m very sorry about that.", "I\u2019m sorry to hear that."], "It\u2019s not our fault."], "check": [["Is that all right?", "Is there anything else?"], "That\u2019s not my problem."]};
+let ctI=0,ctSel={},ctOpts={};
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function ctNew(){const p=document.getElementById('ctProb');if(!p)return;
+ let n;do{n=Math.floor(Math.random()*TRAINER.length)}while(n==ctI&&TRAINER.length>1);ctI=n;const t=TRAINER[n];
+ ctSel={};ctOpts={};
+ const rows=[['listen','1 LISTEN'],['sorry','2 SAY SORRY'],['solve','3 OFFER A SOLUTION'],['check','4 CHECK']];
+ for(const [k] of rows){ctOpts[k]=k=='solve'?shuf([{t:t.ok,g:1},{t:t.no[0],g:0},{t:t.no[1],g:0}]):shuf([...STEPO[k][0].map(x=>({t:x,g:1})),{t:STEPO[k][1],g:0}])}
+ p.innerHTML='<b>THE GUEST SAYS</b>&ldquo;'+t.p+'&rdquo;';
+ document.getElementById('ctRows').innerHTML=rows.map(([k,l])=>`<div class="ctRow"><div class="st">${l}</div>`+ctOpts[k].map((o,i)=>`<div class="ctOpt" id="ct_${k}_${i}" onclick="ctPick('${k}',${i})">${o.t}</div>`).join('')+'</div>').join('');
+ document.getElementById('ctRes').textContent='';}
+function ctPick(k,i){ctSel[k]=i;ctOpts[k].forEach((_,j)=>{const e=document.getElementById(`ct_${k}_${j}`);e.className='ctOpt'+(j==i?' on':'')});document.getElementById('ctRes').textContent=''}
+function ctCheck(){let ok=0,n=0;for(const k in ctOpts){const i=ctSel[k];if(i===undefined)continue;n++;const g=ctOpts[k][i].g;ok+=g;
+ document.getElementById(`ct_${k}_${i}`).className='ctOpt '+(g?'ok':'bad')}
+ document.getElementById('ctRes').textContent=n<4?'Choose one line in each row.':(ok==4?'4 / 4. Well done!':ok+' / 4. Try the red ones again.')}
+setTimeout(ctNew,0);
+
+// timer
+let cur=360,left=360,tick=null;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function paint(){document.querySelectorAll('.clk').forEach(c=>c.textContent=fmt(left));}
+function setClock(s){cur=s;left=s;stopT();paint();}
+function stopT(){clearInterval(tick);tick=null;document.querySelectorAll('.gob').forEach(g=>g.textContent='Start');}
+function startStop(){
+ if(tick){stopT();return;}
+ document.querySelectorAll('.gob').forEach(g=>g.textContent='Pause');
+ tick=setInterval(()=>{if(left>0){left--;paint();if(left===0){beep();stopT();}}},1000);
+}
+function beep(){try{const ac=new (window.AudioContext||window.webkitAudioContext)();
+ const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);
+ o.frequency.value=880;g.gain.setValueAtTime(.4,ac.currentTime);
+ g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+1.2);o.start();o.stop(ac.currentTime+1.2);}catch(e){}}
+
+
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);
+ stage.style.transform=`translate(-50%,-50%) scale(${k})`;}
+addEventListener('resize',fit);fit();
+show(parseInt(location.hash.slice(1)||1)-1);
+
+// dialogue video
+function playVid(src){const o=document.getElementById('vov'),v=document.getElementById('vpl');v.src=src;o.classList.add('on');v.currentTime=0;v.play().catch(()=>{});}
+function closeVid(){const o=document.getElementById('vov'),v=document.getElementById('vpl');v.pause();o.classList.remove('on');}
+document.addEventListener('keydown',e=>{const o=document.getElementById('vov');if(!o||!o.classList.contains('on'))return;
+ if(e.key==='Escape'){closeVid();}e.stopImmediatePropagation();},true);
+
+</script>
+<div id="vov" onclick="if(event.target===this)closeVid()"><button class="x" onclick="closeVid()" title="Close (Esc)">&times;</button><video id="vpl" controls playsinline></video></div>
+</body>
+</html>

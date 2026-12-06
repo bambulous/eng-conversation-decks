@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1253205 English Conversation in Service · Topic 9</title>
+<style>
+
+@font-face{font-family:'Google Sans Flex';src:url('Fonts/GoogleSansFlex-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Google Sans Flex';src:url('Fonts/GoogleSansFlex-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'GSF Semi';src:url('Fonts/GoogleSansFlexSemiBold-Regular.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Andika';src:url('Fonts/Andika-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Andika';src:url('Fonts/Andika-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Charis SIL';src:url('Fonts/CharisSIL-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+
+:root{--ink:#000;--mid:#666;--rule:#a6a6a6;--pale:#ededed}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1c1c1c;overflow:hidden}
+body{font-family:'Google Sans Flex',Arial,sans-serif;color:var(--ink)}
+#stage{width:1280px;height:720px;background:#fff;position:absolute;top:50%;left:50%;transform-origin:center;box-shadow:0 0 60px rgba(0,0,0,.5)}
+.slide{position:absolute;inset:0;padding:54px 70px 64px;display:none;flex-direction:column}
+.slide.cur{display:flex}
+.phon{font-family:'Andika',sans-serif}
+
+.kick{font-family:'GSF Semi';font-size:15px;letter-spacing:.22em;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:26px;display:flex;justify-content:space-between}
+.kick .r{color:var(--mid);letter-spacing:.14em}
+h1{font-size:52px;font-weight:700;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:36px;font-weight:700;line-height:1.12;margin-bottom:8px}
+.sub{font-size:21px;color:var(--mid);margin-top:14px}
+.lead{font-size:20px;line-height:1.45;max-width:1010px}
+.note{font-size:17px;color:var(--mid)}
+.grow{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+
+#bar{position:absolute;left:0;bottom:0;height:4px;background:#000;width:0;transition:width .25s}
+#pg{position:absolute;right:70px;bottom:22px;font-family:'GSF Semi';font-size:14px;letter-spacing:.18em;color:var(--mid)}
+#crs{position:absolute;left:70px;bottom:22px;font-family:'GSF Semi';font-size:14px;letter-spacing:.18em;color:var(--mid)}
+#help{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;font-size:13px;color:#bbb;letter-spacing:.08em}
+
+table{border-collapse:collapse;width:100%}
+th{font-family:'GSF Semi';font-size:16px;text-align:left;background:var(--pale);border-top:3px solid #000;border-bottom:1.5px solid #000;padding:9px 14px}
+td{border-bottom:1px solid var(--rule);padding:8px 14px;font-size:21px}
+tr:last-child td{border-bottom:3px solid #000}
+table.tight td{padding:6px 14px;font-size:20px}
+table.vt td{padding:4px 14px;font-size:19px}
+table.vt th{padding:7px 14px;font-size:15px}
+
+.au{display:flex;align-items:center;gap:14px;margin-top:20px;border-top:1px solid var(--rule);padding-top:14px}
+.au .code{font-family:'GSF Semi';font-size:15px;letter-spacing:.12em;white-space:nowrap}
+.au audio{height:36px;flex:1;max-width:430px}
+.au button{font-family:'GSF Semi';font-size:14px;letter-spacing:.06em;background:#fff;border:1.5px solid #000;padding:7px 14px;cursor:pointer}
+.au button:hover{background:#000;color:#fff}
+
+.btn{font-family:'GSF Semi';font-size:15px;letter-spacing:.08em;background:#000;color:#fff;border:1.5px solid #000;padding:9px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:#000}
+.btn:hover{opacity:.82}
+.btn.sm{font-size:13px;padding:6px 13px}
+
+.rv{color:transparent;background:var(--pale);border-bottom:2px dashed var(--rule);border-radius:3px;cursor:pointer;padding:0 5px;transition:background .12s}
+.rv:hover{background:#dcdcdc}
+.on .rv,.rv.on{color:inherit;background:transparent;border-bottom:2px solid #000;cursor:default}
+.ans{font-weight:700}
+
+.cols{display:flex;gap:44px}.col{flex:1}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 50px;font-size:23px}
+.items .n{font-family:'GSF Semi';margin-right:10px}
+
+.tip{border-left:5px solid #000;padding:10px 0 10px 20px;margin-top:16px}
+.tip .lb{font-family:'GSF Semi';font-size:13px;letter-spacing:.2em}
+.tip p{font-size:19px;margin-top:4px}
+
+.dlg{display:grid;grid-template-columns:132px 1fr;row-gap:6px;column-gap:16px;font-size:20px;line-height:1.35}
+.dlg .who{font-family:'GSF Semi';font-size:14px;letter-spacing:.14em;padding-top:4px}
+.dlg .who.k{color:var(--mid)}
+.dlg .ln{border-bottom:1px solid #e4e4e4;padding-bottom:7px}
+.dlg.cz{font-size:17.5px;line-height:1.28;row-gap:3px;grid-template-columns:116px 1fr}
+.dlg.cz .who{font-size:12.5px;padding-top:3px}
+.dlg.cz .ln{padding-bottom:4px}
+
+#clock{font-family:'GSF Semi';font-size:96px;letter-spacing:.04em;text-align:center;margin:4px 0 14px;font-variant-numeric:tabular-nums}
+.trow{display:flex;gap:12px;justify-content:center}
+
+.rcs{display:flex;gap:30px}
+.rc{flex:1;border:2px solid #000;padding:18px 22px}
+.rc h3{font-family:'GSF Semi';font-size:14px;letter-spacing:.16em;border-bottom:1.5px solid #000;padding-bottom:8px;margin-bottom:10px;font-weight:400}
+.rc li{font-size:18px;line-height:1.5;margin-left:18px;margin-bottom:4px}
+.rc.tt li{font-size:17px;line-height:1.42;margin-bottom:2px}
+.rc.tt{padding:15px 19px}
+
+.efrm{border:2.5px solid #000;padding:16px 26px;margin:18px 0 2px}
+.efrm .hd{font-family:'GSF Semi';font-size:14px;letter-spacing:.2em;border-bottom:1.5px solid #000;padding-bottom:7px;margin-bottom:8px}
+.efrm .row{display:grid;grid-template-columns:280px 1fr;font-size:21px;padding:5px 0;border-bottom:1px solid var(--rule)}
+.efrm .row:last-child{border-bottom:none}
+.efrm .lb{font-family:'GSF Semi';font-size:16px;letter-spacing:.06em;padding-top:3px}
+img.fig{display:block;margin:0 auto}
+
+/* teacher info */
+#ibtn{position:absolute;top:14px;right:16px;width:34px;height:34px;border-radius:50%;border:2px solid #000;background:#fff;
+ font-family:'Charis SIL',Georgia,serif;font-style:italic;font-weight:700;font-size:20px;line-height:28px;text-align:center;cursor:pointer;z-index:20;padding:0}
+#ibtn:hover,#ibtn.on{background:#000;color:#fff}
+#ipanel{position:absolute;top:0;right:0;bottom:0;width:520px;background:#fff;border-left:3px solid #000;box-shadow:-18px 0 40px rgba(0,0,0,.18);
+ padding:58px 34px 40px 32px;overflow-y:auto;display:none;z-index:15;font-family:'Google Sans Flex',Tahoma,sans-serif}
+#ipanel.on{display:block}
+#ipanel .ih{font-family:'GSF Semi';font-size:13px;letter-spacing:.2em;color:var(--mid);border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:4px}
+#ipanel h4{font-family:'GSF Semi';font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:16px 0 4px}
+#ipanel p,#ipanel li{font-size:17px;line-height:1.5}
+#ipanel ol{padding-left:22px}
+#ipanel li{margin-bottom:4px}
+#ipanel .ix{font-size:13px;color:var(--mid);margin-top:22px}
+.qa{width:100%;border-collapse:collapse}
+.qa td{border-bottom:1px solid var(--rule);padding:7px 12px;font-size:20px;vertical-align:top}
+.qa td.n{font-family:'GSF Semi';width:44px}
+.qh{font-family:'GSF Semi';font-size:15px;letter-spacing:.18em;margin:0 0 10px}
+
+/* dialogue video */
+.vbtn{font-family:'GSF Semi',sans-serif;font-size:15px;letter-spacing:.06em;margin-left:18px;vertical-align:middle;
+ padding:7px 16px;border:2px solid #000;border-radius:20px;background:#FFC23D;cursor:pointer}
+.vbtn:hover{background:#000;color:#fff}
+#vov{position:fixed;inset:0;background:rgba(10,14,30,.88);display:none;align-items:center;justify-content:center;z-index:99}
+#vov.on{display:flex}
+#vov video{width:min(88vw,calc(78vh*16/9));border-radius:12px;background:#000}
+#vov .x{position:absolute;top:22px;right:30px;font-size:30px;line-height:1;width:48px;height:48px;border-radius:50%;border:0;background:#fff;cursor:pointer}
+
+/* Topic 6 colour */
+:root{--coral:#FF6B5B;--teal:#1FB5A8;--sun:#FFC23D;--indigo:#3D4DB7;--pink:#FF8FB1;--sky:#8FD3FF;--mint:#BFF0D9;--cream:#FFF6E5;--purple:#8E6CEF}
+.th{font-family:'Google Sans Flex',Tahoma,'Leelawadee UI',sans-serif;color:#555;font-size:15px;display:block;margin-bottom:2px}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.map .st{border:2px solid #000;border-radius:14px;padding:12px 14px;min-height:118px}
+.map .st b{font-family:'GSF Semi';font-weight:400;font-size:13px;letter-spacing:.16em;display:block}
+.map .st span{font-size:17px;line-height:1.35;display:block;margin-top:6px}
+.pill{display:inline-block;font-family:'GSF Semi';font-size:13px;letter-spacing:.16em;border:2px solid #000;border-radius:20px;padding:4px 12px;background:#fff}
+.say{border:2.5px solid #000;border-radius:16px;padding:14px 20px;margin-bottom:12px;background:#fff}
+.say .en{font-size:23px;line-height:1.38;font-weight:700}
+.say .lb{font-family:'GSF Semi';font-size:12.5px;letter-spacing:.18em;color:#555;display:block;margin-bottom:4px}
+.pcard{border:2.5px solid #000;border-radius:16px;padding:14px 18px}
+.pcard h3{font-family:'GSF Semi';font-weight:400;font-size:14px;letter-spacing:.16em;margin-bottom:8px}
+.pcard li{font-size:18px;line-height:1.45;margin-left:20px;margin-bottom:3px}
+.tl{display:flex;gap:0;align-items:stretch;margin-top:10px}
+.tl .d{flex:1;border:2.5px solid #000;border-radius:16px;padding:16px 18px;margin-right:16px;position:relative}
+.tl .d:last-child{margin-right:0}
+.tl .d .dt{font-family:'GSF Semi';font-size:15px;letter-spacing:.14em}
+.tl .d .tx{font-size:18px;line-height:1.42;margin-top:8px}
+.ck li{list-style:none;font-size:19px;line-height:1.5;padding-left:34px;position:relative;margin-bottom:4px}
+.ck li:before{content:'';position:absolute;left:0;top:5px;width:20px;height:20px;border:2px solid #000;border-radius:4px;background:#fff}
+.ck li.on:before{background:var(--teal)}
+.ck li{cursor:pointer}
+.steps{counter-reset:s}
+.steps li{list-style:none;counter-increment:s;font-size:19px;line-height:1.45;padding:8px 0 8px 52px;position:relative;border-bottom:1px solid #e4e4e4}
+.steps li:before{content:counter(s);position:absolute;left:0;top:6px;width:34px;height:34px;border-radius:50%;background:#000;color:#fff;font-family:'GSF Semi';font-size:16px;text-align:center;line-height:34px}
+/* NATO speller */
+#nin{font-family:'GSF Semi';font-size:34px;letter-spacing:.12em;text-transform:uppercase;border:2.5px solid #000;border-radius:12px;padding:10px 18px;width:360px;text-align:center}
+#nout{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px;min-height:120px}
+#nout .c{border:2.5px solid #000;border-radius:14px;padding:10px 14px;text-align:center;min-width:104px}
+#nout .c b{font-size:40px;display:block;line-height:1}
+#nout .c span{font-size:18px}
+#nsay{font-size:22px;text-align:center;margin-top:18px;min-height:60px;line-height:1.4}
+/* game runner */
+#gpool{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-bottom:16px}
+#gpool button{font-family:'Google Sans Flex';font-size:16px;padding:7px 13px;border:1.5px solid #000;border-radius:18px;background:#fff;cursor:pointer}
+#gpool button.used{opacity:.35}
+#gpool button.q{background:var(--sun)}
+#gq{display:flex;gap:28px;justify-content:center;align-items:stretch}
+#gq .opt{flex:0 0 360px;border:3px solid #000;border-radius:18px;padding:16px 20px;cursor:pointer;background:#fff}
+#gq .opt:hover{background:var(--cream)}
+#gq .opt b{font-size:28px;display:block}
+#gq .opt span{font-size:17px;line-height:1.4;display:block;margin-top:6px;color:#333}
+#gq .or{align-self:center;font-family:'GSF Semi';font-size:22px}
+/* timers */
+.clk{font-family:'GSF Semi';letter-spacing:.04em;text-align:center;font-variant-numeric:tabular-nums}
+#gline{font-size:22px;text-align:center;margin-top:16px;font-weight:700;min-height:34px}
+#gchain{text-align:center;margin-top:12px;font-family:'GSF Semi';font-size:15px;letter-spacing:.06em;color:#555;min-height:22px}
+
+.grow{justify-content:safe center}
+.dlg .who.h{color:var(--indigo)}
+.dlg.cx{font-size:15.5px;line-height:1.22;row-gap:2px;grid-template-columns:96px 1fr}
+.dlg.cx .who{font-size:11.5px;padding-top:2px}
+.dlg.cx .ln{padding-bottom:3px}
+/* allergy checker */
+#dishes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.dc{border:2px solid #000;border-radius:12px;padding:7px 10px;cursor:pointer;background:#fff;font-size:15px;line-height:1.25}
+.dc b{font-size:16.5px;display:block}
+.dc.on{background:var(--sun)}
+.tagx{display:inline-block;font-size:11.5px;border-radius:8px;padding:1px 6px;margin:3px 3px 0 0;border:1px solid #999}
+#guests{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gc{border:2.5px solid #000;border-radius:12px;padding:8px 10px;min-height:92px;font-size:14.5px;line-height:1.3}
+.gc b{font-family:'GSF Semi';font-weight:400;font-size:12.5px;letter-spacing:.12em;display:block;margin-bottom:4px}
+.gc.ok{background:#DFF6EA}.gc.bad{background:#FFE1DD}
+
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+const S=[];
+const slide=(k,h)=>S.push({k,h});
+slide("TOPIC 09 \u00b7 DINNER FOR THE GROUP|1253205 \u00b7 ENGLISH CONVERSATION IN SERVICE",`
+ <div class="grow" style="flex-direction:row;align-items:center;gap:30px"><div style="flex:1">
+ <h1>Group Meals and Local Food</h1><p class="sub">Booking a group meal, checking food needs and allergies, and explaining Thai dishes</p>
+ <p class="note" style="margin-top:34px">Student Book pages 1&ndash;14 &nbsp;·&nbsp; Audio T09-A01 &ndash; T09-A08</p></div><img class="fig" src="Illustrations/opener.png" style="width:470px;"></div>`);
+slide("T09 \u00b7 LEARNING OUTCOMES|PAGE 1",`<h2>By the end of this unit, you can&hellip;</h2><div class="grow"><ol style="font-size:22px;line-height:1.75;padding-left:34px"><li>name tastes and ways of cooking</li><li>book a table and a set menu for a group</li><li>ask about and explain food needs and allergies</li><li>describe a Thai dish in three sentences</li><li>warn a guest about a dish and ask the restaurant for a change</li><li>check a group bill with a service charge</li></ol></div>`);
+slide("T09 \u00b7 KEY IDEA|PAGE 1",`<h2>Check every dish for every guest.</h2><div class="grow" style="flex-direction:row;align-items:center;gap:30px">
+ <div style="flex:1"><p class="lead">An allergy is a safety problem, not a taste problem.</p><div class="tip" style="border-color:#000"><span class="lb">FROM TOPIC 8 TO TOPIC 9</span><p>In Topic 8 you booked rooms for the Mehta group and passed on their requests. In Topic 9 you book their dinner, with the same habit: ask, note, read back, check.</p></div>
+ <p class="lead" style="margin-top:16px">Today: <b>Alice</b> from UTK Travel, <b>Ann</b> at Baan Rim Nam restaurant, and <b>Mrs Shivani Mehta</b> with her group of twelve.</p></div><img class="fig" src="Illustrations/needs.png" style="width:440px;"></div>`);
+slide("T09 \u00b7 9.1 TASTES|PAGE 2",`<h2>9.1&nbsp; Tastes</h2><div class="grow"><img class="fig" src="Illustrations/tastes.png" style="width:620px;margin:0 auto 12px"><table class="tight"><tr><th>Taste</th><th>What it is like</th></tr><tr><td><b>spicy</b></td><td>hot, with chilli</td></tr><tr><td><b>sour</b></td><td>like lime or lemon</td></tr><tr><td><b>sweet</b></td><td>like sugar or mango</td></tr><tr><td><b>salty</b></td><td>like fish sauce or soy sauce</td></tr><tr><td><b>mild</b></td><td>not spicy</td></tr></table><div class="au"><span class="code">&#9679; T09-A01</span><audio controls preload="none" src="Audio/T09-A01.mp3"></audio></div></div>`);
+slide("T09 \u00b7 9.1 COOKING|PAGE 2",`<h2>9.1&nbsp; Ways of cooking</h2><div class="grow"><img class="fig" src="Illustrations/cooking.png" style="width:620px;margin:0 auto 10px"><table class="tight"><tr><th>Word</th><th>What it means</th></tr><tr><td><b>grilled</b></td><td>cooked over a fire</td></tr><tr><td><b>fried</b></td><td>cooked in hot oil</td></tr><tr><td><b>steamed</b></td><td>cooked over hot water</td></tr><tr><td><b>a curry</b></td><td>meat or vegetables in a sauce</td></tr><tr><td><b>a soup</b></td><td>a hot dish you eat with a spoon</td></tr><tr><td><b>a salad</b></td><td>a cold dish with fresh vegetables</td></tr></table><div class="au"><span class="code">&#9679; T09-A01</span><audio controls preload="none" src="Audio/T09-A01.mp3"></audio></div></div>`);
+slide("T09 \u00b7 9.1B \u00b7 9.1C|PAGE 2",`<h2>9.1B&nbsp; How does it taste? &nbsp;·&nbsp; 9.1C&nbsp; Complete</h2><div class="grow"><div class="cols"><div class="col"><table class="qa"><tr><td class="n">1</td><td>Tom yum goong</td><td style="width:44%"><span class="rv ans">spicy and sour</span></td></tr><tr><td class="n">2</td><td>Mango sticky rice</td><td style="width:44%"><span class="rv ans">sweet</span></td></tr><tr><td class="n">3</td><td>Fried rice with egg</td><td style="width:44%"><span class="rv ans">mild</span></td></tr><tr><td class="n">4</td><td>Som tam (papaya salad)</td><td style="width:44%"><span class="rv ans">spicy, sour and salty</span></td></tr></table></div><div class="col"><table class="qa"><tr><td class="n">1</td><td>Gai yang is chicken ___ over a fire.</td><td style="width:28%"><span class="rv ans">grilled</span></td></tr><tr><td class="n">2</td><td>Spring rolls are ___ in hot oil.</td><td style="width:28%"><span class="rv ans">fried</span></td></tr><tr><td class="n">3</td><td>This fish is ___ with lime and garlic.</td><td style="width:28%"><span class="rv ans">steamed</span></td></tr><tr><td class="n">4</td><td>Massaman is a ___ with potatoes and peanuts.</td><td style="width:28%"><span class="rv ans">curry</span></td></tr></table></div></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T09 \u00b7 9.2 BOOKING A GROUP MEAL|PAGE 3",`<h2>9.2&nbsp; Model Dialogue 1 &mdash; booking dinner<button class="vbtn" onclick="playVid(&#39;Video/T09_D1_Booking_Dinner.mp4&#39;)">&#9654; Video</button></h2><div class="grow"><div class="dlg cx"><div class="who h">ANN</div><div class="ln">Good afternoon, Baan Rim Nam restaurant. This is Ann speaking.</div><div class="who">ALICE</div><div class="ln">Good afternoon. This is Alice from UTK Travel. I&rsquo;d like to book a table for a group, please.</div><div class="who h">ANN</div><div class="ln">Of course. For how many people, and when?</div><div class="who">ALICE</div><div class="ln">Twelve people, on the third of February, at seven o&rsquo;clock in the evening.</div><div class="who h">ANN</div><div class="ln">Let me check. Yes, we have a table by the river. Would you like the set menu?</div><div class="who">ALICE</div><div class="ln">What&rsquo;s in the set menu?</div><div class="who h">ANN</div><div class="ln">Six dishes to share, with rice and fruit. It&rsquo;s six hundred and fifty baht per person. Drinks are not included.</div><div class="who">ALICE</div><div class="ln">The set menu, please. Five people are vegetarian. Can you make vegetarian dishes?</div><div class="who h">ANN</div><div class="ln">Yes, no problem. Does anyone have a food allergy?</div><div class="who">ALICE</div><div class="ln">Yes. One person is allergic to peanuts, and one person is allergic to shellfish.</div><div class="who h">ANN</div><div class="ln">Thank you. I&rsquo;ll tell the chef. Anything else?</div><div class="who">ALICE</div><div class="ln">Two people don&rsquo;t eat spicy food.</div><div class="who h">ANN</div><div class="ln">We can make some dishes mild for them.</div><div class="who">ALICE</div><div class="ln">Let me check. A table for twelve on the third of February at seven p.m., the set menu. Five vegetarians, one peanut allergy, one shellfish allergy, and two people who don&rsquo;t eat spicy food. Is that right?</div><div class="who h">ANN</div><div class="ln">Yes, that&rsquo;s right. See you on the third.</div></div><div class="au"><span class="code">&#9679; T09-A02</span><audio controls preload="none" src="Audio/T09-A02.mp3"></audio><button data-t="6.1">Part 1 &#9656;</button><button data-t="93.9">Part 2 &#9656;</button></div></div>`);
+slide("T09 \u00b7 9.2C \u00b7 THE BOOKING CALL|PAGE 3",`<h2>9.2C&nbsp; Answer &nbsp;·&nbsp; the order of the call</h2><div class="grow"><div class="cols"><div class="col"><table class="qa"><tr><td class="n">1</td><td>When is the dinner?</td><td style="width:50%"><span class="rv ans">on 3 February at 7 p.m.</span></td></tr><tr><td class="n">2</td><td>What is in the set menu?</td><td style="width:50%"><span class="rv ans">six dishes to share, with rice and fruit</span></td></tr><tr><td class="n">3</td><td>How much is it?</td><td style="width:50%"><span class="rv ans">650 baht per person (drinks not included)</span></td></tr><tr><td class="n">4</td><td>What allergies does the group have?</td><td style="width:50%"><span class="rv ans">one peanut allergy and one shellfish allergy</span></td></tr><tr><td class="n">5</td><td>What can the restaurant do for the Shahs?</td><td style="width:50%"><span class="rv ans">make some dishes mild</span></td></tr></table></div><div class="col"><table class="tight"><tr><th>When you book</th><th>Say</th></tr><tr><td><b>Say who you are</b></td><td>This is Alice from UTK Travel.</td></tr><tr><td><b>Say what you want</b></td><td>I&rsquo;d like to book a table for a group, please.</td></tr><tr><td><b>Give the details</b></td><td>Twelve people, on the third of February, at seven o&rsquo;clock.</td></tr><tr><td><b>Give the food needs</b></td><td>Five people are vegetarian. One person is allergic to peanuts.</td></tr><tr><td><b>Check</b></td><td>Let me check. &hellip; Is that right?</td></tr></table></div></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T09 \u00b7 9.3 FOOD NEEDS|PAGE 4",`<h2>9.3&nbsp; Food needs and allergies</h2><div class="grow"><img class="fig" src="Illustrations/needs.png" style="width:420px;margin:0 auto 8px"><div class="cols"><div class="col"><table class="tight"><tr><th>Say</th><th>It means</th></tr><tr><td><b>He&rsquo;s vegetarian.</b></td><td>He doesn&rsquo;t eat meat or fish.</td></tr><tr><td><b>She&rsquo;s allergic to peanuts.</b></td><td>Peanuts make her very ill.</td></tr><tr><td><b>He&rsquo;s allergic to shellfish.</b></td><td>He can&rsquo;t eat prawns, crab or shrimp.</td></tr><tr><td><b>They don&rsquo;t eat spicy food.</b></td><td>Not too spicy, please.</td></tr></table></div><div class="col"><table class="tight"><tr><th>Ask about a dish</th></tr><tr><td>Does it contain peanuts?</td></tr><tr><td>Is there any shellfish in it?</td></tr><tr><td>Is it spicy?</td></tr><tr><td>Is it vegetarian?</td></tr><tr><td>Can you make it without peanuts?</td></tr></table></div></div><div class="au"><span class="code">&#9679; T09-A03</span><audio controls preload="none" src="Audio/T09-A03.mp3"></audio><button data-t="6.5">Part 1 &#9656;</button><button data-t="54.5">Part 2 &#9656;</button></div></div>`);
+slide("T09 \u00b7 ALLERGY CHECKER|PAGE 4",`<h2>Try it: is this dish safe for the group?</h2><div class="grow">
+ <div id="dishes"></div><div id="guests"></div></div>`);
+slide("T09 \u00b7 9.3B \u00b7 9.3C|PAGE 4",`<h2>9.3B&nbsp; Yes or no? &nbsp;·&nbsp; 9.3C&nbsp; Who cannot eat it?</h2><div class="grow"><table class="tight"><tr><th>Dish</th><th>Peanuts</th><th>Shellfish</th><th>Spicy</th><th>Vegetarian</th></tr><tr><td><b>Pad Thai with tofu</b></td><td><span class="rv ans">yes</span></td><td><span class="rv ans">no</span></td><td><span class="rv ans">no</span></td><td><span class="rv ans">yes</span></td></tr><tr><td><b>Som tam</b></td><td><span class="rv ans">yes</span></td><td><span class="rv ans">yes</span></td><td><span class="rv ans">yes</span></td><td><span class="rv ans">no</span></td></tr><tr><td><b>Green curry with tofu</b></td><td><span class="rv ans">no</span></td><td><span class="rv ans">no</span></td><td><span class="rv ans">yes</span></td><td><span class="rv ans">yes</span></td></tr><tr><td><b>Gai yang</b></td><td><span class="rv ans">no</span></td><td><span class="rv ans">no</span></td><td><span class="rv ans">no</span></td><td><span class="rv ans">no</span></td></tr></table><p class="qh"><br>9.3C</p><table class="qa"><tr><td class="n">1</td><td>Mr Nair (peanuts)</td><td style="width:50%"><span class="rv ans">massaman curry, pad Thai or som tam</span></td></tr><tr><td class="n">2</td><td>Mrs Iyer (shellfish, vegetarian)</td><td style="width:50%"><span class="rv ans">tom yum goong or som tam</span></td></tr><tr><td class="n">3</td><td>Mr and Mrs Shah (not spicy)</td><td style="width:50%"><span class="rv ans">tom yum goong, som tam or green curry</span></td></tr></table></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T09 \u00b7 9.4 DESCRIBING A DISH|PAGE 5",`<h2>9.4&nbsp; Describe a dish in three sentences</h2><div class="grow"><table class="tight"><tr><th>Say</th><th>Example: massaman curry</th></tr><tr><td><b>What it is</b></td><td>It&rsquo;s a curry. / It&rsquo;s a soup. / It&rsquo;s fried noodles.</td></tr><tr><td><b>What is in it</b></td><td>It&rsquo;s made with chicken, potatoes and peanuts.</td></tr><tr><td><b>How it tastes</b></td><td>It tastes mild and a little sweet.</td></tr><tr><td><b>A tip</b></td><td>It&rsquo;s good with rice. / Be careful, it&rsquo;s very spicy.</td></tr></table><div class="au"><span class="code">&#9679; T09-A04</span><audio controls preload="none" src="Audio/T09-A04.mp3"></audio><button data-t="6.0">Part 1 &#9656;</button><button data-t="32.5">Part 2 &#9656;</button></div></div>`);
+slide("T09 \u00b7 9.4B \u00b7 9.4C|PAGE 5",`<h2>9.4B&nbsp; Which dish? &nbsp;·&nbsp; 9.4C</h2><div class="grow"><table class="qa"><tr><td class="n">1</td><td>It&rsquo;s a soup. It&rsquo;s made with prawns, lemongrass and lime. It tastes spicy and sour.</td><td style="width:28%"><span class="rv ans">Tom yum goong</span></td></tr><tr><td class="n">2</td><td>It&rsquo;s a dessert. It&rsquo;s made with mango, sticky rice and coconut milk. It tastes sweet.</td><td style="width:28%"><span class="rv ans">Mango sticky rice</span></td></tr><tr><td class="n">3</td><td>It&rsquo;s steamed fish. It&rsquo;s made with lime, garlic and a little chilli. It tastes sour.</td><td style="width:28%"><span class="rv ans">Steamed fish with lime</span></td></tr></table><p class="qh"><br>9.4C &nbsp; GAI YANG: GRILLED CHICKEN · GARLIC, PEPPER · SALTY, MILD · GOOD WITH STICKY RICE</p><p style="font-size:19px"><span class="rv ans">It&rsquo;s grilled chicken. It&rsquo;s made with chicken, garlic and pepper. It tastes salty and mild. It&rsquo;s good with sticky rice.</span></p><div class="au"><span class="code">&#9679; T09-A04</span><audio controls preload="none" src="Audio/T09-A04.mp3"></audio><button data-t="6.0">Part 1 &#9656;</button><button data-t="32.5">Part 2 &#9656;</button></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T09 \u00b7 9.5 THE MENU|PAGE 6",`<h2>9.5&nbsp; Baan Rim Nam &mdash; the menu</h2><div class="grow"><table class="tight"><tr><th>Dish</th><th>What it is</th><th>Made with</th><th>Taste</th></tr><tr><td><b>Tom yum goong</b></td><td>a soup</td><td>prawns, lemongrass, lime and chilli</td><td>spicy and sour</td></tr><tr><td><b>Massaman curry</b></td><td>a curry</td><td>chicken, potatoes and peanuts</td><td>mild and a little sweet</td></tr><tr><td><b>Pad Thai with tofu</b></td><td>fried noodles</td><td>rice noodles, tofu, egg and peanuts</td><td>sweet and a little sour</td></tr><tr><td><b>Som tam</b></td><td>a salad</td><td>green papaya, chilli, lime, peanuts and dried shrimp</td><td>spicy, sour and salty</td></tr><tr><td><b>Gai yang</b></td><td>grilled chicken</td><td>chicken, garlic and pepper</td><td>salty and mild</td></tr><tr><td><b>Steamed fish with lime</b></td><td>steamed fish</td><td>fish, lime, garlic and chilli</td><td>sour and a little spicy</td></tr><tr><td><b>Green curry with tofu</b></td><td>a curry</td><td>tofu, vegetables, green chilli and coconut milk</td><td>spicy and a little sweet</td></tr><tr><td><b>Mixed vegetables</b></td><td>fried vegetables</td><td>vegetables, garlic and soy sauce</td><td>mild and salty</td></tr><tr><td><b>Mango sticky rice</b></td><td>a dessert</td><td>mango, sticky rice and coconut milk</td><td>sweet</td></tr></table></div>`);
+slide("T09 \u00b7 9.5 THE SET MENU|PAGE 6",`<h2>9.5&nbsp; The group set menu</h2><div class="grow"><div class="cols"><div class="col"><ol class="steps"><li>Tom yum goong</li><li>Massaman curry</li><li>Pad Thai with tofu</li><li>Green curry with tofu</li><li>Mixed vegetables</li><li>Gai yang</li></ol></div><div class="col"><table class="tight"><tr><th></th><th></th></tr><tr><td><b>Price</b></td><td>650 baht per person</td></tr><tr><td><b>Included</b></td><td>six dishes to share, rice, fruit</td></tr><tr><td><b>Not included</b></td><td>drinks</td></tr><tr><td><b>Service charge</b></td><td>10%</td></tr><tr><td><b>Dessert</b></td><td>mango sticky rice, 120 baht</td></tr></table></div></div><div class="au"><span class="code">&#9679; T09-A05</span><audio controls preload="none" src="Audio/T09-A05.mp3"></audio><button data-t="5.7">Part 1 &#9656;</button><button data-t="32.6">Part 2 &#9656;</button></div></div>`);
+slide("T09 \u00b7 9.5B \u00b7 9.5C|PAGE 6",`<h2>9.5B&nbsp; Answers &nbsp;·&nbsp; 9.5C&nbsp; What can they eat?</h2><div class="grow"><div class="cols"><div class="col"><table class="qa"><tr><td class="n">1</td><td>How many dishes are there?</td><td style="width:46%"><span class="rv ans">six, with rice and fruit</span></td></tr><tr><td class="n">2</td><td>Are drinks included?</td><td style="width:46%"><span class="rv ans">no, they are extra</span></td></tr><tr><td class="n">3</td><td>How much is mango sticky rice?</td><td style="width:46%"><span class="rv ans">120 baht</span></td></tr></table></div><div class="col"><table class="qa"><tr><td class="n">1</td><td>The vegetarians</td><td style="width:56%"><span class="rv ans">pad Thai, green curry, mixed vegetables</span></td></tr><tr><td class="n">2</td><td>Mr Nair (peanuts)</td><td style="width:56%"><span class="rv ans">everything except massaman curry and pad Thai</span></td></tr><tr><td class="n">3</td><td>Mr and Mrs Shah (not spicy)</td><td style="width:56%"><span class="rv ans">massaman, pad Thai, mixed vegetables, gai yang</span></td></tr></table></div></div><div class="au"><span class="code">&#9679; T09-A05</span><audio controls preload="none" src="Audio/T09-A05.mp3"></audio><button data-t="5.7">Part 1 &#9656;</button><button data-t="32.6">Part 2 &#9656;</button></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T09 \u00b7 PRACTICE A|PAGE 7",`<h2>Practice A &mdash; 9A&nbsp; Taste &nbsp;·&nbsp; 9B&nbsp; One word</h2><div class="grow"><div class="cols"><div class="col"><table class="qa"><tr><td class="n">1</td><td>Lime and lemon taste &hellip;</td><td style="width:26%"><span class="rv ans">sour</span></td></tr><tr><td class="n">2</td><td>Chilli makes food &hellip;</td><td style="width:26%"><span class="rv ans">spicy</span></td></tr><tr><td class="n">3</td><td>Mango is &hellip;</td><td style="width:26%"><span class="rv ans">sweet</span></td></tr><tr><td class="n">4</td><td>Not spicy at all is &hellip;</td><td style="width:26%"><span class="rv ans">mild</span></td></tr></table></div><div class="col"><table class="qa"><tr><td class="n">1</td><td>I&rsquo;d like to book a ___ for twelve, please.</td><td style="width:24%"><span class="rv ans">table</span></td></tr><tr><td class="n">2</td><td>One person is allergic ___ peanuts.</td><td style="width:24%"><span class="rv ans">to</span></td></tr><tr><td class="n">3</td><td>Does it ___ shellfish?</td><td style="width:24%"><span class="rv ans">contain</span></td></tr><tr><td class="n">4</td><td>It&rsquo;s made ___ chicken and potatoes.</td><td style="width:24%"><span class="rv ans">with</span></td></tr><tr><td class="n">5</td><td>Drinks are not ___.</td><td style="width:24%"><span class="rv ans">included</span></td></tr></table></div></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T09 \u00b7 PRACTICE A \u00b7 9C|PAGE 7",`<h2>Practice A &mdash; 9C&nbsp; Correct it</h2><div class="grow"><table class="qa"><tr><td class="n">1</td><td>I am allergy to peanuts.</td><td style="width:50%"><span class="rv ans">I&rsquo;m allergic to peanuts.</span></td></tr><tr><td class="n">2</td><td>It make with chicken.</td><td style="width:50%"><span class="rv ans">It&rsquo;s made with chicken.</span></td></tr><tr><td class="n">3</td><td>Is it contain peanuts?</td><td style="width:50%"><span class="rv ans">Does it contain peanuts?</span></td></tr><tr><td class="n">4</td><td>It taste sweet.</td><td style="width:50%"><span class="rv ans">It tastes sweet.</span></td></tr></table></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T09 \u00b7 9.6 AT THE TABLE|PAGE 8",`<h2>9.6&nbsp; Model Dialogue 2 &mdash; at the table<button class="vbtn" onclick="playVid(&#39;Video/T09_D2_At_the_Table.mp4&#39;)">&#9654; Video</button></h2><div class="grow"><div class="dlg cx"><div class="who">ALICE</div><div class="ln">Here&rsquo;s the first dish. This is tom yum goong. It&rsquo;s a spicy and sour soup.</div><div class="who k">SHIVANI</div><div class="ln">It smells wonderful. What&rsquo;s in it?</div><div class="who">ALICE</div><div class="ln">It&rsquo;s made with prawns, lemongrass and lime. Kavita can&rsquo;t have it, because she&rsquo;s allergic to shellfish.</div><div class="who k">SHIVANI</div><div class="ln">I&rsquo;ll tell her. And this one?</div><div class="who">ALICE</div><div class="ln">That&rsquo;s massaman curry. It&rsquo;s mild and a little sweet. But please be careful. It contains peanuts, so Vikram shouldn&rsquo;t eat it.</div><div class="who k">SHIVANI</div><div class="ln">Thank you for checking. What can the vegetarians eat?</div><div class="who">ALICE</div><div class="ln">The pad Thai, the green curry and the mixed vegetables are all vegetarian. The green curry is quite spicy, though.</div><div class="who k">SHIVANI</div><div class="ln">Raj and Priya don&rsquo;t like spicy food.</div><div class="who">ALICE</div><div class="ln">No problem. I&rsquo;ll ask for a mild one.</div><div class="who">ALICE</div><div class="ln">Excuse me, Ann. Could we have one more green curry, not spicy, please?</div><div class="who h">ANN</div><div class="ln">Of course. One mild green curry. It&rsquo;ll be ready in ten minutes.</div><div class="who k">SHIVANI</div><div class="ln">And what&rsquo;s for dessert?</div><div class="who">ALICE</div><div class="ln">Fruit, and I ordered mango sticky rice. It&rsquo;s sweet, and everyone can eat it.</div></div><div class="au"><span class="code">&#9679; T09-A06</span><audio controls preload="none" src="Audio/T09-A06.mp3"></audio></div></div>`);
+slide("T09 \u00b7 9.6B \u00b7 9.6C|PAGE 8",`<h2>9.6B&nbsp; Who cannot eat it? &nbsp;·&nbsp; 9.6C</h2><div class="grow"><div class="cols"><div class="col"><table class="qa"><tr><td class="n">1</td><td>Tom yum goong</td><td style="width:56%"><span class="rv ans">Kavita (shellfish) and the vegetarians</span></td></tr><tr><td class="n">2</td><td>Massaman curry</td><td style="width:56%"><span class="rv ans">Vikram (peanuts) and the vegetarians</span></td></tr><tr><td class="n">3</td><td>Green curry</td><td style="width:56%"><span class="rv ans">Raj and Priya (it is spicy), so Alice asks for a mild one</span></td></tr></table></div><div class="col"><table class="qa"><tr><td class="n">1</td><td>What does Alice ask Ann for?</td><td style="width:50%"><span class="rv ans">one more green curry, not spicy</span></td></tr><tr><td class="n">2</td><td>How long will it take?</td><td style="width:50%"><span class="rv ans">ten minutes</span></td></tr><tr><td class="n">3</td><td>Why can everyone eat the dessert?</td><td style="width:50%"><span class="rv ans">It is sweet. It has no meat, peanuts or shellfish.</span></td></tr></table></div></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T09 \u00b7 9.7 ASKING FOR A CHANGE|PAGE 9",`<h2>9.7&nbsp; Asking the restaurant for a change</h2><div class="grow"><table class="tight"><tr><th>Ask</th><th>Example</th></tr><tr><td><b>Could we have &hellip; without &hellip;?</b></td><td>Could we have the pad Thai without peanuts?</td></tr><tr><td><b>Could you make it &hellip;?</b></td><td>Could you make it mild, please?</td></tr><tr><td><b>Could we have some more &hellip;?</b></td><td>Could we have some more rice, please?</td></tr><tr><td><b>Excuse me, does this contain &hellip;?</b></td><td>Excuse me, does this contain shellfish?</td></tr></table><div class="tip" style="border-color:#000"><span class="lb">WARN, THEN ASK</span><p>Please be careful. It contains peanuts. &rarr; Could we have one without peanuts?</p></div><div class="au"><span class="code">&#9679; T09-A07</span><audio controls preload="none" src="Audio/T09-A07.mp3"></audio><button data-t="6.2">Part 1 &#9656;</button><button data-t="33.6">Part 2 &#9656;</button></div></div>`);
+slide("T09 \u00b7 9.7B \u00b7 9.7C|PAGE 9",`<h2>9.7B&nbsp; What does Ann say? &nbsp;·&nbsp; 9.7C</h2><div class="grow"><table class="qa"><tr><td class="n">1</td><td>Pad Thai without peanuts</td><td style="width:40%"><span class="rv ans">yes, a new one</span></td></tr><tr><td class="n">2</td><td>Shrimp in the fried rice?</td><td style="width:40%"><span class="rv ans">no, egg and vegetables</span></td></tr><tr><td class="n">3</td><td>More rice</td><td style="width:40%"><span class="rv ans">yes, two more bowls</span></td></tr></table><p class="qh"><br>9.7C &nbsp; A GUEST IS ALLERGIC TO PEANUTS. THE SOM TAM HAS PEANUTS. ASK THE RESTAURANT.</p><p style="font-size:19px"><span class="rv ans">Excuse me, could we have the som tam without peanuts, please?</span></p><div class="au"><span class="code">&#9679; T09-A07</span><audio controls preload="none" src="Audio/T09-A07.mp3"></audio><button data-t="6.2">Part 1 &#9656;</button><button data-t="33.6">Part 2 &#9656;</button></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T09 \u00b7 9.8 THE BILL|PAGE 10",`<h2>9.8&nbsp; The bill</h2><div class="grow" style="flex-direction:row;gap:26px;align-items:center"><div style="flex:1"><table class="tight"><tr><th>Do</th><th>Say</th></tr><tr><td><b>Ask for the bill</b></td><td>Could we have the bill, please?</td></tr><tr><td><b>Check it</b></td><td>Is the service charge included?</td></tr><tr><td><b>Pay</b></td><td>Can I pay by card?</td></tr><tr><td><b>A receipt</b></td><td>Could I have a receipt for UTK Travel, please?</td></tr></table><div class="tip" style="border-color:#000"><span class="lb">BIG NUMBERS</span><p>ten thousand &middot; eight hundred &middot; and thirty-five = 10,835</p></div><div class="au"><span class="code">&#9679; T09-A08</span><audio controls preload="none" src="Audio/T09-A08.mp3"></audio><button data-t="5.3">Part 1 &#9656;</button><button data-t="31.2">Part 2 &#9656;</button></div></div></div>`);
+slide("T09 \u00b7 9.8B \u00b7 9.8C|PAGE 10",`<h2>9.8B&nbsp; Complete the bill &nbsp;·&nbsp; 9.8C</h2><div class="grow"><div class="cols"><div class="col"><table class="tight"><tr><th>Baan Rim Nam</th><th>Baht</th></tr><tr><td>Set menu, 12 × 650</td><td><span class="rv ans">7,800</span></td></tr><tr><td>Mango sticky rice, 5 × 120</td><td><span class="rv ans">600</span></td></tr><tr><td>Drinks</td><td><span class="rv ans">1,450</span></td></tr><tr><td>Subtotal</td><td><span class="rv ans">9,850</span></td></tr><tr><td>Service charge 10%</td><td><span class="rv ans">985</span></td></tr><tr><td>Total</td><td><span class="rv ans">10,835</span></td></tr></table></div><div class="col"><p class="qh">9.8C &nbsp; READ THE TOTAL BACK</p><p style="font-size:19px"><span class="rv ans">So the total is ten thousand eight hundred and thirty-five baht, with the service charge. Is that right?</span></p></div></div><div class="au"><span class="code">&#9679; T09-A08</span><audio controls preload="none" src="Audio/T09-A08.mp3"></audio><button data-t="5.3">Part 1 &#9656;</button><button data-t="31.2">Part 2 &#9656;</button></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T09 \u00b7 PRACTICE B|PAGE 11",`<h2>Practice B &mdash; 9D&nbsp; Requests &nbsp;·&nbsp; 9F&nbsp; Order</h2><div class="grow"><div class="cols"><div class="col"><table class="qa"><tr><td class="n">1</td><td>___ the som tam without peanuts?</td><td style="width:36%"><span class="rv ans">Could we have</span></td></tr><tr><td class="n">2</td><td>___ it mild, please?</td><td style="width:36%"><span class="rv ans">Could you make</span></td></tr><tr><td class="n">3</td><td>___ this contain shellfish?</td><td style="width:36%"><span class="rv ans">Does</span></td></tr><tr><td class="n">4</td><td>___ some more rice, please?</td><td style="width:36%"><span class="rv ans">Could we have</span></td></tr></table></div><div class="col"><table class="qa"><tr><td class="n">1</td><td>&ldquo;Does anyone have a food allergy?&rdquo;</td><td style="width:12%"><span class="rv ans">3</span></td></tr><tr><td class="n">2</td><td>&ldquo;I&rsquo;d like to book a table for a group, please.&rdquo;</td><td style="width:12%"><span class="rv ans">1</span></td></tr><tr><td class="n">3</td><td>&ldquo;Let me check. A table for twelve &hellip; Is that right?&rdquo;</td><td style="width:12%"><span class="rv ans">5</span></td></tr><tr><td class="n">4</td><td>&ldquo;For how many people, and when?&rdquo;</td><td style="width:12%"><span class="rv ans">2</span></td></tr><tr><td class="n">5</td><td>&ldquo;Two people don&rsquo;t eat spicy food.&rdquo;</td><td style="width:12%"><span class="rv ans">4</span></td></tr></table></div></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T09 \u00b7 PRACTICE B \u00b7 9E|PAGE 11",`<h2>Practice B &mdash; 9E&nbsp; Describe the dish</h2><div class="grow"><p class="lead">Pad Thai with tofu: fried noodles · rice noodles, tofu, egg, peanuts · sweet, a little sour · vegetarian</p><p style="font-size:21px;line-height:1.5;margin-top:14px"><span class="rv ans">It&rsquo;s fried noodles. It&rsquo;s made with rice noodles, tofu, egg and peanuts. It tastes sweet and a little sour. It&rsquo;s vegetarian, but it contains peanuts.</span></p></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T09 \u00b7 ROLE PLAY|PAGE 12",`<h2>Role Play &mdash; book dinner for a group</h2><div class="grow">
+ <div class="clk" data-s="300" style="font-size:72px;margin:0 0 8px">05:00</div>
+ <div class="trow" style="margin-bottom:16px"><button class="btn sm ghost" onclick="setClock(240)">4 min</button>
+ <button class="btn sm ghost" onclick="setClock(300)">5 min</button><button class="btn sm ghost" onclick="setClock(420)">7 min</button>
+ <button class="btn gob" onclick="startStop()">Start</button></div><div class="rcs"><div class="rc" style="background:#FFE1DD"><h3>STUDENT A · UTK TRAVEL</h3><ul><li>Phone the restaurant. Say who you are.</li><li>Book a table: number of people, date, time.</li><li>Give the food needs on your group card. Ask about one dish.</li><li>Read the booking back. Then describe one dish to Student B.</li></ul></div><div class="rc" style="background:#DDF1FF"><h3>STUDENT B · RESTAURANT</h3><ul><li>Answer: Baan Rim Nam restaurant.</li><li>Use the restaurant card. Offer the set menu.</li><li>Ask: Does anyone have a food allergy?</li><li>Answer the question about the dish. Check the read-back.</li></ul></div></div></div>`);
+slide("T09 \u00b7 GROUP CARDS AND RESTAURANT CARD|PAGE 12",`<h2>Group cards (Student A) &nbsp;·&nbsp; restaurant card (Student B)</h2><div class="grow"><div class="rcs"><div class="rc" style="background:#E3F9EE"><h3>GROUP 1</h3><ul><li><b>8 people</b> · 5 March, 6.30 p.m.</li><li>2 vegetarians · 1 peanut allergy</li><li>Ask: Does the massaman curry contain peanuts?</li></ul></div><div class="rc" style="background:#FFF0C7"><h3>GROUP 2</h3><ul><li><b>15 people</b> · 12 April, 7.00 p.m.</li><li>1 shellfish allergy · 3 people: not spicy</li><li>Ask: Is there any shellfish in the som tam?</li></ul></div><div class="rc" style="background:#FFE1DD"><h3>GROUP 3</h3><ul><li><b>6 people</b> · 20 May, 7.30 p.m.</li><li>all vegetarian · 1 egg allergy</li><li>Ask: Can you make the pad Thai without egg?</li></ul></div></div><table class="tight"><tr><th>Restaurant card</th><th></th></tr><tr><td><b>Tables</b></td><td>6.30, 7.00 or 7.30 p.m. · up to 20 people</td></tr><tr><td><b>Set menu</b></td><td>650 baht per person · six dishes, rice and fruit · drinks extra · 10% service</td></tr><tr><td><b>Changes</b></td><td>any dish mild · pad Thai without egg or peanuts · vegetarian green curry</td></tr><tr><td><b>Contains peanuts</b></td><td>massaman curry, pad Thai, som tam</td></tr><tr><td><b>Contains shellfish</b></td><td>tom yum goong, som tam</td></tr></table></div>`);
+slide("T09 \u00b7 REVIEW|PAGE 13",`<h2>Review &mdash; 9G and 9H</h2><div class="grow"><div class="cols"><div class="col"><p class="qh">9G &nbsp; MATCH</p><table class="qa"><tr><td class="n">1</td><td>Does it contain peanuts?</td><td style="width:50%"><span class="rv ans">c  Yes, there are peanuts on top.</span></td></tr><tr><td class="n">2</td><td>What&rsquo;s in it?</td><td style="width:50%"><span class="rv ans">d  Prawns, lemongrass and lime.</span></td></tr><tr><td class="n">3</td><td>How does it taste?</td><td style="width:50%"><span class="rv ans">a  Spicy and sour.</span></td></tr><tr><td class="n">4</td><td>Is it vegetarian?</td><td style="width:50%"><span class="rv ans">b  Yes, it&rsquo;s made with tofu.</span></td></tr></table></div><div class="col"><p class="qh">9H &nbsp; YOUR REPLY</p><table class="qa"><tr><td class="n">1</td><td>A guest asks: &ldquo;What is massaman curry?&rdquo;</td><td style="width:56%"><span class="rv ans">It&rsquo;s a curry. It&rsquo;s made with chicken, potatoes and peanuts. It tastes mild and a little sweet.</span></td></tr><tr><td class="n">2</td><td>A guest says: &ldquo;I&rsquo;m allergic to shellfish.&rdquo;</td><td style="width:56%"><span class="rv ans">Then please don&rsquo;t eat the tom yum goong or the som tam. I&rsquo;ll check the other dishes.</span></td></tr><tr><td class="n">3</td><td>The curry is too spicy for a guest.</td><td style="width:56%"><span class="rv ans">Excuse me, could you make it mild, please?</span></td></tr><tr><td class="n">4</td><td>You want the bill.</td><td style="width:56%"><span class="rv ans">Could we have the bill, please? Is the service charge included?</span></td></tr></table></div></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T09 \u00b7 WEEKLY EXIT EXAM|PAGE 14",`<h2>Weekly Exit Exam &middot; WE09 &mdash; one point per level</h2><div class="grow"><table class="tight"><tr><th>Level</th><th>Task</th><th>Say</th></tr><tr><td><b>1 Words</b></td><td>Say the taste of four foods.</td><td><span style="font-size:18px">&ldquo;Lime is sour. Mango is sweet. Chilli is spicy. Fish sauce is salty.&rdquo;</span></td></tr><tr><td><b>2 Describe</b></td><td>Describe one Thai dish from the menu in three sentences.</td><td><span style="font-size:18px">&ldquo;It&rsquo;s a &hellip; It&rsquo;s made with &hellip; It tastes &hellip;&rdquo;</span></td></tr><tr><td><b>3 Warn</b></td><td>The teacher gives a guest&rsquo;s allergy and a dish. Warn the guest.</td><td><span style="font-size:18px">&ldquo;Please be careful. It contains peanuts.&rdquo;</span></td></tr><tr><td><b>4 Exchange</b></td><td>Book a table with the teacher (the restaurant). Give the food needs and read the booking back.</td><td><span style="font-size:18px">&ldquo;Let me check. A table for &hellip; on &hellip; at &hellip; Two vegetarians &hellip; Is that right?&rdquo;</span></td></tr></table><p class="note" style="margin-top:14px">Your teacher plays the restaurant. One point per level. WE09 is one of ten Weekly Exit Exams, 4 points each, 40% of the course grade.</p></div>`);
+const INFO={
+"TOPIC 09 \u00b7 DINNER FOR THE GROUP":`<h4>Purpose</h4><p>Opening slide. Topic 9 is taught on 2 February 2027. It continues the Mehta group from Topic 8.</p><h4>What to do</h4><ol><li>Ask: what Thai food would you recommend to a group of visitors?</li></ol><h4>Time</h4><p>Plan about 225 minutes. Practice A and B can be homework.</p>`,
+"T09 \u00b7 LEARNING OUTCOMES":`<h4>Purpose</h4><p>The six things students will be able to do. They tick them again in 9I (page 13).</p><h4>What to do</h4><ol><li>Read them together.</li></ol>`,
+"T09 \u00b7 KEY IDEA":`<h4>Purpose</h4><p>An allergy is a safety problem. Students never guess. They ask the restaurant.</p><h4>What to do</h4><ol><li>Point to the four icons: vegetarian, peanut allergy, shellfish allergy, not spicy.</li></ol><h4>Time</h4><p>Opener about 8 minutes</p>`,
+"T09 \u00b7 9.1 TASTES":`<h4>Purpose</h4><p>9.1 (page 2): five tastes.</p><h4>What to do</h4><ol><li>Play T09-A01. Students repeat.</li><li>Ask for one Thai food for each taste.</li></ol><h4>Watch for</h4><p>It tastes sweet, not It taste sweet.</p>`,
+"T09 \u00b7 9.1 COOKING":`<h4>Purpose</h4><p>9.1 (page 2): ways of cooking and kinds of dish.</p><h4>What to do</h4><ol><li>Continue T09-A01.</li><li>Ask: is som tam a soup or a salad?</li></ol>`,
+"T09 \u00b7 9.1B \u00b7 9.1C":`<h4>Purpose</h4><p>Answers to 9.1B and 9.1C. Click or press A.</p>`,
+"T09 \u00b7 9.2 BOOKING A GROUP MEAL":`<h4>Purpose</h4><p>Model Dialogue 1 (page 3): Alice phones Ann.</p><h4>What to do</h4><ol><li>Press <b>&#9654; Video</b> or play T09-A02 Part 1.</li><li>Part 2: students repeat Alice&rsquo;s lines.</li><li>Pairs read and swap.</li></ol><h4>Watch for</h4><p>Alice gives every food need before the end of the call, then reads them back.</p>`,
+"T09 \u00b7 9.2C \u00b7 THE BOOKING CALL":`<h4>Purpose</h4><p>9.2C answers and the order of the call.</p><h4>What to do</h4><ol><li>Drill: who, what, details, food needs, check.</li></ol>`,
+"T09 \u00b7 9.3 FOOD NEEDS":`<h4>Purpose</h4><p>9.3 (page 4): food needs and questions about a dish.</p><h4>What to do</h4><ol><li>Play T09-A03 Part 1. Students repeat.</li></ol><h4>Watch for</h4><p>allergic to peanuts, not allergy to. Does it contain …?, not Is it contain …?</p>`,
+"T09 \u00b7 ALLERGY CHECKER":`<h4>Purpose</h4><p>Tool. Click a dish. The four guest cards turn green (safe) or red (not safe), with the reason.</p><h4>What to do</h4><ol><li>Students say the warning before you click: Please be careful. It contains peanuts.</li><li>Click more dishes to build a safe menu.</li></ol><h4>Time</h4><p>Use after 9.3B, and again before the role play.</p>`,
+"T09 \u00b7 9.3B \u00b7 9.3C":`<h4>Purpose</h4><p>Check 9.3B (T09-A03 Part 2) and 9.3C.</p><h4>Watch for</h4><p>Never guess about an allergy. If you are not sure, ask the restaurant.</p>`,
+"T09 \u00b7 9.4 DESCRIBING A DISH":`<h4>Purpose</h4><p>9.4 (page 5): the three-sentence frame.</p><h4>What to do</h4><ol><li>Play T09-A04 Part 1.</li><li>Pairs describe a dish from the menu slide.</li></ol>`,
+"T09 \u00b7 9.4B \u00b7 9.4C":`<h4>Purpose</h4><p>Check 9.4B (T09-A04 Part 2) and 9.4C.</p>`,
+"T09 \u00b7 9.5 THE MENU":`<h4>Purpose</h4><p>9.5 (page 6): the restaurant menu. Students use it for 9.3C, 9.4B and the role play.</p>`,
+"T09 \u00b7 9.5 THE SET MENU":`<h4>Purpose</h4><p>9.5 (page 6): the group set menu.</p><h4>What to do</h4><ol><li>Play T09-A05 Part 1.</li></ol><h4>Watch for</h4><p>per person, included, not included, service charge.</p>`,
+"T09 \u00b7 9.5B \u00b7 9.5C":`<h4>Purpose</h4><p>Check 9.5B (T09-A05 Part 2) and 9.5C.</p>`,
+"T09 \u00b7 PRACTICE A":`<h4>Purpose</h4><p>Check 9A and 9B (page 7). Practice A can be homework.</p>`,
+"T09 \u00b7 PRACTICE A \u00b7 9C":`<h4>Purpose</h4><p>Check 9C (page 7). Students say why each line is wrong.</p>`,
+"T09 \u00b7 9.6 AT THE TABLE":`<h4>Purpose</h4><p>Model Dialogue 2 (page 8).</p><h4>What to do</h4><ol><li>Press <b>&#9654; Video</b> or play T09-A06.</li><li>Groups of three read and swap.</li></ol><h4>Watch for</h4><p>Alice warns about each allergy by name before the guest eats.</p>`,
+"T09 \u00b7 9.6B \u00b7 9.6C":`<h4>Purpose</h4><p>Check 9.6B and 9.6C.</p>`,
+"T09 \u00b7 9.7 ASKING FOR A CHANGE":`<h4>Purpose</h4><p>9.7 (page 9): asking the restaurant for a change.</p><h4>What to do</h4><ol><li>Play T09-A07 Part 1.</li></ol>`,
+"T09 \u00b7 9.7B \u00b7 9.7C":`<h4>Purpose</h4><p>Check 9.7B (T09-A07 Part 2) and 9.7C.</p>`,
+"T09 \u00b7 9.8 THE BILL":`<h4>Purpose</h4><p>9.8 (page 10): the bill.</p><h4>What to do</h4><ol><li>Play T09-A08 Part 1.</li><li>Drill big numbers: 7,800 · 1,450 · 10,835.</li></ol>`,
+"T09 \u00b7 9.8B \u00b7 9.8C":`<h4>Purpose</h4><p>Check 9.8B (T09-A08 Part 2) and 9.8C.</p>`,
+"T09 \u00b7 PRACTICE B":`<h4>Purpose</h4><p>Check 9D and 9F (page 11). Practice B can be homework.</p>`,
+"T09 \u00b7 PRACTICE B \u00b7 9E":`<h4>Purpose</h4><p>Check 9E. Accept any correct description that uses the frame.</p>`,
+"T09 \u00b7 ROLE PLAY":`<h4>Purpose</h4><p>Role Play (page 12). Pairs, then change roles with a new group card.</p><h4>What to do</h4><ol><li>Student A has a group card. Student B uses the restaurant card only.</li><li>Start the timer.</li><li>Listen for: number, date, time, food needs, one question, read-back, one dish described.</li></ol><h4>Time</h4><p>About 25 minutes. Run WE09 at the same time.</p>`,
+"T09 \u00b7 GROUP CARDS AND RESTAURANT CARD":`<h4>Purpose</h4><p>The three group cards and the restaurant card, for checking after the role play.</p><h4>Answers</h4><p>Group 1: yes, massaman contains peanuts. Group 2: yes, som tam has dried shrimp. Group 3: yes, pad Thai can be made without egg.</p>`,
+"T09 \u00b7 REVIEW":`<h4>Purpose</h4><p>Check 9G and 9H (page 13). 9I is a self-check.</p>`,
+"T09 \u00b7 WEEKLY EXIT EXAM":`<h4>Purpose</h4><p>WE09 (page 14). 4 points, one per level. The ten exams make 40% of the course grade.</p><h4>What to do</h4><ol><li>Each student speaks to you alone, about 2 minutes. You play the restaurant.</li><li>Level 3: name a guest from page 4 and a dish from page 6.</li></ol>`};
+
+// ---------- engine ----------
+const stage=document.getElementById('stage');
+stage.innerHTML=S.map((s,i)=>{
+ const[l,r]=s.k.split('|');
+ return `<section class="slide" id="s${i}">
+  <div class="kick"><span>${l}</span><span class="r">${r||''}</span></div>${s.h}</section>`;
+}).join('')+`<div id="bar"></div><div id="crs">1253205 · ENGLISH CONVERSATION IN SERVICE</div>
+ <div id="help">&#8592; &#8594; · A answers · I info · F fullscreen</div><div id="pg"></div>
+ <button id="ibtn" title="Teacher info (I)" onclick="togInfo()">i</button><div id="ipanel"></div>`;
+
+let n=0;const N=S.length;
+function show(i){
+ n=Math.max(0,Math.min(N-1,i));
+ document.querySelectorAll('.slide').forEach((el,j)=>el.classList.toggle('cur',j===n));
+ document.getElementById('pg').textContent=`T09 · ${String(n+1).padStart(2,'0')} / ${N}`;
+ document.getElementById('bar').style.width=((n+1)/N*100)+'%';
+ document.querySelectorAll('audio').forEach(a=>a.pause());
+ location.hash=n+1;
+ const ip=document.getElementById('ipanel');if(ip&&ip.classList.contains('on'))paintInfo();
+ {const ck=document.querySelector('#s'+n+' .clk');if(ck&&typeof setClock==='function')setClock(+ck.dataset.s);}
+}
+function togAns(b){b.closest('.slide').classList.toggle('on');}
+function paintInfo(){
+ const k=S[n].k.split('|')[0], p=document.getElementById('ipanel');
+ p.innerHTML=`<div class="ih">TEACHER INFO &nbsp;·&nbsp; SLIDE ${n+1}</div>`+(INFO[k]||'<p>No notes for this slide.</p>')+
+  `<p class="ix">Press I or Esc to close.</p>`;
+}
+function togInfo(force){
+ const p=document.getElementById('ipanel'),b=document.getElementById('ibtn');
+ const on=force===undefined?!p.classList.contains('on'):force;
+ if(on)paintInfo();
+ p.classList.toggle('on',on);b.classList.toggle('on',on);
+}
+addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')show(n+1);
+ else if(e.key==='ArrowLeft'||e.key==='PageUp')show(n-1);
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(N-1);
+ else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+ else if(e.key==='a'||e.key==='A'){document.getElementById('s'+n).classList.toggle('on');}
+ else if(e.key==='i'||e.key==='I'){togInfo();}
+ else if(e.key==='Escape'){togInfo(false);}
+});
+document.querySelectorAll('.rv').forEach(el=>el.addEventListener('click',()=>el.classList.toggle('on')));
+document.querySelectorAll('.au button').forEach(b=>b.addEventListener('click',()=>{
+ const a=b.parentElement.querySelector('audio');a.currentTime=parseFloat(b.dataset.t);a.play();
+}));
+
+
+
+const DISHES=[{"k": "tomyum", "n": "Tom yum goong", "kind": "a soup", "made": "prawns, lemongrass, lime and chilli", "taste": "spicy and sour", "tags": ["shellfish", "spicy"]}, {"k": "massaman", "n": "Massaman curry", "kind": "a curry", "made": "chicken, potatoes and peanuts", "taste": "mild and a little sweet", "tags": ["peanuts", "meat"]}, {"k": "padthai", "n": "Pad Thai with tofu", "kind": "fried noodles", "made": "rice noodles, tofu, egg and peanuts", "taste": "sweet and a little sour", "tags": ["peanuts", "veg"]}, {"k": "somtam", "n": "Som tam", "kind": "a salad", "made": "green papaya, chilli, lime, peanuts and dried shrimp", "taste": "spicy, sour and salty", "tags": ["peanuts", "shellfish", "spicy"]}, {"k": "gaiyang", "n": "Gai yang", "kind": "grilled chicken", "made": "chicken, garlic and pepper", "taste": "salty and mild", "tags": ["meat"]}, {"k": "pla", "n": "Steamed fish with lime", "kind": "steamed fish", "made": "fish, lime, garlic and chilli", "taste": "sour and a little spicy", "tags": ["fish", "spicy"]}, {"k": "green", "n": "Green curry with tofu", "kind": "a curry", "made": "tofu, vegetables, green chilli and coconut milk", "taste": "spicy and a little sweet", "tags": ["spicy", "veg"]}, {"k": "pak", "n": "Mixed vegetables", "kind": "fried vegetables", "made": "vegetables, garlic and soy sauce", "taste": "mild and salty", "tags": ["veg"]}, {"k": "mango", "n": "Mango sticky rice", "kind": "a dessert", "made": "mango, sticky rice and coconut milk", "taste": "sweet", "tags": ["veg"]}];
+const GUESTS=[{"who": "Five vegetarians", "need": "vegetarian", "no": ["meat", "fish", "shellfish"]}, {"who": "Mr Vikram Nair", "need": "allergic to peanuts", "no": ["peanuts"]}, {"who": "Mrs Kavita Iyer", "need": "allergic to shellfish (and vegetarian)", "no": ["shellfish", "meat", "fish"]}, {"who": "Mr and Mrs Shah", "need": "do not eat spicy food", "no": ["spicy"]}];
+const TAGN={peanuts:'peanuts',shellfish:'shellfish',meat:'meat',fish:'fish',spicy:'spicy',veg:'vegetarian'};
+const TAGC={peanuts:'#FFF0C7',shellfish:'#FFE1DD',meat:'#F3E3D3',fish:'#DDF1FF',spicy:'#FFD6D0',veg:'#E3F9EE'};
+let dSel='massaman';
+function acPaint(){const d=document.getElementById('dishes');if(!d)return;
+ d.innerHTML=DISHES.map(x=>`<div class="dc ${x.k==dSel?'on':''}" onclick="dSel='${x.k}';acPaint()"><b>${x.n}</b>${x.tags.map(t=>`<span class="tagx" style="background:${TAGC[t]}">${TAGN[t]}</span>`).join('')}</div>`).join('');
+ const x=DISHES.find(y=>y.k==dSel);
+ document.getElementById('guests').innerHTML=GUESTS.map(g=>{const bad=g.no.filter(t=>x.tags.includes(t));
+  const why=bad.length?'Not safe: '+bad.map(t=>t=='spicy'?'it is spicy':'it contains '+TAGN[t]).join(' and ')+'.':'Safe to eat.';
+  return `<div class="gc ${bad.length?'bad':'ok'}"><b>${g.who.toUpperCase()}</b>${g.need}<br><span style="font-weight:700">${why}</span></div>`}).join('');}
+setTimeout(acPaint,0);
+
+// timer
+let cur=360,left=360,tick=null;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function paint(){document.querySelectorAll('.clk').forEach(c=>c.textContent=fmt(left));}
+function setClock(s){cur=s;left=s;stopT();paint();}
+function stopT(){clearInterval(tick);tick=null;document.querySelectorAll('.gob').forEach(g=>g.textContent='Start');}
+function startStop(){
+ if(tick){stopT();return;}
+ document.querySelectorAll('.gob').forEach(g=>g.textContent='Pause');
+ tick=setInterval(()=>{if(left>0){left--;paint();if(left===0){beep();stopT();}}},1000);
+}
+function beep(){try{const ac=new (window.AudioContext||window.webkitAudioContext)();
+ const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);
+ o.frequency.value=880;g.gain.setValueAtTime(.4,ac.currentTime);
+ g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+1.2);o.start();o.stop(ac.currentTime+1.2);}catch(e){}}
+
+
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);
+ stage.style.transform=`translate(-50%,-50%) scale(${k})`;}
+addEventListener('resize',fit);fit();
+show(parseInt(location.hash.slice(1)||1)-1);
+
+// dialogue video
+function playVid(src){const o=document.getElementById('vov'),v=document.getElementById('vpl');v.src=src;o.classList.add('on');v.currentTime=0;v.play().catch(()=>{});}
+function closeVid(){const o=document.getElementById('vov'),v=document.getElementById('vpl');v.pause();o.classList.remove('on');}
+document.addEventListener('keydown',e=>{const o=document.getElementById('vov');if(!o||!o.classList.contains('on'))return;
+ if(e.key==='Escape'){closeVid();}e.stopImmediatePropagation();},true);
+
+</script>
+<div id="vov" onclick="if(event.target===this)closeVid()"><button class="x" onclick="closeVid()" title="Close (Esc)">&times;</button><video id="vpl" controls playsinline></video></div>
+</body>
+</html>

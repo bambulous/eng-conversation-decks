@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1253205 English Conversation in Service · Topic 8</title>
+<style>
+
+@font-face{font-family:'Google Sans Flex';src:url('Fonts/GoogleSansFlex-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Google Sans Flex';src:url('Fonts/GoogleSansFlex-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'GSF Semi';src:url('Fonts/GoogleSansFlexSemiBold-Regular.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Andika';src:url('Fonts/Andika-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Andika';src:url('Fonts/Andika-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Charis SIL';src:url('Fonts/CharisSIL-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+
+:root{--ink:#000;--mid:#666;--rule:#a6a6a6;--pale:#ededed}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1c1c1c;overflow:hidden}
+body{font-family:'Google Sans Flex',Arial,sans-serif;color:var(--ink)}
+#stage{width:1280px;height:720px;background:#fff;position:absolute;top:50%;left:50%;transform-origin:center;box-shadow:0 0 60px rgba(0,0,0,.5)}
+.slide{position:absolute;inset:0;padding:54px 70px 64px;display:none;flex-direction:column}
+.slide.cur{display:flex}
+.phon{font-family:'Andika',sans-serif}
+
+.kick{font-family:'GSF Semi';font-size:15px;letter-spacing:.22em;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:26px;display:flex;justify-content:space-between}
+.kick .r{color:var(--mid);letter-spacing:.14em}
+h1{font-size:52px;font-weight:700;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:36px;font-weight:700;line-height:1.12;margin-bottom:8px}
+.sub{font-size:21px;color:var(--mid);margin-top:14px}
+.lead{font-size:20px;line-height:1.45;max-width:1010px}
+.note{font-size:17px;color:var(--mid)}
+.grow{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+
+#bar{position:absolute;left:0;bottom:0;height:4px;background:#000;width:0;transition:width .25s}
+#pg{position:absolute;right:70px;bottom:22px;font-family:'GSF Semi';font-size:14px;letter-spacing:.18em;color:var(--mid)}
+#crs{position:absolute;left:70px;bottom:22px;font-family:'GSF Semi';font-size:14px;letter-spacing:.18em;color:var(--mid)}
+#help{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;font-size:13px;color:#bbb;letter-spacing:.08em}
+
+table{border-collapse:collapse;width:100%}
+th{font-family:'GSF Semi';font-size:16px;text-align:left;background:var(--pale);border-top:3px solid #000;border-bottom:1.5px solid #000;padding:9px 14px}
+td{border-bottom:1px solid var(--rule);padding:8px 14px;font-size:21px}
+tr:last-child td{border-bottom:3px solid #000}
+table.tight td{padding:6px 14px;font-size:20px}
+table.vt td{padding:4px 14px;font-size:19px}
+table.vt th{padding:7px 14px;font-size:15px}
+
+.au{display:flex;align-items:center;gap:14px;margin-top:20px;border-top:1px solid var(--rule);padding-top:14px}
+.au .code{font-family:'GSF Semi';font-size:15px;letter-spacing:.12em;white-space:nowrap}
+.au audio{height:36px;flex:1;max-width:430px}
+.au button{font-family:'GSF Semi';font-size:14px;letter-spacing:.06em;background:#fff;border:1.5px solid #000;padding:7px 14px;cursor:pointer}
+.au button:hover{background:#000;color:#fff}
+
+.btn{font-family:'GSF Semi';font-size:15px;letter-spacing:.08em;background:#000;color:#fff;border:1.5px solid #000;padding:9px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:#000}
+.btn:hover{opacity:.82}
+.btn.sm{font-size:13px;padding:6px 13px}
+
+.rv{color:transparent;background:var(--pale);border-bottom:2px dashed var(--rule);border-radius:3px;cursor:pointer;padding:0 5px;transition:background .12s}
+.rv:hover{background:#dcdcdc}
+.on .rv,.rv.on{color:inherit;background:transparent;border-bottom:2px solid #000;cursor:default}
+.ans{font-weight:700}
+
+.cols{display:flex;gap:44px}.col{flex:1}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 50px;font-size:23px}
+.items .n{font-family:'GSF Semi';margin-right:10px}
+
+.tip{border-left:5px solid #000;padding:10px 0 10px 20px;margin-top:16px}
+.tip .lb{font-family:'GSF Semi';font-size:13px;letter-spacing:.2em}
+.tip p{font-size:19px;margin-top:4px}
+
+.dlg{display:grid;grid-template-columns:132px 1fr;row-gap:6px;column-gap:16px;font-size:20px;line-height:1.35}
+.dlg .who{font-family:'GSF Semi';font-size:14px;letter-spacing:.14em;padding-top:4px}
+.dlg .who.k{color:var(--mid)}
+.dlg .ln{border-bottom:1px solid #e4e4e4;padding-bottom:7px}
+.dlg.cz{font-size:17.5px;line-height:1.28;row-gap:3px;grid-template-columns:116px 1fr}
+.dlg.cz .who{font-size:12.5px;padding-top:3px}
+.dlg.cz .ln{padding-bottom:4px}
+
+#clock{font-family:'GSF Semi';font-size:96px;letter-spacing:.04em;text-align:center;margin:4px 0 14px;font-variant-numeric:tabular-nums}
+.trow{display:flex;gap:12px;justify-content:center}
+
+.rcs{display:flex;gap:30px}
+.rc{flex:1;border:2px solid #000;padding:18px 22px}
+.rc h3{font-family:'GSF Semi';font-size:14px;letter-spacing:.16em;border-bottom:1.5px solid #000;padding-bottom:8px;margin-bottom:10px;font-weight:400}
+.rc li{font-size:18px;line-height:1.5;margin-left:18px;margin-bottom:4px}
+.rc.tt li{font-size:17px;line-height:1.42;margin-bottom:2px}
+.rc.tt{padding:15px 19px}
+
+.efrm{border:2.5px solid #000;padding:16px 26px;margin:18px 0 2px}
+.efrm .hd{font-family:'GSF Semi';font-size:14px;letter-spacing:.2em;border-bottom:1.5px solid #000;padding-bottom:7px;margin-bottom:8px}
+.efrm .row{display:grid;grid-template-columns:280px 1fr;font-size:21px;padding:5px 0;border-bottom:1px solid var(--rule)}
+.efrm .row:last-child{border-bottom:none}
+.efrm .lb{font-family:'GSF Semi';font-size:16px;letter-spacing:.06em;padding-top:3px}
+img.fig{display:block;margin:0 auto}
+
+/* teacher info */
+#ibtn{position:absolute;top:14px;right:16px;width:34px;height:34px;border-radius:50%;border:2px solid #000;background:#fff;
+ font-family:'Charis SIL',Georgia,serif;font-style:italic;font-weight:700;font-size:20px;line-height:28px;text-align:center;cursor:pointer;z-index:20;padding:0}
+#ibtn:hover,#ibtn.on{background:#000;color:#fff}
+#ipanel{position:absolute;top:0;right:0;bottom:0;width:520px;background:#fff;border-left:3px solid #000;box-shadow:-18px 0 40px rgba(0,0,0,.18);
+ padding:58px 34px 40px 32px;overflow-y:auto;display:none;z-index:15;font-family:'Google Sans Flex',Tahoma,sans-serif}
+#ipanel.on{display:block}
+#ipanel .ih{font-family:'GSF Semi';font-size:13px;letter-spacing:.2em;color:var(--mid);border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:4px}
+#ipanel h4{font-family:'GSF Semi';font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:16px 0 4px}
+#ipanel p,#ipanel li{font-size:17px;line-height:1.5}
+#ipanel ol{padding-left:22px}
+#ipanel li{margin-bottom:4px}
+#ipanel .ix{font-size:13px;color:var(--mid);margin-top:22px}
+.qa{width:100%;border-collapse:collapse}
+.qa td{border-bottom:1px solid var(--rule);padding:7px 12px;font-size:20px;vertical-align:top}
+.qa td.n{font-family:'GSF Semi';width:44px}
+.qh{font-family:'GSF Semi';font-size:15px;letter-spacing:.18em;margin:0 0 10px}
+
+/* dialogue video */
+.vbtn{font-family:'GSF Semi',sans-serif;font-size:15px;letter-spacing:.06em;margin-left:18px;vertical-align:middle;
+ padding:7px 16px;border:2px solid #000;border-radius:20px;background:#FFC23D;cursor:pointer}
+.vbtn:hover{background:#000;color:#fff}
+#vov{position:fixed;inset:0;background:rgba(10,14,30,.88);display:none;align-items:center;justify-content:center;z-index:99}
+#vov.on{display:flex}
+#vov video{width:min(88vw,calc(78vh*16/9));border-radius:12px;background:#000}
+#vov .x{position:absolute;top:22px;right:30px;font-size:30px;line-height:1;width:48px;height:48px;border-radius:50%;border:0;background:#fff;cursor:pointer}
+
+/* Topic 6 colour */
+:root{--coral:#FF6B5B;--teal:#1FB5A8;--sun:#FFC23D;--indigo:#3D4DB7;--pink:#FF8FB1;--sky:#8FD3FF;--mint:#BFF0D9;--cream:#FFF6E5;--purple:#8E6CEF}
+.th{font-family:'Google Sans Flex',Tahoma,'Leelawadee UI',sans-serif;color:#555;font-size:15px;display:block;margin-bottom:2px}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.map .st{border:2px solid #000;border-radius:14px;padding:12px 14px;min-height:118px}
+.map .st b{font-family:'GSF Semi';font-weight:400;font-size:13px;letter-spacing:.16em;display:block}
+.map .st span{font-size:17px;line-height:1.35;display:block;margin-top:6px}
+.pill{display:inline-block;font-family:'GSF Semi';font-size:13px;letter-spacing:.16em;border:2px solid #000;border-radius:20px;padding:4px 12px;background:#fff}
+.say{border:2.5px solid #000;border-radius:16px;padding:14px 20px;margin-bottom:12px;background:#fff}
+.say .en{font-size:23px;line-height:1.38;font-weight:700}
+.say .lb{font-family:'GSF Semi';font-size:12.5px;letter-spacing:.18em;color:#555;display:block;margin-bottom:4px}
+.pcard{border:2.5px solid #000;border-radius:16px;padding:14px 18px}
+.pcard h3{font-family:'GSF Semi';font-weight:400;font-size:14px;letter-spacing:.16em;margin-bottom:8px}
+.pcard li{font-size:18px;line-height:1.45;margin-left:20px;margin-bottom:3px}
+.tl{display:flex;gap:0;align-items:stretch;margin-top:10px}
+.tl .d{flex:1;border:2.5px solid #000;border-radius:16px;padding:16px 18px;margin-right:16px;position:relative}
+.tl .d:last-child{margin-right:0}
+.tl .d .dt{font-family:'GSF Semi';font-size:15px;letter-spacing:.14em}
+.tl .d .tx{font-size:18px;line-height:1.42;margin-top:8px}
+.ck li{list-style:none;font-size:19px;line-height:1.5;padding-left:34px;position:relative;margin-bottom:4px}
+.ck li:before{content:'';position:absolute;left:0;top:5px;width:20px;height:20px;border:2px solid #000;border-radius:4px;background:#fff}
+.ck li.on:before{background:var(--teal)}
+.ck li{cursor:pointer}
+.steps{counter-reset:s}
+.steps li{list-style:none;counter-increment:s;font-size:19px;line-height:1.45;padding:8px 0 8px 52px;position:relative;border-bottom:1px solid #e4e4e4}
+.steps li:before{content:counter(s);position:absolute;left:0;top:6px;width:34px;height:34px;border-radius:50%;background:#000;color:#fff;font-family:'GSF Semi';font-size:16px;text-align:center;line-height:34px}
+/* NATO speller */
+#nin{font-family:'GSF Semi';font-size:34px;letter-spacing:.12em;text-transform:uppercase;border:2.5px solid #000;border-radius:12px;padding:10px 18px;width:360px;text-align:center}
+#nout{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px;min-height:120px}
+#nout .c{border:2.5px solid #000;border-radius:14px;padding:10px 14px;text-align:center;min-width:104px}
+#nout .c b{font-size:40px;display:block;line-height:1}
+#nout .c span{font-size:18px}
+#nsay{font-size:22px;text-align:center;margin-top:18px;min-height:60px;line-height:1.4}
+/* game runner */
+#gpool{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-bottom:16px}
+#gpool button{font-family:'Google Sans Flex';font-size:16px;padding:7px 13px;border:1.5px solid #000;border-radius:18px;background:#fff;cursor:pointer}
+#gpool button.used{opacity:.35}
+#gpool button.q{background:var(--sun)}
+#gq{display:flex;gap:28px;justify-content:center;align-items:stretch}
+#gq .opt{flex:0 0 360px;border:3px solid #000;border-radius:18px;padding:16px 20px;cursor:pointer;background:#fff}
+#gq .opt:hover{background:var(--cream)}
+#gq .opt b{font-size:28px;display:block}
+#gq .opt span{font-size:17px;line-height:1.4;display:block;margin-top:6px;color:#333}
+#gq .or{align-self:center;font-family:'GSF Semi';font-size:22px}
+/* timers */
+.clk{font-family:'GSF Semi';letter-spacing:.04em;text-align:center;font-variant-numeric:tabular-nums}
+#gline{font-size:22px;text-align:center;margin-top:16px;font-weight:700;min-height:34px}
+#gchain{text-align:center;margin-top:12px;font-family:'GSF Semi';font-size:15px;letter-spacing:.06em;color:#555;min-height:22px}
+
+.grow{justify-content:safe center}
+.dlg .who.h{color:var(--indigo)}
+.dlg.cx{font-size:15.5px;line-height:1.22;row-gap:2px;grid-template-columns:96px 1fr}
+.dlg.cx .who{font-size:11.5px;padding-top:2px}
+.dlg.cx .ln{padding-bottom:3px}
+/* rooming list tool */
+#rpool{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;padding:10px;border:2px dashed #999;border-radius:14px;margin-bottom:12px}
+.nm{font-family:'Google Sans Flex';font-size:15.5px;padding:6px 11px;border:1.5px solid #000;border-radius:16px;background:#fff;cursor:grab;user-select:none}
+.nm.sel{background:var(--sun)}
+#rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rm{border:2.5px solid #000;border-radius:14px;padding:8px 10px;min-height:104px;background:#fff;cursor:pointer}
+.rm b{font-family:'GSF Semi';font-weight:400;font-size:13px;letter-spacing:.14em;display:block;margin-bottom:6px}
+.rm .in{display:flex;flex-wrap:wrap;gap:6px}
+.rm.ok{background:#DFF6EA}.rm.bad{background:#FFE1DD}
+#rmsg{font-size:19px;font-weight:700;margin-top:10px;min-height:28px}
+/* nights counter */
+.nc{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:22px}
+.nc select{font-family:'Google Sans Flex';font-size:22px;padding:6px 10px;border:2px solid #000;border-radius:10px}
+#nout2{font-size:30px;font-weight:700;margin-top:28px;line-height:1.35}
+#nn{font-size:64px;font-family:'GSF Semi';margin-top:10px}
+
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+const S=[];
+const slide=(k,h)=>S.push({k,h});
+slide("TOPIC 08 \u00b7 BOOKING ROOMS FOR A GROUP|1253205 \u00b7 ENGLISH CONVERSATION IN SERVICE",`
+ <div class="grow" style="flex-direction:row;align-items:center;gap:30px"><div style="flex:1">
+ <h1>Hotel Reservations and Guest Services</h1><p class="sub">Booking hotel rooms for a tour group, telling the group about the hotel, and passing on their requests</p>
+ <p class="note" style="margin-top:34px">Student Book pages 1&ndash;14 &nbsp;·&nbsp; Audio T08-A01 &ndash; T08-A08</p></div><img class="fig" src="Illustrations/opener.png" style="width:470px;"></div>`);
+slide("T08 \u00b7 LEARNING OUTCOMES|PAGE 1",`<h2>By the end of this unit, you can&hellip;</h2><div class="grow"><ol style="font-size:22px;line-height:1.75;padding-left:34px"><li>name the room types and the common hotel words</li><li>book rooms for a group by phone</li><li>say dates and count the nights</li><li>make a rooming list and spell names</li><li>tell a group about the hotel facilities</li><li>make polite requests to the hotel and pass the answer back</li></ol></div>`);
+slide("T08 \u00b7 KEY IDEA|PAGE 1",`<h2>Dates, rooms, names: read them back.</h2><div class="grow" style="flex-direction:row;align-items:center;gap:30px">
+ <div style="flex:1"><p class="lead">One wrong date means twelve people with no beds.</p><div class="tip" style="border-color:#000"><span class="lb">FROM TOPIC 7 TO TOPIC 8</span><p>In Topic 7 you read back a transfer: a time, a place and a number. In Topic 8 you read back a booking: the dates, the rooms and the confirmation number.</p></div>
+ <p class="lead" style="margin-top:16px">Today: <b>Alice</b> from UTK Travel, <b>Leon</b> at the Riverside Hotel, and <b>Mrs Shivani Mehta</b> with a group of twelve from Mumbai.</p></div><img class="fig" src="Illustrations/opener.png" style="width:440px;"></div>`);
+slide("T08 \u00b7 8.1 ROOM TYPES|PAGE 2",`<h2>8.1&nbsp; Room types</h2><div class="grow"><img class="fig" src="Illustrations/rooms.png" style="width:600px;margin:0 auto 10px"><table class="tight"><tr><th>Room</th><th>What it is</th></tr><tr><td><b>a single room</b></td><td>one bed for one person</td></tr><tr><td><b>a twin room</b></td><td>two beds for two people</td></tr><tr><td><b>a double room</b></td><td>one big bed for two people</td></tr><tr><td><b>a triple room</b></td><td>three beds, or a twin room with an extra bed</td></tr><tr><td><b>an extra bed</b></td><td>a small bed the hotel puts in a room</td></tr></table><div class="au"><span class="code">&#9679; T08-A01</span><audio controls preload="none" src="Audio/T08-A01.mp3"></audio></div></div>`);
+slide("T08 \u00b7 8.1 HOTEL WORDS|PAGE 2",`<h2>8.1&nbsp; Hotel words</h2><div class="grow"><table class="tight"><tr><th>Hotel word</th><th>Example</th></tr><tr><td><b>check-in</b></td><td>Check-in is from two o&rsquo;clock in the afternoon.</td></tr><tr><td><b>check-out</b></td><td>Check-out is at twelve noon.</td></tr><tr><td><b>breakfast included</b></td><td>The price includes breakfast.</td></tr><tr><td><b>non-smoking</b></td><td>All the rooms are non-smoking.</td></tr><tr><td><b>a confirmation number</b></td><td>Your confirmation number is RH 4471.</td></tr><tr><td><b>a rooming list</b></td><td>The list of who sleeps in which room.</td></tr></table><div class="au"><span class="code">&#9679; T08-A01</span><audio controls preload="none" src="Audio/T08-A01.mp3"></audio></div></div>`);
+slide("T08 \u00b7 8.1B \u00b7 8.1C|PAGE 2",`<h2>8.1B&nbsp; Which room? &nbsp;·&nbsp; 8.1C&nbsp; Complete</h2><div class="grow"><div class="cols"><div class="col"><table class="qa"><tr><td class="n">1</td><td>Mr and Mrs Shah, a married couple</td><td style="width:40%"><span class="rv ans">a double room</span></td></tr><tr><td class="n">2</td><td>Two friends who want separate beds</td><td style="width:40%"><span class="rv ans">a twin room</span></td></tr><tr><td class="n">3</td><td>Mrs Mehta, travelling alone</td><td style="width:40%"><span class="rv ans">a single room</span></td></tr><tr><td class="n">4</td><td>A mother, a father and their daughter</td><td style="width:40%"><span class="rv ans">a triple room</span></td></tr></table></div><div class="col"><table class="qa"><tr><td class="n">1</td><td>___ is at twelve noon. Please leave your room before then.</td><td style="width:30%"><span class="rv ans">Check-out</span></td></tr><tr><td class="n">2</td><td>The price is 2,800 baht a night. Breakfast is ___.</td><td style="width:30%"><span class="rv ans">included</span></td></tr><tr><td class="n">3</td><td>All the rooms are ___. Nobody can smoke in them.</td><td style="width:30%"><span class="rv ans">non-smoking</span></td></tr><tr><td class="n">4</td><td>Your ___ number is RH 4471.</td><td style="width:30%"><span class="rv ans">confirmation</span></td></tr><tr><td class="n">5</td><td>The hotel can put an ___ in the room for a child.</td><td style="width:30%"><span class="rv ans">extra bed</span></td></tr></table></div></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T08 \u00b7 8.2 BOOKING FOR A GROUP|PAGE 3",`<h2>8.2&nbsp; Model Dialogue 1 &mdash; the booking call<button class="vbtn" onclick="playVid(&#39;Video/T08_D1_Booking_for_a_Group.mp4&#39;)">&#9654; Video</button></h2><div class="grow"><div class="dlg cx"><div class="who h">LEON</div><div class="ln">Good morning, Riverside Hotel, reservations. This is Leon. How can I help you?</div><div class="who">ALICE</div><div class="ln">Good morning. This is Alice from UTK Travel. I&rsquo;d like to book some rooms for a tour group, please.</div><div class="who h">LEON</div><div class="ln">Certainly. For which dates?</div><div class="who">ALICE</div><div class="ln">From the second to the fifth of February. That&rsquo;s three nights.</div><div class="who h">LEON</div><div class="ln">And how many people?</div><div class="who">ALICE</div><div class="ln">Twelve people. We need three twin rooms, one double room, one triple room and one single room.</div><div class="who h">LEON</div><div class="ln">Let me check. Yes, we have those rooms. A twin or a double is two thousand eight hundred baht a night, and that includes breakfast.</div><div class="who">ALICE</div><div class="ln">That&rsquo;s fine. Are the rooms non-smoking?</div><div class="who h">LEON</div><div class="ln">Yes, all our rooms are non-smoking. Can I have the name of the group, please?</div><div class="who">ALICE</div><div class="ln">It&rsquo;s the Mehta group. M for Mike, E for Echo, H for Hotel, T for Tango, A for Alpha.</div><div class="who h">LEON</div><div class="ln">Thank you. Your confirmation number is R H four four seven one.</div><div class="who">ALICE</div><div class="ln">Let me check. Six rooms for the Mehta group, from the second to the fifth of February, three nights. Confirmation number R H four four seven one. Is that right?</div><div class="who h">LEON</div><div class="ln">Yes, that&rsquo;s right.</div><div class="who">ALICE</div><div class="ln">Thank you, Leon. I&rsquo;ll email you the rooming list today.</div></div><div class="au"><span class="code">&#9679; T08-A02</span><audio controls preload="none" src="Audio/T08-A02.mp3"></audio><button data-t="6.0">Part 1 &#9656;</button><button data-t="88.6">Part 2 &#9656;</button></div></div>`);
+slide("T08 \u00b7 8.2C \u00b7 THE BOOKING CALL|PAGE 3",`<h2>8.2C&nbsp; Answer &nbsp;·&nbsp; the order of the call</h2><div class="grow"><div class="cols"><div class="col"><table class="qa"><tr><td class="n">1</td><td>What are the dates?</td><td style="width:50%"><span class="rv ans">from 2 to 5 February (three nights)</span></td></tr><tr><td class="n">2</td><td>How many rooms do they book?</td><td style="width:50%"><span class="rv ans">six (three twin, one double, one triple, one single)</span></td></tr><tr><td class="n">3</td><td>How much is a twin or a double?</td><td style="width:50%"><span class="rv ans">2,800 baht a night</span></td></tr><tr><td class="n">4</td><td>What does the price include?</td><td style="width:50%"><span class="rv ans">breakfast</span></td></tr><tr><td class="n">5</td><td>What is the confirmation number?</td><td style="width:50%"><span class="rv ans">RH 4471</span></td></tr></table></div><div class="col"><table class="tight"><tr><th>When you book</th><th>Say</th></tr><tr><td><b>Say who you are</b></td><td>This is Alice from UTK Travel.</td></tr><tr><td><b>Say what you want</b></td><td>I&rsquo;d like to book some rooms for a tour group, please.</td></tr><tr><td><b>Give the dates</b></td><td>From the second to the fifth of February. That&rsquo;s three nights.</td></tr><tr><td><b>Give the rooms</b></td><td>We need three twin rooms and one double room.</td></tr><tr><td><b>Ask</b></td><td>Does that include breakfast? · Are the rooms non-smoking?</td></tr><tr><td><b>Check</b></td><td>Let me check. &hellip; Is that right?</td></tr></table></div></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T08 \u00b7 8.3 DATES AND NIGHTS|PAGE 4",`<h2>8.3&nbsp; Dates and nights</h2><div class="grow"><div class="cols"><div class="col"><table class="tight"><tr><th>Write</th><th>Say</th><th>Write</th><th>Say</th></tr><tr><td><b>1st</b></td><td>first</td><td><b>12th</b></td><td>twelfth</td></tr><tr><td><b>2nd</b></td><td>second</td><td><b>20th</b></td><td>twentieth</td></tr><tr><td><b>3rd</b></td><td>third</td><td><b>21st</b></td><td>twenty-first</td></tr><tr><td><b>4th</b></td><td>fourth</td><td><b>22nd</b></td><td>twenty-second</td></tr><tr><td><b>5th</b></td><td>fifth</td><td><b>31st</b></td><td>thirty-first</td></tr></table></div><div class="col"><table class="tight"><tr><th>Write</th><th>Say</th></tr><tr><td><b>2 February</b></td><td>the second of February</td></tr><tr><td><b>5 February</b></td><td>the fifth of February</td></tr><tr><td><b>21 March</b></td><td>the twenty-first of March</td></tr></table><div class="tip" style="border-color:var(--coral)"><span class="lb">WATCH OUT</span><p>Count the nights, not the days. From the second to the fifth is three nights. Write 2 February. Say the second of February.</p></div></div></div><div class="au"><span class="code">&#9679; T08-A03</span><audio controls preload="none" src="Audio/T08-A03.mp3"></audio><button data-t="6.1">Part 1 &#9656;</button><button data-t="41.8">Part 2 &#9656;</button></div></div>`);
+slide("T08 \u00b7 NIGHTS COUNTER|PAGE 4",`<h2>Try it: count the nights</h2><div class="grow">
+ <div class="nc">Check in <select id="d1"></select><select id="m1"></select></div>
+ <div class="nc" style="margin-top:14px">Check out <select id="d2"></select><select id="m2"></select></div>
+ <div id="nout2"></div><div id="nn"></div>
+ <div class="trow" style="margin-top:10px"><button class="btn sm ghost" onclick="ncShow()">Show the answer</button></div></div>`);
+slide("T08 \u00b7 8.3B \u00b7 8.3C|PAGE 4",`<h2>8.3B&nbsp; Listen and complete &nbsp;·&nbsp; 8.3C&nbsp; How many nights?</h2><div class="grow"><div class="cols"><div class="col"><table class="tight"><tr><th></th><th>Check in</th><th>Check out</th><th>Nights</th></tr><tr><td>1</td><td><span class="rv ans">8 March</span></td><td><span class="rv ans">10 March</span></td><td><span class="rv ans">2</span></td></tr><tr><td>2</td><td><span class="rv ans">21 April</span></td><td><span class="rv ans">25 April</span></td><td><span class="rv ans">4</span></td></tr><tr><td>3</td><td><span class="rv ans">30 June</span></td><td><span class="rv ans">3 July</span></td><td><span class="rv ans">3</span></td></tr><tr><td>4</td><td><span class="rv ans">12 December</span></td><td><span class="rv ans">13 December</span></td><td><span class="rv ans">1</span></td></tr></table></div><div class="col"><table class="qa"><tr><td class="n">1</td><td>check in 26 January, check out 29 January</td><td style="width:32%"><span class="rv ans">three nights</span></td></tr><tr><td class="n">2</td><td>check in 14 March, check out 15 March</td><td style="width:32%"><span class="rv ans">one night</span></td></tr><tr><td class="n">3</td><td>check in 28 February, check out 3 March 2027</td><td style="width:32%"><span class="rv ans">three nights</span></td></tr><tr><td class="n">4</td><td>check in 30 April, check out 4 May</td><td style="width:32%"><span class="rv ans">four nights</span></td></tr></table></div></div><div class="au"><span class="code">&#9679; T08-A03</span><audio controls preload="none" src="Audio/T08-A03.mp3"></audio><button data-t="6.1">Part 1 &#9656;</button><button data-t="41.8">Part 2 &#9656;</button></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T08 \u00b7 ROOMING LIST TOOL|PAGE 5",`<h2>Try it: make the rooming list</h2><div class="grow">
+ <div id="rpool"></div><div id="rooms"></div>
+ <div class="trow" style="margin-top:10px"><button class="btn sm ghost" onclick="rmCheck()">Check</button>
+ <button class="btn sm ghost" onclick="rmAnswer()">Shivani&rsquo;s list</button><button class="btn sm ghost" onclick="rmReset()">Reset</button></div>
+ <div id="rmsg"></div></div>`);
+slide("T08 \u00b7 8.4 THE ROOMING LIST|PAGE 5",`<h2>8.4A&nbsp; The rooming list</h2><div class="grow"><table class="tight"><tr><th>Room</th><th>Type</th><th>Guests</th></tr><tr><td>1</td><td>single</td><td>Mrs Shivani Mehta</td></tr><tr><td>2</td><td>double</td><td>Mr Raj Shah, Mrs Priya Shah</td></tr><tr><td>3</td><td>triple</td><td><span class="rv ans">Mr Arjun Rao, Mrs Meera Rao, Miss Anika Rao</span></td></tr><tr><td>4</td><td>twin</td><td><span class="rv ans">Mr Vikram Nair, Mr Rohan Das</span></td></tr><tr><td>5</td><td>twin</td><td>Mrs Kavita Iyer, Mrs Sunita Joshi</td></tr><tr><td>6</td><td>twin</td><td><span class="rv ans">Mr Amit Patel, Mr Dev Kapoor</span></td></tr></table><div class="au"><span class="code">&#9679; T08-A04</span><audio controls preload="none" src="Audio/T08-A04.mp3"></audio><button data-t="5.8">Part 1 &#9656;</button><button data-t="49.6">Part 2 &#9656;</button></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T08 \u00b7 8.4B \u00b7 8.4C|PAGE 5",`<h2>8.4B&nbsp; Who shares? &nbsp;·&nbsp; 8.4C&nbsp; Spelling</h2><div class="grow"><div class="cols"><div class="col"><table class="qa"><tr><td class="n">1</td><td>Who shares with Vikram Nair?</td><td style="width:52%"><span class="rv ans">Rohan Das shares with Vikram Nair.</span></td></tr><tr><td class="n">2</td><td>Who is in the double room?</td><td style="width:52%"><span class="rv ans">Mr and Mrs Shah are in the double room.</span></td></tr></table></div><div class="col"><table class="qa"><tr><td class="n">1</td><td>I for India, Y for Yankee, E for Echo, R for Romeo.</td><td style="width:24%"><span class="rv ans">IYER</span></td></tr><tr><td class="n">2</td><td>N for November, A for Alpha, I for India, R for Romeo.</td><td style="width:24%"><span class="rv ans">NAIR</span></td></tr><tr><td class="n">3</td><td>J for Juliett, O for Oscar, S for Sierra, H for Hotel, I for India.</td><td style="width:24%"><span class="rv ans">JOSHI</span></td></tr><tr><td class="n">4</td><td>K for Kilo, A for Alpha, P for Papa, O for Oscar, O for Oscar, R for Romeo.</td><td style="width:24%"><span class="rv ans">KAPOOR</span></td></tr></table></div></div><div class="au"><span class="code">&#9679; T08-A04</span><audio controls preload="none" src="Audio/T08-A04.mp3"></audio><button data-t="5.8">Part 1 &#9656;</button><button data-t="49.6">Part 2 &#9656;</button></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T08 \u00b7 8.5 READING THE BOOKING BACK|PAGE 6",`<h2>8.5&nbsp; Read it back before you put the phone down</h2><div class="grow"><table class="tight"><tr><th>Say</th><th>Example</th></tr><tr><td><b>the rooms</b></td><td>Six rooms for the Mehta group,</td></tr><tr><td><b>the dates</b></td><td>from the second to the fifth of February,</td></tr><tr><td><b>the nights</b></td><td>three nights.</td></tr><tr><td><b>the number</b></td><td>Confirmation number R H four four seven one.</td></tr><tr><td><b>the check</b></td><td>Is that right?</td></tr></table><div class="tip" style="border-color:#000"><span class="lb">THE WHOLE READ-BACK</span><p>Let me check. Six rooms for the Mehta group, from the second to the fifth of February, three nights. Confirmation number R H four four seven one. Is that right?</p></div><div class="au"><span class="code">&#9679; T08-A05</span><audio controls preload="none" src="Audio/T08-A05.mp3"></audio><button data-t="6.1">Part 1 &#9656;</button><button data-t="41.1">Part 2 &#9656;</button></div></div>`);
+slide("T08 \u00b7 8.5B \u00b7 8.5C|PAGE 6",`<h2>8.5B&nbsp; Right or wrong? &nbsp;·&nbsp; 8.5C</h2><div class="grow"><table class="qa"><tr><td class="n">1</td><td>4 rooms · 10–12 March · RH 5208</td><td style="width:44%"><span class="rv ans">Right</span></td></tr><tr><td class="n">2</td><td>2 rooms · 3–6 May · RH 3917</td><td style="width:44%"><span class="rv ans">Wrong &mdash; three nights, not four</span></td></tr><tr><td class="n">3</td><td>5 rooms · 21–23 June · RH 6640</td><td style="width:44%"><span class="rv ans">Wrong &mdash; RH 6640, not 6440</span></td></tr></table><p class="qh"><br>8.5C &nbsp; YOUR NOTES: 3 ROOMS · 14–17 AUGUST · THE LEE GROUP · RH 2285</p><p style="font-size:19px"><span class="rv ans">Let me check. Three rooms for the Lee group, from the fourteenth to the seventeenth of August, three nights. Confirmation number R H two two eight five. Is that right?</span></p><div class="au"><span class="code">&#9679; T08-A05</span><audio controls preload="none" src="Audio/T08-A05.mp3"></audio><button data-t="6.1">Part 1 &#9656;</button><button data-t="41.1">Part 2 &#9656;</button></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T08 \u00b7 PRACTICE A|PAGE 7",`<h2>Practice A &mdash; 8A&nbsp; Room &nbsp;·&nbsp; 8B&nbsp; One word</h2><div class="grow"><div class="cols"><div class="col"><table class="qa"><tr><td class="n">1</td><td>a businessman on his own</td><td style="width:26%"><span class="rv ans">single</span></td></tr><tr><td class="n">2</td><td>a couple on their honeymoon</td><td style="width:26%"><span class="rv ans">double</span></td></tr><tr><td class="n">3</td><td>two colleagues from the same office</td><td style="width:26%"><span class="rv ans">twin</span></td></tr><tr><td class="n">4</td><td>two parents and a ten-year-old son</td><td style="width:26%"><span class="rv ans">triple</span></td></tr></table></div><div class="col"><table class="qa"><tr><td class="n">1</td><td>I&rsquo;d like to ___ three rooms, please.</td><td style="width:24%"><span class="rv ans">book</span></td></tr><tr><td class="n">2</td><td>From the fifth ___ the eighth of May.</td><td style="width:24%"><span class="rv ans">to</span></td></tr><tr><td class="n">3</td><td>That&rsquo;s three ___.</td><td style="width:24%"><span class="rv ans">nights</span></td></tr><tr><td class="n">4</td><td>Does the price ___ breakfast?</td><td style="width:24%"><span class="rv ans">include</span></td></tr><tr><td class="n">5</td><td>Can I have your confirmation ___, please?</td><td style="width:24%"><span class="rv ans">number</span></td></tr></table></div></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T08 \u00b7 PRACTICE A \u00b7 8C|PAGE 7",`<h2>Practice A &mdash; 8C&nbsp; Correct it</h2><div class="grow"><table class="qa"><tr><td class="n">1</td><td>We need two twins rooms.</td><td style="width:50%"><span class="rv ans">We need two twin rooms.</span></td></tr><tr><td class="n">2</td><td>From 2 to 5 February is four nights.</td><td style="width:50%"><span class="rv ans">From 2 to 5 February is three nights.</span></td></tr><tr><td class="n">3</td><td>I like to book a room, please.</td><td style="width:50%"><span class="rv ans">I&rsquo;d like to book a room, please.</span></td></tr><tr><td class="n">4</td><td>Breakfast is include.</td><td style="width:50%"><span class="rv ans">Breakfast is included.</span></td></tr></table></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T08 \u00b7 8.6 THE HOTEL|PAGE 8",`<h2>8.6&nbsp; Telling the group about the hotel</h2><div class="grow"><img class="fig" src="Illustrations/facilities.png" style="width:640px;margin:0 auto 10px"><table class="tight"><tr><th>Facility</th><th>When</th><th>Where</th></tr><tr><td><b>Breakfast</b></td><td>6.30 to 10.00 a.m.</td><td>the restaurant, ground floor</td></tr><tr><td><b>Swimming pool</b></td><td>7.00 a.m. to 8.00 p.m.</td><td>the roof, fifth floor</td></tr><tr><td><b>Gym</b></td><td>open 24 hours</td><td>the second floor</td></tr><tr><td><b>Wi-Fi</b></td><td>free</td><td>password: river2027</td></tr><tr><td><b>Luggage room</b></td><td>any time</td><td>next to reception</td></tr><tr><td><b>Laundry</b></td><td>back the next day</td><td>call reception</td></tr></table><div class="au"><span class="code">&#9679; T08-A06</span><audio controls preload="none" src="Audio/T08-A06.mp3"></audio><button data-t="6.6">Part 1 &#9656;</button><button data-t="45.3">Part 2 &#9656;</button></div></div>`);
+slide("T08 \u00b7 8.6 FLOORS AND TIMES|PAGE 8",`<h2>8.6&nbsp; Floors and times</h2><div class="grow" style="flex-direction:row;gap:26px;align-items:center"><img class="fig" src="Illustrations/hotel.png" style="width:470px;"><div style="flex:1"><table class="tight"><tr><th>Say</th><th>Example</th></tr><tr><td><b>Times</b></td><td>Breakfast is from half past six to ten o&rsquo;clock.</td></tr><tr><td><b>Places</b></td><td>It&rsquo;s in the restaurant on the ground floor.</td></tr><tr><td><b>Open</b></td><td>The pool is open from seven in the morning to eight in the evening.</td></tr><tr><td><b>Free</b></td><td>The Wi-Fi is free. The password is river 2027.</td></tr></table><div class="tip" style="border-color:var(--coral)"><span class="lb">WATCH OUT</span><p>In British English the floor at street level is the ground floor. The next floor up is the first floor. Many hotels in Thailand use G for the ground floor.</p></div></div></div>`);
+slide("T08 \u00b7 8.6B \u00b7 ASK AND ANSWER|PAGE 8",`<h2>8.6B&nbsp; The information card &nbsp;·&nbsp; ask and answer</h2><div class="grow"><div class="cols"><div class="col"><table class="tight"><tr><th>Information card</th><th></th></tr><tr><td>Breakfast time</td><td><span class="rv ans">6.30–10.00</span></td></tr><tr><td>Breakfast place</td><td><span class="rv ans">the restaurant, ground floor</span></td></tr><tr><td>Pool</td><td><span class="rv ans">fifth floor (the roof)</span></td></tr><tr><td>Pool closes</td><td><span class="rv ans">8.00 p.m.</span></td></tr><tr><td>Wi-Fi password</td><td><span class="rv ans">river2027</span></td></tr><tr><td>Check-out</td><td><span class="rv ans">12 noon on 5 February</span></td></tr><tr><td>Meet tomorrow</td><td><span class="rv ans">8.55 a.m. in the lobby</span></td></tr></table></div><div class="col"><p class="qh">A GUEST ASKS &hellip; YOU ANSWER</p><table class="qa"><tr><td class="n">1</td><td>Where is breakfast?</td><td style="width:52%"><span class="rv ans">It&rsquo;s in the restaurant on the ground floor.</span></td></tr><tr><td class="n">2</td><td>Is the gym open at night?</td><td style="width:52%"><span class="rv ans">Yes, it&rsquo;s open twenty-four hours.</span></td></tr><tr><td class="n">3</td><td>What&rsquo;s the Wi-Fi password?</td><td style="width:52%"><span class="rv ans">It&rsquo;s river2027.</span></td></tr><tr><td class="n">4</td><td>Where can we leave our bags after check-out?</td><td style="width:52%"><span class="rv ans">In the luggage room next to reception.</span></td></tr></table></div></div><div class="au"><span class="code">&#9679; T08-A06</span><audio controls preload="none" src="Audio/T08-A06.mp3"></audio><button data-t="6.6">Part 1 &#9656;</button><button data-t="45.3">Part 2 &#9656;</button></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T08 \u00b7 8.7 POLITE REQUESTS|PAGE 9",`<h2>8.7&nbsp; Asking the hotel politely</h2><div class="grow"><img class="fig" src="Illustrations/requests.png" style="width:610px;margin:0 auto 14px"><table class="tight"><tr><th>Ask the hotel</th><th>Example</th></tr><tr><td><b>Could you &hellip; ?</b></td><td>Could you give Mrs Mehta a wake-up call at six?</td></tr><tr><td><b>Would it be possible to &hellip; ?</b></td><td>Would it be possible to have a late check-out?</td></tr><tr><td><b>Could we have &hellip; ?</b></td><td>Could we have an extra bed in room 3?</td></tr><tr><td><b>Is there &hellip; ?</b></td><td>Is there vegetarian food at breakfast?</td></tr></table></div>`);
+slide("T08 \u00b7 8.7 GUEST REQUESTS|PAGE 9",`<h2>8.7&nbsp; Model Dialogue 2 &mdash; three requests<button class="vbtn" onclick="playVid(&#39;Video/T08_D2_Guest_Requests.mp4&#39;)">&#9654; Video</button></h2><div class="grow"><div class="dlg cx"><div class="who k">SHIVANI</div><div class="ln">Alice, I have some requests from the group.</div><div class="who">ALICE</div><div class="ln">Of course. What do you need?</div><div class="who k">SHIVANI</div><div class="ln">Mr and Mrs Shah have a late flight on the fifth. Can they keep their room until four o&rsquo;clock?</div><div class="who k">SHIVANI</div><div class="ln">And five of us are vegetarian. Is there vegetarian food at breakfast?</div><div class="who k">SHIVANI</div><div class="ln">Oh, and I need a wake-up call at six on the third. We&rsquo;re going to Ayutthaya.</div><div class="who">ALICE</div><div class="ln">No problem. I&rsquo;ll call the hotel now.</div><div class="who h">LEON</div><div class="ln">Riverside Hotel, reservations. Leon speaking.</div><div class="who">ALICE</div><div class="ln">Hello, Leon. It&rsquo;s Alice from UTK Travel, about the Mehta group, R H four four seven one. I have three requests.</div><div class="who h">LEON</div><div class="ln">Of course. Go ahead.</div><div class="who">ALICE</div><div class="ln">Would it be possible to have a late check-out for room 2 on the fifth, until four o&rsquo;clock?</div><div class="who h">LEON</div><div class="ln">I&rsquo;m afraid four o&rsquo;clock is too late. We can offer two o&rsquo;clock free of charge, or four o&rsquo;clock for one thousand baht.</div><div class="who">ALICE</div><div class="ln">I&rsquo;ll ask them. Is there vegetarian food at breakfast? Five guests are vegetarian.</div><div class="who h">LEON</div><div class="ln">Yes, there are vegetarian dishes every morning. I&rsquo;ll tell the restaurant.</div><div class="who">ALICE</div><div class="ln">And could you give Mrs Mehta a wake-up call at six o&rsquo;clock on the third, please? She&rsquo;s in room 1.</div><div class="who h">LEON</div><div class="ln">Certainly. A wake-up call at six on the third, room 1.</div><div class="who">ALICE</div><div class="ln">Thank you, Leon.</div></div><div class="au"><span class="code">&#9679; T08-A07</span><audio controls preload="none" src="Audio/T08-A07.mp3"></audio></div></div>`);
+slide("T08 \u00b7 8.7B \u00b7 8.7C|PAGE 9",`<h2>8.7B&nbsp; What does the hotel say? &nbsp;·&nbsp; 8.7C</h2><div class="grow"><div class="cols"><div class="col"><table class="qa"><tr><td class="n">1</td><td>Late check-out until 4.00</td><td style="width:52%"><span class="rv ans">No. 2.00 free, or 4.00 for 1,000 baht</span></td></tr><tr><td class="n">2</td><td>Vegetarian breakfast</td><td style="width:52%"><span class="rv ans">Yes, every morning</span></td></tr><tr><td class="n">3</td><td>Wake-up call</td><td style="width:52%"><span class="rv ans">Yes, 6.00 on 3 February, room 1</span></td></tr></table></div><div class="col"><table class="qa"><tr><td class="n">1</td><td>Why do the Shahs want a late check-out?</td><td style="width:50%"><span class="rv ans">They have a late flight on the fifth.</span></td></tr><tr><td class="n">2</td><td>How many guests are vegetarian?</td><td style="width:50%"><span class="rv ans">five</span></td></tr><tr><td class="n">3</td><td>Why does Shivani need a wake-up call?</td><td style="width:50%"><span class="rv ans">The group is going to Ayutthaya.</span></td></tr></table></div></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T08 \u00b7 8.8 PASSING THE ANSWER BACK|PAGE 10",`<h2>8.8&nbsp; Passing the answer back</h2><div class="grow"><table class="tight"><tr><th>Say</th><th>Example</th></tr><tr><td><b>Good news</b></td><td>Good news. There&rsquo;s vegetarian food every morning.</td></tr><tr><td><b>The hotel says &hellip;</b></td><td>The hotel says the wake-up call is booked for six.</td></tr><tr><td><b>I&rsquo;m afraid &hellip; but &hellip;</b></td><td>I&rsquo;m afraid four o&rsquo;clock is too late, but you can stay until two for free.</td></tr><tr><td><b>Would you like &hellip; ?</b></td><td>Would you like to pay one thousand baht for four o&rsquo;clock?</td></tr></table><div class="tip" style="border-color:#000"><span class="lb">THE RULE</span><p>You do not say no yourself. Ask the hotel. Then give good news first, and bad news with <b>I&rsquo;m afraid &hellip; but &hellip;</b> and another choice.</p></div><div class="au"><span class="code">&#9679; T08-A08</span><audio controls preload="none" src="Audio/T08-A08.mp3"></audio><button data-t="6.4">Part 1 &#9656;</button><button data-t="48.7">Part 2 &#9656;</button></div></div>`);
+slide("T08 \u00b7 8.8A|PAGE 10",`<h2>8.8A&nbsp; Alice tells Shivani</h2><div class="grow"><div class="dlg"><div class="who">ALICE</div><div class="ln">Shivani, I spoke to the hotel. Good news: there&rsquo;s vegetarian food at breakfast every morning.</div><div class="who k">SHIVANI</div><div class="ln">Wonderful.</div><div class="who">ALICE</div><div class="ln">The hotel says your wake-up call is booked for six o&rsquo;clock on the third.</div><div class="who k">SHIVANI</div><div class="ln">Thank you.</div><div class="who">ALICE</div><div class="ln">I&rsquo;m afraid four o&rsquo;clock is too late for the Shahs, but they can stay until two o&rsquo;clock for free. Or they can pay one thousand baht and stay until four.</div><div class="who k">SHIVANI</div><div class="ln">I&rsquo;ll ask them. I think two o&rsquo;clock is fine.</div><div class="who">ALICE</div><div class="ln">Okay. Would you like me to tell the hotel?</div><div class="who k">SHIVANI</div><div class="ln">Yes, please. Thank you, Alice.</div></div><div class="au"><span class="code">&#9679; T08-A08</span><audio controls preload="none" src="Audio/T08-A08.mp3"></audio><button data-t="6.4">Part 1 &#9656;</button><button data-t="48.7">Part 2 &#9656;</button></div></div>`);
+slide("T08 \u00b7 8.8B \u00b7 8.8C|PAGE 10",`<h2>8.8B&nbsp; What does the hotel say? &nbsp;·&nbsp; 8.8C</h2><div class="grow"><table class="qa"><tr><td class="n">1</td><td>An extra bed in room 4</td><td style="width:46%"><span class="rv ans">Yes, but 600 baht a night</span></td></tr><tr><td class="n">2</td><td>Early check-in at nine in the morning</td><td style="width:46%"><span class="rv ans">No, but they can leave their bags</span></td></tr><tr><td class="n">3</td><td>A taxi to the airport at five</td><td style="width:46%"><span class="rv ans">Yes</span></td></tr></table><p class="qh"><br>8.8C</p><p style="font-size:19px"><span class="rv ans">I&rsquo;m afraid the pool is closed on the fourth, but it opens again on the fifth.</span></p><div class="au"><span class="code">&#9679; T08-A08</span><audio controls preload="none" src="Audio/T08-A08.mp3"></audio><button data-t="6.4">Part 1 &#9656;</button><button data-t="48.7">Part 2 &#9656;</button></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T08 \u00b7 PRACTICE B|PAGE 11",`<h2>Practice B &mdash; 8D&nbsp; Requests &nbsp;·&nbsp; 8F&nbsp; Order</h2><div class="grow"><div class="cols"><div class="col"><table class="qa"><tr><td class="n">1</td><td>___ give us a wake-up call at six?</td><td style="width:44%"><span class="rv ans">Could you</span></td></tr><tr><td class="n">2</td><td>___ check in early?</td><td style="width:44%"><span class="rv ans">Would it be possible to</span></td></tr><tr><td class="n">3</td><td>___ a gym in the hotel?</td><td style="width:44%"><span class="rv ans">Is there</span></td></tr><tr><td class="n">4</td><td>___ an extra bed, please?</td><td style="width:44%"><span class="rv ans">Could we have</span></td></tr></table></div><div class="col"><table class="qa"><tr><td class="n">1</td><td>&ldquo;And how many people?&rdquo;</td><td style="width:12%"><span class="rv ans">3</span></td></tr><tr><td class="n">2</td><td>&ldquo;Good morning. I&rsquo;d like to book some rooms for a group, please.&rdquo;</td><td style="width:12%"><span class="rv ans">1</span></td></tr><tr><td class="n">3</td><td>&ldquo;Let me check. Six rooms, from &hellip; Is that right?&rdquo;</td><td style="width:12%"><span class="rv ans">5</span></td></tr><tr><td class="n">4</td><td>&ldquo;For which dates?&rdquo;</td><td style="width:12%"><span class="rv ans">2</span></td></tr><tr><td class="n">5</td><td>&ldquo;Your confirmation number is RH 4471.&rdquo;</td><td style="width:12%"><span class="rv ans">4</span></td></tr></table></div></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T08 \u00b7 PRACTICE B \u00b7 8E|PAGE 11",`<h2>Practice B &mdash; 8E&nbsp; Tell the group</h2><div class="grow"><table class="qa"><tr><td class="n">1</td><td>&ldquo;Yes, there&rsquo;s a free shuttle to the MRT every hour.&rdquo;</td><td style="width:52%"><span class="rv ans">Good news. There&rsquo;s a free shuttle to the MRT every hour.</span></td></tr><tr><td class="n">2</td><td>&ldquo;Sorry, we have no sea-view rooms. We can give you a river view.&rdquo;</td><td style="width:52%"><span class="rv ans">I&rsquo;m afraid there are no sea-view rooms, but you can have a river view.</span></td></tr></table></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T08 \u00b7 ROLE PLAY|PAGE 12",`<h2>Role Play &mdash; book the rooms</h2><div class="grow">
+ <div class="clk" data-s="300" style="font-size:72px;margin:0 0 8px">05:00</div>
+ <div class="trow" style="margin-bottom:16px"><button class="btn sm ghost" onclick="setClock(240)">4 min</button>
+ <button class="btn sm ghost" onclick="setClock(300)">5 min</button><button class="btn sm ghost" onclick="setClock(420)">7 min</button>
+ <button class="btn gob" onclick="startStop()">Start</button></div><div class="rcs"><div class="rc" style="background:#FFE1DD"><h3>STUDENT A · UTK TRAVEL</h3><ul><li>Phone the hotel. Say who you are.</li><li>Book the rooms on your group card: dates, nights, room types.</li><li>Ask about breakfast. Write the confirmation number.</li><li>Make the group&rsquo;s request. Read everything back and check.</li></ul></div><div class="rc" style="background:#DDF1FF"><h3>STUDENT B · RIVERSIDE HOTEL</h3><ul><li>Answer the phone: Riverside Hotel, reservations.</li><li>Use the hotel card. Give the prices.</li><li>Give a confirmation number: RH and four numbers.</li><li>Answer the request. Use the rules on the hotel card.</li></ul></div></div></div>`);
+slide("T08 \u00b7 GROUP CARDS AND HOTEL CARD|PAGE 12",`<h2>Group cards (Student A) &nbsp;·&nbsp; hotel card (Student B)</h2><div class="grow"><div class="rcs"><div class="rc" style="background:#E3F9EE"><h3>GROUP 1</h3><ul><li><b>the Tan group, 7 people</b></li><li>10–13 March</li><li>2 twin · 1 triple</li><li>Request: a late check-out until 3.00 on the last day</li></ul></div><div class="rc" style="background:#FFF0C7"><h3>GROUP 2</h3><ul><li><b>the Silva group, 5 people</b></li><li>21–23 April</li><li>1 double · 1 triple</li><li>Request: an extra bed in the double room for a child</li></ul></div><div class="rc" style="background:#FFE1DD"><h3>GROUP 3</h3><ul><li><b>the Weber group, 9 people</b></li><li>30 June – 4 July</li><li>3 twin · 1 double · 1 single</li><li>Request: check-in at 10.00 in the morning</li></ul></div></div><table class="tight"><tr><th>Hotel card</th><th></th></tr><tr><td><b>Prices a night</b></td><td>single 2,400 · twin or double 2,800 · triple 3,600 baht · breakfast included</td></tr><tr><td><b>Check-in / check-out</b></td><td>from 2.00 p.m. / 12 noon</td></tr><tr><td><b>Late check-out</b></td><td>until 2.00 free · until 6.00 for 1,000 baht</td></tr><tr><td><b>Early check-in</b></td><td>not before 12 noon · guests can leave their bags</td></tr><tr><td><b>Extra bed</b></td><td>600 baht a night · only in twin and double rooms</td></tr></table></div>`);
+slide("T08 \u00b7 REVIEW|PAGE 13",`<h2>Review &mdash; 8G and 8H</h2><div class="grow"><div class="cols"><div class="col"><p class="qh">8G &nbsp; MATCH</p><table class="qa"><tr><td class="n">1</td><td>Does the price include breakfast?</td><td style="width:46%"><span class="rv ans">c  Yes, it does.</span></td></tr><tr><td class="n">2</td><td>For which dates?</td><td style="width:46%"><span class="rv ans">d  From the second to the fifth of February.</span></td></tr><tr><td class="n">3</td><td>How many people?</td><td style="width:46%"><span class="rv ans">a  Twelve.</span></td></tr><tr><td class="n">4</td><td>Can I have the name of the group?</td><td style="width:46%"><span class="rv ans">b  It&rsquo;s the Mehta group.</span></td></tr></table></div><div class="col"><p class="qh">8H &nbsp; YOUR REPLY</p><table class="qa"><tr><td class="n">1</td><td>The hotel says: &ldquo;Your confirmation number is RH 1093.&rdquo;</td><td style="width:54%"><span class="rv ans">Let me check. R H one zero nine three. Is that right?</span></td></tr><tr><td class="n">2</td><td>A guest asks: &ldquo;Where is breakfast?&rdquo;</td><td style="width:54%"><span class="rv ans">It&rsquo;s in the restaurant on the ground floor.</span></td></tr><tr><td class="n">3</td><td>A guest asks: &ldquo;Can I check out at four?&rdquo;</td><td style="width:54%"><span class="rv ans">I&rsquo;ll ask the hotel. / Would it be possible to have a late check-out until four?</span></td></tr><tr><td class="n">4</td><td>The hotel says no to an early check-in. Tell the guest.</td><td style="width:54%"><span class="rv ans">I&rsquo;m afraid the room isn&rsquo;t ready, but you can leave your bags.</span></td></tr></table></div></div></div><div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`);
+slide("T08 \u00b7 WEEKLY EXIT EXAM|PAGE 14",`<h2>Weekly Exit Exam &middot; WE08 &mdash; one point per level</h2><div class="grow"><table class="tight"><tr><th>Level</th><th>Task</th><th>Say</th></tr><tr><td><b>1 Words</b></td><td>Say the room type for four groups of guests.</td><td><span style="font-size:18px">&ldquo;a single room, a twin room, a double room, a triple room&rdquo;</span></td></tr><tr><td><b>2 Dates</b></td><td>The teacher gives two dates. Say them and count the nights.</td><td><span style="font-size:18px">&ldquo;From the second to the fifth of February. That&rsquo;s three nights.&rdquo;</span></td></tr><tr><td><b>3 Request</b></td><td>The teacher gives a guest&rsquo;s problem. Make one polite request to the hotel.</td><td><span style="font-size:18px">&ldquo;Would it be possible to &hellip; ? / Could you &hellip; ?&rdquo;</span></td></tr><tr><td><b>4 Exchange</b></td><td>Book rooms with the teacher (the hotel). Read the booking back and check.</td><td><span style="font-size:18px">&ldquo;Let me check. Three rooms, from &hellip; to &hellip; Confirmation number &hellip; Is that right?&rdquo;</span></td></tr></table><p class="note" style="margin-top:14px">Your teacher plays the hotel. One point per level. WE08 is one of ten Weekly Exit Exams, 4 points each, 40% of the course grade.</p></div>`);
+const INFO={
+"TOPIC 08 \u00b7 BOOKING ROOMS FOR A GROUP":`<h4>Purpose</h4><p>Opening slide. Topic 8 is taught on 26 January 2027.</p><h4>What to do</h4><ol><li>Show the picture: Alice phones the hotel for a group.</li><li>Say: students are UTK Travel staff. They book rooms for customers. They are not hotel receptionists.</li></ol><h4>Time</h4><p>Plan about 225 minutes. Practice A and B can be homework.</p>`,
+"T08 \u00b7 LEARNING OUTCOMES":`<h4>Purpose</h4><p>The six things students will be able to do. They tick them again in 8I (page 13).</p><h4>What to do</h4><ol><li>Read them together.</li></ol>`,
+"T08 \u00b7 KEY IDEA":`<h4>Purpose</h4><p>Dates, rooms, names: read them back. The same habit as the transfer in Topic 7.</p><h4>What to do</h4><ol><li>Ask: what happens if the hotel has the wrong dates? (twelve people with no beds)</li></ol><h4>Time</h4><p>Opener about 8 minutes</p>`,
+"T08 \u00b7 8.1 ROOM TYPES":`<h4>Purpose</h4><p>8.1 (page 2): five room words.</p><h4>What to do</h4><ol><li>Play T08-A01. Students repeat.</li><li>Draw beds on the board. Ask: twin or double?</li></ol><h4>Watch for</h4><p>Twin = two beds. Double = one big bed. Students often mix them up.</p>`,
+"T08 \u00b7 8.1 HOTEL WORDS":`<h4>Purpose</h4><p>8.1 (page 2): six hotel words.</p><h4>What to do</h4><ol><li>Continue T08-A01.</li><li>Ask: what time is check-out in most hotels?</li></ol><h4>Watch for</h4><p>Breakfast is included, not include.</p>`,
+"T08 \u00b7 8.1B \u00b7 8.1C":`<h4>Purpose</h4><p>Answers to 8.1B and 8.1C. Click or press A.</p>`,
+"T08 \u00b7 8.2 BOOKING FOR A GROUP":`<h4>Purpose</h4><p>Model Dialogue 1 (page 3): Alice phones Leon.</p><h4>What to do</h4><ol><li>Press <b>&#9654; Video</b> or play T08-A02 Part 1.</li><li>Part 2: students repeat Alice&rsquo;s lines.</li><li>Pairs read and swap.</li></ol><h4>Watch for</h4><p>Alice spells the group name with the NATO alphabet, as in Topic 2.</p>`,
+"T08 \u00b7 8.2C \u00b7 THE BOOKING CALL":`<h4>Purpose</h4><p>8.2C answers and the order of the call.</p><h4>What to do</h4><ol><li>Drill the order: who, what, dates, rooms, ask, check.</li></ol>`,
+"T08 \u00b7 8.3 DATES AND NIGHTS":`<h4>Purpose</h4><p>8.3 (page 4): ordinals and dates.</p><h4>What to do</h4><ol><li>Play T08-A03 Part 1 for repetition.</li></ol><h4>Watch for</h4><p>Students count days, not nights. 2 to 5 February is three nights.</p>`,
+"T08 \u00b7 NIGHTS COUNTER":`<h4>Purpose</h4><p>Tool. Choose a check-in and a check-out date. Students say the dates and the nights before you press Show the answer.</p><h4>What to do</h4><ol><li>Choose two dates.</li><li>A student says: From the &hellip; to the &hellip; That&rsquo;s &hellip; nights.</li><li>Press Show the answer.</li></ol><h4>Watch for</h4><p>The year is 2027, so February has 28 days.</p>`,
+"T08 \u00b7 8.3B \u00b7 8.3C":`<h4>Purpose</h4><p>Check 8.3B (T08-A03 Part 2) and 8.3C.</p>`,
+"T08 \u00b7 ROOMING LIST TOOL":`<h4>Purpose</h4><p>Tool. Drag the twelve names into the six rooms, or click a name and then a room.</p><h4>What to do</h4><ol><li>Students tell you where to put each person.</li><li>Press Check: a green room has the right number of people.</li><li>Shivani&rsquo;s list shows the answer from T08-A04.</li></ol><h4>Time</h4><p>Use before or after 8.4A.</p>`,
+"T08 \u00b7 8.4 THE ROOMING LIST":`<h4>Purpose</h4><p>8.4A answers (page 5).</p><h4>What to do</h4><ol><li>Play T08-A04 Part 1. Students complete the rooming list.</li></ol>`,
+"T08 \u00b7 8.4B \u00b7 8.4C":`<h4>Purpose</h4><p>8.4B and 8.4C answers.</p><h4>What to do</h4><ol><li>Play T08-A04 Part 2 for 8.4C.</li></ol><h4>Watch for</h4><p>Juliett has two t&rsquo;s in the NATO alphabet.</p>`,
+"T08 \u00b7 8.5 READING THE BOOKING BACK":`<h4>Purpose</h4><p>8.5 (page 6): the read-back in order.</p><h4>What to do</h4><ol><li>Play T08-A05 Part 1. Students repeat.</li><li>Pairs read the whole read-back to each other.</li></ol>`,
+"T08 \u00b7 8.5B \u00b7 8.5C":`<h4>Purpose</h4><p>Check 8.5B (T08-A05 Part 2) and 8.5C.</p>`,
+"T08 \u00b7 PRACTICE A":`<h4>Purpose</h4><p>Check 8A and 8B (page 7). Practice A can be homework.</p>`,
+"T08 \u00b7 PRACTICE A \u00b7 8C":`<h4>Purpose</h4><p>Check 8C (page 7). Students say why each line is wrong.</p>`,
+"T08 \u00b7 8.6 THE HOTEL":`<h4>Purpose</h4><p>8.6 (page 8): the hotel facilities.</p><h4>What to do</h4><ol><li>Read the table.</li><li>Play T08-A06 Part 1. Students repeat.</li></ol>`,
+"T08 \u00b7 8.6 FLOORS AND TIMES":`<h4>Purpose</h4><p>Floors and the four ways to give information.</p><h4>What to do</h4><ol><li>Point to each floor. Ask: where is the gym?</li></ol><h4>Watch for</h4><p>Ground floor and first floor. In British English the first floor is one floor up.</p>`,
+"T08 \u00b7 8.6B \u00b7 ASK AND ANSWER":`<h4>Purpose</h4><p>Check 8.6B (T08-A06 Part 2). Then pairs ask and answer the guest questions.</p>`,
+"T08 \u00b7 8.7 POLITE REQUESTS":`<h4>Purpose</h4><p>8.7 (page 9): four request forms.</p><h4>What to do</h4><ol><li>Read the forms. Ask for one more example of each.</li></ol><h4>Watch for</h4><p>Would it be possible to + plain verb.</p>`,
+"T08 \u00b7 8.7 GUEST REQUESTS":`<h4>Purpose</h4><p>Model Dialogue 2 (page 9).</p><h4>What to do</h4><ol><li>Press <b>&#9654; Video</b> or play T08-A07.</li><li>Pairs or groups of three read and swap.</li></ol><h4>Watch for</h4><p>Alice gives the confirmation number first when she calls the hotel again.</p>`,
+"T08 \u00b7 8.7B \u00b7 8.7C":`<h4>Purpose</h4><p>Check 8.7B and 8.7C.</p>`,
+"T08 \u00b7 8.8 PASSING THE ANSWER BACK":`<h4>Purpose</h4><p>8.8 (page 10): how to give the hotel&rsquo;s answer to the guest.</p><h4>What to do</h4><ol><li>Read the forms.</li><li>Ask: why does Alice not say no herself?</li></ol>`,
+"T08 \u00b7 8.8A":`<h4>Purpose</h4><p>8.8A: Alice tells Shivani. T08-A08 Part 1.</p><h4>What to do</h4><ol><li>Play Part 1. Pairs read and swap.</li></ol>`,
+"T08 \u00b7 8.8B \u00b7 8.8C":`<h4>Purpose</h4><p>Check 8.8B (T08-A08 Part 2) and 8.8C.</p>`,
+"T08 \u00b7 PRACTICE B":`<h4>Purpose</h4><p>Check 8D and 8F (page 11). Practice B can be homework.</p>`,
+"T08 \u00b7 PRACTICE B \u00b7 8E":`<h4>Purpose</h4><p>Check 8E. Students start with Good news or I&rsquo;m afraid &hellip; but &hellip;.</p>`,
+"T08 \u00b7 ROLE PLAY":`<h4>Purpose</h4><p>Role Play (page 12). Pairs, then change roles with a new group card.</p><h4>What to do</h4><ol><li>Student A has a group card. Student B uses the hotel card only.</li><li>Start the timer.</li><li>Listen for: dates and nights, breakfast, one polite request, the read-back.</li></ol><h4>Time</h4><p>About 25 minutes. Run WE08 at the same time.</p>`,
+"T08 \u00b7 GROUP CARDS AND HOTEL CARD":`<h4>Purpose</h4><p>The three group cards and the hotel card, for checking after the role play.</p><h4>Answers</h4><p>Group 1: three nights. Group 2: two nights. Group 3: four nights.</p>`,
+"T08 \u00b7 REVIEW":`<h4>Purpose</h4><p>Check 8G and 8H (page 13). 8I is a self-check.</p>`,
+"T08 \u00b7 WEEKLY EXIT EXAM":`<h4>Purpose</h4><p>WE08 (page 14). 4 points, one per level. The ten exams make 40% of the course grade.</p><h4>What to do</h4><ol><li>Each student speaks to you alone, about 2 minutes. You play the hotel.</li><li>Level 3: read a request from a group card.</li></ol>`};
+
+// ---------- engine ----------
+const stage=document.getElementById('stage');
+stage.innerHTML=S.map((s,i)=>{
+ const[l,r]=s.k.split('|');
+ return `<section class="slide" id="s${i}">
+  <div class="kick"><span>${l}</span><span class="r">${r||''}</span></div>${s.h}</section>`;
+}).join('')+`<div id="bar"></div><div id="crs">1253205 · ENGLISH CONVERSATION IN SERVICE</div>
+ <div id="help">&#8592; &#8594; · A answers · I info · F fullscreen</div><div id="pg"></div>
+ <button id="ibtn" title="Teacher info (I)" onclick="togInfo()">i</button><div id="ipanel"></div>`;
+
+let n=0;const N=S.length;
+function show(i){
+ n=Math.max(0,Math.min(N-1,i));
+ document.querySelectorAll('.slide').forEach((el,j)=>el.classList.toggle('cur',j===n));
+ document.getElementById('pg').textContent=`T08 · ${String(n+1).padStart(2,'0')} / ${N}`;
+ document.getElementById('bar').style.width=((n+1)/N*100)+'%';
+ document.querySelectorAll('audio').forEach(a=>a.pause());
+ location.hash=n+1;
+ const ip=document.getElementById('ipanel');if(ip&&ip.classList.contains('on'))paintInfo();
+ {const ck=document.querySelector('#s'+n+' .clk');if(ck&&typeof setClock==='function')setClock(+ck.dataset.s);}
+}
+function togAns(b){b.closest('.slide').classList.toggle('on');}
+function paintInfo(){
+ const k=S[n].k.split('|')[0], p=document.getElementById('ipanel');
+ p.innerHTML=`<div class="ih">TEACHER INFO &nbsp;·&nbsp; SLIDE ${n+1}</div>`+(INFO[k]||'<p>No notes for this slide.</p>')+
+  `<p class="ix">Press I or Esc to close.</p>`;
+}
+function togInfo(force){
+ const p=document.getElementById('ipanel'),b=document.getElementById('ibtn');
+ const on=force===undefined?!p.classList.contains('on'):force;
+ if(on)paintInfo();
+ p.classList.toggle('on',on);b.classList.toggle('on',on);
+}
+addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')show(n+1);
+ else if(e.key==='ArrowLeft'||e.key==='PageUp')show(n-1);
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(N-1);
+ else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+ else if(e.key==='a'||e.key==='A'){document.getElementById('s'+n).classList.toggle('on');}
+ else if(e.key==='i'||e.key==='I'){togInfo();}
+ else if(e.key==='Escape'){togInfo(false);}
+});
+document.querySelectorAll('.rv').forEach(el=>el.addEventListener('click',()=>el.classList.toggle('on')));
+document.querySelectorAll('.au button').forEach(b=>b.addEventListener('click',()=>{
+ const a=b.parentElement.querySelector('audio');a.currentTime=parseFloat(b.dataset.t);a.play();
+}));
+
+
+
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function ord(n){const w=['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth','thirteenth','fourteenth','fifteenth','sixteenth','seventeenth','eighteenth','nineteenth','twentieth'];
+ if(n<=20)return w[n];if(n==30)return 'thirtieth';const t=n<30?'twenty':'thirty';return t+'-'+w[n%10];}
+function ncFill(){[['d1',2],['d2',5]].forEach(([id,v])=>{const s=document.getElementById(id);s.innerHTML=Array.from({length:31},(_,i)=>`<option ${i+1==v?'selected':''}>${i+1}</option>`).join('');s.onchange=ncHide;});
+ ['m1','m2'].forEach(id=>{const s=document.getElementById(id);s.innerHTML=MON.map((m,i)=>`<option value="${i}" ${i==1?'selected':''}>${m}</option>`).join('');s.onchange=ncHide;});}
+function ncHide(){document.getElementById('nout2').textContent='';document.getElementById('nn').textContent='';}
+function ncShow(){const g=id=>+document.getElementById(id).value;const a=new Date(2027,g('m1'),g('d1')),b=new Date(2027,g('m2'),g('d2'));
+ const n=Math.round((b-a)/864e5);const o=document.getElementById('nout2'),z=document.getElementById('nn');
+ if(a.getDate()!=g('d1')||b.getDate()!=g('d2')){o.textContent='That date does not exist in 2027.';z.textContent='';return;}
+ if(n<=0){o.textContent='Check-out must be after check-in.';z.textContent='';return;}
+ const s1=a.getMonth()==b.getMonth()?`From the ${ord(a.getDate())} to the ${ord(b.getDate())} of ${MON[b.getMonth()]}.`:`From the ${ord(a.getDate())} of ${MON[a.getMonth()]} to the ${ord(b.getDate())} of ${MON[b.getMonth()]}.`;
+ const NW=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen'];o.textContent=s1+` That’s ${n==1?'one night':(NW[n]||n)+' nights'}.`;z.textContent=n+(n==1?' night':' nights');}
+const RMS=[["1", "single", 1], ["2", "double", 2], ["3", "triple", 3], ["4", "twin", 2], ["5", "twin", 2], ["6", "twin", 2]];
+const RNAMES=["Mrs Shivani Mehta", "Mr Raj Shah", "Mrs Priya Shah", "Mr Arjun Rao", "Mrs Meera Rao", "Miss Anika Rao", "Mr Vikram Nair", "Mr Rohan Das", "Mrs Kavita Iyer", "Mrs Sunita Joshi", "Mr Amit Patel", "Mr Dev Kapoor"];
+const RANS={"Mrs Shivani Mehta": "1", "Mr Raj Shah": "2", "Mrs Priya Shah": "2", "Mr Arjun Rao": "3", "Mrs Meera Rao": "3", "Miss Anika Rao": "3", "Mr Vikram Nair": "4", "Mr Rohan Das": "4", "Mrs Kavita Iyer": "5", "Mrs Sunita Joshi": "5", "Mr Amit Patel": "6", "Mr Dev Kapoor": "6"};
+let rPlace={},rSel=null;
+function rmPaint(){const pool=document.getElementById('rpool');if(!pool)return;
+ const chip=n=>`<span class="nm ${rSel==n?'sel':''}" draggable="true" ondragstart="event.dataTransfer.setData('text',this.dataset.n)" data-n="${n}" onclick="event.stopPropagation();rSel=(rSel==this.dataset.n?null:this.dataset.n);rmPaint()">${n.replace(/^(Mr|Mrs|Miss) /,'')}</span>`;
+ pool.innerHTML=RNAMES.filter(n=>!rPlace[n]).map(chip).join('')||'<span style="color:#777;font-size:15px">All names are in rooms.</span>';
+ pool.ondragover=e=>e.preventDefault();pool.ondrop=e=>{e.preventDefault();delete rPlace[e.dataTransfer.getData('text')];rmPaint();};
+ pool.onclick=()=>{if(rSel){delete rPlace[rSel];rSel=null;rmPaint();}};
+ document.getElementById('rooms').innerHTML=RMS.map(([r,t,c])=>`<div class="rm" data-r="${r}" ondragover="event.preventDefault()" ondrop="event.preventDefault();rPlace[event.dataTransfer.getData('text')]=this.dataset.r;rmPaint()" onclick="if(rSel){rPlace[rSel]=this.dataset.r;rSel=null;rmPaint()}"><b>ROOM ${r} · ${t.toUpperCase()} (${c})</b><div class="in">${RNAMES.filter(n=>rPlace[n]==r).map(chip).join('')}</div></div>`).join('');}
+function rmCheck(){let good=0;RMS.forEach(([r,t,c])=>{const k=RNAMES.filter(n=>rPlace[n]==r).length;const el=document.querySelector(`.rm[data-r="${r}"]`);el.classList.toggle('ok',k==c);el.classList.toggle('bad',k!=c);if(k==c)good++;});
+ const left=RNAMES.filter(n=>!rPlace[n]).length;document.getElementById('rmsg').textContent=good==RMS.length?'Every room has the right number of people. Now read the list back.':`${good} of ${RMS.length} rooms are right.`+(left?` ${left} names are not in a room yet.`:'');}
+function rmAnswer(){rPlace={...RANS};rSel=null;rmPaint();rmCheck();}
+function rmReset(){rPlace={};rSel=null;rmPaint();document.getElementById('rmsg').textContent='';}
+setTimeout(()=>{if(document.getElementById('d1'))ncFill();rmPaint();},0);
+
+// timer
+let cur=360,left=360,tick=null;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function paint(){document.querySelectorAll('.clk').forEach(c=>c.textContent=fmt(left));}
+function setClock(s){cur=s;left=s;stopT();paint();}
+function stopT(){clearInterval(tick);tick=null;document.querySelectorAll('.gob').forEach(g=>g.textContent='Start');}
+function startStop(){
+ if(tick){stopT();return;}
+ document.querySelectorAll('.gob').forEach(g=>g.textContent='Pause');
+ tick=setInterval(()=>{if(left>0){left--;paint();if(left===0){beep();stopT();}}},1000);
+}
+function beep(){try{const ac=new (window.AudioContext||window.webkitAudioContext)();
+ const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);
+ o.frequency.value=880;g.gain.setValueAtTime(.4,ac.currentTime);
+ g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+1.2);o.start();o.stop(ac.currentTime+1.2);}catch(e){}}
+
+
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);
+ stage.style.transform=`translate(-50%,-50%) scale(${k})`;}
+addEventListener('resize',fit);fit();
+show(parseInt(location.hash.slice(1)||1)-1);
+
+// dialogue video
+function playVid(src){const o=document.getElementById('vov'),v=document.getElementById('vpl');v.src=src;o.classList.add('on');v.currentTime=0;v.play().catch(()=>{});}
+function closeVid(){const o=document.getElementById('vov'),v=document.getElementById('vpl');v.pause();o.classList.remove('on');}
+document.addEventListener('keydown',e=>{const o=document.getElementById('vov');if(!o||!o.classList.contains('on'))return;
+ if(e.key==='Escape'){closeVid();}e.stopImmediatePropagation();},true);
+
+</script>
+<div id="vov" onclick="if(event.target===this)closeVid()"><button class="x" onclick="closeVid()" title="Close (Esc)">&times;</button><video id="vpl" controls playsinline></video></div>
+</body>
+</html>

@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T02 · Handling Tour Enquiries &amp; Telephone Bookings — 1253205 English Conversation in Service</title>
+<style>
+@font-face{font-family:'Google Sans Flex';src:url('Fonts/GoogleSansFlex-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Google Sans Flex';src:url('Fonts/GoogleSansFlex-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'GSF Semi';src:url('Fonts/GoogleSansFlexSemiBold-Regular.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Andika';src:url('Fonts/Andika-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Andika';src:url('Fonts/Andika-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Charis SIL';src:url('Fonts/CharisSIL-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+
+:root{--ink:#000;--mid:#666;--rule:#a6a6a6;--pale:#ededed}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1c1c1c;overflow:hidden}
+body{font-family:'Google Sans Flex',Arial,sans-serif;color:var(--ink)}
+#stage{width:1280px;height:720px;background:#fff;position:absolute;top:50%;left:50%;transform-origin:center;box-shadow:0 0 60px rgba(0,0,0,.5)}
+.slide{position:absolute;inset:0;padding:54px 70px 64px;display:none;flex-direction:column}
+.slide.cur{display:flex}
+.phon{font-family:'Andika',sans-serif}
+.ipa{font-family:'Charis SIL',serif}
+.semi{font-family:'GSF Semi',sans-serif}
+
+.kick{font-family:'GSF Semi';font-size:15px;letter-spacing:.22em;color:var(--ink);border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:26px;display:flex;justify-content:space-between}
+.kick .r{color:var(--mid);letter-spacing:.14em}
+h1{font-size:54px;font-weight:700;line-height:1.06;letter-spacing:-.01em}
+h2{font-size:36px;font-weight:700;line-height:1.12;margin-bottom:8px}
+.sub{font-size:21px;color:var(--mid);margin-top:14px}
+.lead{font-size:20px;line-height:1.45;max-width:1010px}
+.note{font-size:17px;color:var(--mid)}
+.grow{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+
+#bar{position:absolute;left:0;bottom:0;height:4px;background:#000;width:0;transition:width .25s}
+#pg{position:absolute;right:70px;bottom:22px;font-family:'GSF Semi';font-size:14px;letter-spacing:.18em;color:var(--mid)}
+#crs{position:absolute;left:70px;bottom:22px;font-family:'GSF Semi';font-size:14px;letter-spacing:.18em;color:var(--mid)}
+#help{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;font-size:13px;color:#bbb;letter-spacing:.08em}
+
+table{border-collapse:collapse;width:100%}
+th{font-family:'GSF Semi';font-size:16px;text-align:left;background:var(--pale);border-top:3px solid #000;border-bottom:1.5px solid #000;padding:9px 14px}
+td{border-bottom:1px solid var(--rule);padding:8px 14px;font-size:21px}
+tr:last-child td{border-bottom:3px solid #000}
+table.tight td{padding:6px 14px;font-size:20px}
+
+.au{display:flex;align-items:center;gap:14px;margin-top:20px;border-top:1px solid var(--rule);padding-top:14px}
+.au .code{font-family:'GSF Semi';font-size:15px;letter-spacing:.12em;white-space:nowrap}
+.au audio{height:36px;flex:1;max-width:430px}
+.au button{font-family:'GSF Semi';font-size:14px;letter-spacing:.06em;background:#fff;border:1.5px solid #000;padding:7px 14px;cursor:pointer}
+.au button:hover{background:#000;color:#fff}
+.au .rd{font-size:14px;color:var(--mid);font-style:italic}
+.au .rd.sm{font-size:12.5px}
+.au.read{border-top-style:dashed}
+
+.btn{font-family:'GSF Semi';font-size:15px;letter-spacing:.08em;background:#000;color:#fff;border:1.5px solid #000;padding:9px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:#000}
+.btn:hover{opacity:.82}
+.btn.sm{font-size:13px;padding:6px 13px}
+
+.rv{color:transparent;background:var(--pale);border-bottom:2px dashed var(--rule);border-radius:3px;cursor:pointer;padding:0 5px;transition:background .12s}
+.rv:hover{background:#dcdcdc}
+.on .rv,.rv.on{color:inherit;background:transparent;border-bottom:2px solid #000;cursor:default}
+.ans{font-weight:700}
+
+.cols{display:flex;gap:44px}.col{flex:1}
+.vgrid.sm img{height:52px}
+.vgrid.sm .cap{font-size:15px}
+.vgrid.sm .ltr{font-size:14px}
+table.vt td{border-bottom:1px solid #e4e4e4;padding:7px 10px 7px 0;vertical-align:top}
+table.vt td.c{text-align:center;width:62px}
+.bigrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.chip{font-family:'Andika';font-size:30px;border:2px solid #000;padding:8px 16px;cursor:pointer;background:#fff}
+.chip:hover{background:#000;color:#fff}
+.chip.on{background:#000;color:#fff}
+.out{font-family:'Andika';font-size:30px;text-align:center;border:2px solid #000;padding:16px;min-height:72px;margin-top:12px}
+.out .hint{font-family:'Google Sans Flex';font-size:16px;color:var(--mid);display:block;margin-top:6px}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 50px;font-size:23px}
+.items .n{font-family:'GSF Semi';margin-right:10px}
+
+.tip{border-left:5px solid #000;padding:8px 0 8px 20px;margin-top:12px}
+.tip .lb{font-family:'GSF Semi';font-size:13px;letter-spacing:.2em}
+.tip p{font-size:19px;margin-top:4px}
+
+/* dialogue */
+.dlg{display:grid;grid-template-columns:118px 1fr;row-gap:6px;column-gap:16px;font-size:20px;line-height:1.35}
+.dlg .who{font-family:'GSF Semi';font-size:14px;letter-spacing:.14em;padding-top:4px}
+.dlg .who.k{color:var(--mid)}
+.dlg .ln{border-bottom:1px solid #e4e4e4;padding-bottom:8px}
+.dlg .ln b{font-weight:700}
+
+/* NATO board */
+#nato{display:grid;grid-template-columns:repeat(9,1fr);gap:8px}
+#nato button{font-family:'GSF Semi';font-size:15px;padding:8px 0 6px;background:#fff;border:1.5px solid #000;cursor:pointer;line-height:1.15}
+#nato button .L{display:block;font-family:'Andika';font-size:26px;font-weight:700}
+#nato button .W{display:block;font-size:14px;color:var(--mid);visibility:hidden}
+#nato button.open{background:#000;color:#fff}
+#nato button.open .W{visibility:visible;color:#ddd}
+.slide.on #nato button .W{visibility:visible}
+
+/* spell-back trainer */
+#sp{display:flex;flex-direction:column;align-items:center;gap:4px}
+#spword{font-family:'Andika';font-size:52px;font-weight:700;letter-spacing:.18em}
+#spout{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;min-height:118px;margin-top:14px}
+.chip{border:1.5px solid #000;padding:8px 16px;font-size:21px}
+.chip .l{font-family:'Andika';font-weight:700;margin-right:8px}
+.chip.pend{border-style:dashed;border-color:var(--rule);color:#fff}
+#spsay{font-size:19px;color:var(--mid);min-height:26px;text-align:center}
+
+/* enquiry form */
+.efrm{border:2.5px solid #000;padding:16px 26px;margin:20px 0 2px}
+.efrm .hd{font-family:'GSF Semi';font-size:14px;letter-spacing:.2em;border-bottom:1.5px solid #000;padding-bottom:7px;margin-bottom:8px}
+.efrm .row{display:grid;grid-template-columns:260px 1fr;font-size:21px;padding:5px 0;border-bottom:1px solid var(--rule)}
+.efrm .row:last-child{border-bottom:none}
+.efrm .lb{font-family:'GSF Semi';font-size:16px;letter-spacing:.06em;padding-top:3px}
+
+/* role cards */
+.rcs{display:flex;gap:30px}
+.rc{flex:1;border:2px solid #000;padding:18px 22px}
+.rc h3{font-family:'GSF Semi';font-size:14px;letter-spacing:.16em;border-bottom:1.5px solid #000;padding-bottom:8px;margin-bottom:10px;font-weight:400}
+.rc li{font-size:18px;line-height:1.5;margin-left:18px;margin-bottom:4px}
+
+#clock{font-family:'GSF Semi';font-size:132px;letter-spacing:.04em;text-align:center;margin:4px 0 18px;font-variant-numeric:tabular-nums}
+.trow{display:flex;gap:12px;justify-content:center}
+
+img.fig{display:block;margin:0 auto}
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 26px;text-align:center}
+.vgrid .cap{font-size:19px;margin-top:4px}
+.vgrid .ltr{font-family:'GSF Semi';font-size:15px;color:var(--mid)}
+.vgrid img{height:88px}
+/* teacher info */
+#ibtn{position:absolute;top:14px;right:16px;width:34px;height:34px;border-radius:50%;border:2px solid #000;background:#fff;
+ font-family:'Charis SIL',Georgia,serif;font-style:italic;font-weight:700;font-size:20px;line-height:28px;text-align:center;cursor:pointer;z-index:20;padding:0}
+#ibtn:hover,#ibtn.on{background:#000;color:#fff}
+#ipanel{position:absolute;top:0;right:0;bottom:0;width:520px;background:#fff;border-left:3px solid #000;box-shadow:-18px 0 40px rgba(0,0,0,.18);
+ padding:58px 34px 40px 32px;overflow-y:auto;display:none;z-index:15;font-family:'Google Sans Flex',Tahoma,sans-serif}
+#ipanel.on{display:block}
+#ipanel .ih{font-family:'GSF Semi';font-size:13px;letter-spacing:.2em;color:var(--mid);border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:4px}
+#ipanel h4{font-family:'GSF Semi';font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:16px 0 4px}
+#ipanel p,#ipanel li{font-size:17px;line-height:1.5}
+#ipanel ol{padding-left:22px}
+#ipanel li{margin-bottom:4px}
+#ipanel .ix{font-size:13px;color:var(--mid);margin-top:22px}
+.qa{width:100%;border-collapse:collapse}
+.qa td{border-bottom:1px solid var(--rule);padding:7px 12px;font-size:20px;vertical-align:top}
+.qa td.n{font-family:'GSF Semi';width:44px}
+.qh{font-family:'GSF Semi';font-size:15px;letter-spacing:.18em;margin:0 0 10px}
+
+
+/* dialogue video */
+.vbtn{font-family:'GSF Semi',sans-serif;font-size:15px;letter-spacing:.06em;margin-left:18px;vertical-align:middle;
+ padding:7px 16px;border:2px solid #000;border-radius:20px;background:#FFC23D;cursor:pointer}
+.vbtn:hover{background:#000;color:#fff}
+#vov{position:fixed;inset:0;background:rgba(10,14,30,.88);display:none;align-items:center;justify-content:center;z-index:99}
+#vov.on{display:flex}
+#vov video{width:min(88vw,calc(78vh*16/9));border-radius:12px;background:#000}
+#vov .x{position:absolute;top:22px;right:30px;font-size:30px;line-height:1;width:48px;height:48px;border-radius:50%;border:0;background:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+// ---------- audio ----------
+const AU = {
+ A01:{f:'Audio/T02-A01.mp3',parts:[]},
+ A02:{f:'Audio/T02-A02.mp3',parts:[['Part 1',5.8],['Part 2',44.7]]},
+ A03:{f:'Audio/T02-A03.mp3',parts:[['Part 1',6.1],['Part 2',129.8]]},
+ A04:{f:'Audio/T02-A04.mp3',parts:[['Part 1',6.5],['Part 2',36.7]]},
+ A05:{f:'Audio/T02-A05.mp3',parts:[]},
+ A06:{f:'Audio/T02-A06.mp3',parts:[]},
+ A07:{f:'Audio/T02-A07.mp3',parts:[['Part 1',6.7],['Part 2',49.0],['Part 3',106.4]]},
+ A08:{f:'Audio/T02-A08.mp3',parts:[]},
+ A09:{f:'Audio/T02-A09.mp3',parts:[['Part 1',6.6],['Part 2',51.0],['Part 3',126.4]]},
+ A10:{f:'Audio/T02-A10.mp3',parts:[['Part 1',5.9],['Part 2',68.3]]},
+ A11:{f:'Audio/T02-A11.mp3',parts:[]},
+ A12:{f:'Audio/T02-A12.mp3',parts:[['Part 1',6.8],['Part 2',37.9],['Part 3',94.6]]},
+ A13:{f:'Audio/T02-A13.mp3',parts:[['Part 1',7.0],['Part 2',48.2],['Part 3',92.8]]},
+ A14:{f:'Audio/T02-A14.mp3',parts:[['Part 1',6.2],['Part 2',61.2],['Part 3',91.5]]},
+ A15:{f:'Audio/T02-A15.mp3',parts:[]},
+ A16:{f:'Audio/T02-A16.mp3',parts:[['Part 1',6.2],['Part 2',44.0],['Part 3',73.8]]},
+ A17:{f:'Audio/T02-A17.mp3',parts:[['Part 1',6.5],['Part 2',22.2]]}
+};
+function au(code){
+ const a=AU[code];
+ return `<div class="au"><span class="code">&#9679; T02-${code}</span><audio controls preload="none" src="${a.f}"></audio>`+
+  a.parts.map(p=>`<button data-t="${p[1]}">${p[0]} &#9656;</button>`).join('')+`</div>`;
+}
+const P=s=>`<span class="phon">${s}</span>`;
+const RV=s=>`<span class="rv ans">${s}</span>`;
+const ansBtn=`<div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn ghost" onclick="togAns(this)">Answers&nbsp;&#8862;</button></div>`;
+const CO='UTK Travel';
+const NATO={A:'Alfa',B:'Bravo',C:'Charlie',D:'Delta',E:'Echo',F:'Foxtrot',G:'Golf',H:'Hotel',I:'India',J:'Juliett',
+ K:'Kilo',L:'Lima',M:'Mike',N:'November',O:'Oscar',P:'Papa',Q:'Quebec',R:'Romeo',S:'Sierra',T:'Tango',
+ U:'Uniform',V:'Victor',W:'Whiskey',X:'X-ray',Y:'Yankee',Z:'Zulu'};
+const spellNato=w=>w.split('').map(c=>`${c} for ${NATO[c]}`).join(', ');
+function dlg(rows){
+ return `<div class="dlg">`+rows.map(([w,t])=>
+  `<div class="who${w==='Caller'?' k':''}">${w.toUpperCase()}</div><div class="ln">${t}</div>`).join('')+`</div>`;
+}
+const D1=[
+ ['Clerk',`Good morning. <b>${CO}</b>. How can I help you?`],
+ ['Caller','Hello. I&rsquo;d like to ask about a day tour to Ayutthaya.'],
+ ['Clerk','Certainly. Can I have your name, please?'],
+ ['Caller','Yes. It&rsquo;s Anna Baker.'],
+ ['Clerk','How do you spell your surname?'],
+ ['Caller','B &ndash; A &ndash; K &ndash; E &ndash; R.'],
+ ['Clerk','Thank you. Let me repeat that. <b>B for Bravo, A for Alfa, K for Kilo, E for Echo, R for Romeo.</b> Is that right?'],
+ ['Caller','Yes, that&rsquo;s right.']
+];
+const D2=[
+ ['Clerk','Thank you, Ms Baker. <b>What</b> is your telephone number?'],
+ ['Caller','It&rsquo;s 081 234 5678.'],
+ ['Clerk','Sorry, can you say that again?'],
+ ['Caller','081 234 5678.'],
+ ['Clerk','Thank you. <b>Which</b> date would you like?'],
+ ['Caller','The fifth of March.'],
+ ['Clerk','And <b>how many</b> people are travelling?'],
+ ['Caller','Four people.'],
+ ['Clerk','So that&rsquo;s the fifth of March, four people. Is that right?'],
+ ['Caller','Yes, that&rsquo;s right.']
+];
+
+// ---------- slides ----------
+const S=[];
+function slide(kick,html){S.push({k:kick,h:html});}
+
+slide('TOPIC 02 · TELEPHONE ENGLISH|1253205 · ENGLISH CONVERSATION IN SERVICE',`
+ <div class="grow">
+  <h1>Handling Tour Enquiries<br>&amp; Telephone Bookings</h1>
+  <p class="sub">Letters, numbers and confirming booking details by telephone</p>
+  <p class="note" style="margin-top:44px">Student Book pages 1&ndash;21 &nbsp;·&nbsp; Audio T02-A01 &ndash; T02-A17</p>
+ </div>`);
+
+slide('T02 · LEARNING OUTCOMES|PAGE 1',`
+ <h2>By the end of this topic, you can&hellip;</h2>
+ <div class="grow"><ol style="font-size:22px;line-height:1.75;padding-left:34px">
+  <li>answer the telephone and introduce the travel company</li>
+  <li>spell a name or a booking code with the NATO alphabet</li>
+  <li>say and write a telephone number, digit by digit</li>
+  <li>hear the difference between <b>thirteen</b> and <b>thirty</b>, and check which one it was</li>
+  <li>say and write a date, a time and a number of passengers</li>
+  <li>confirm every detail back, correct a mistake, and complete an enquiry form</li>
+ </ol></div>`);
+
+slide('T02 · KEY IDEA|PAGE 1',`
+ <h2>The caller cannot see you. Spell it, then confirm it.</h2>
+ <div class="grow"><div class="cols" style="align-items:stretch">
+  <div class="col" style="border:2px solid #000;padding:20px 24px">
+   <p class="semi" style="font-size:15px;letter-spacing:.18em">THE CALLER</p>
+   <p style="font-size:21px;line-height:1.5;margin-top:10px">telephones the company, asks about a tour, and gives the information.
+   Most callers do <b>not</b> know the code words. They say the letters only.</p>
+  </div>
+  <div class="col" style="border:2px solid #000;padding:20px 24px;background:var(--pale)">
+   <p class="semi" style="font-size:15px;letter-spacing:.18em">THE TRAVEL CLERK &mdash; YOU</p>
+   <p style="font-size:21px;line-height:1.5;margin-top:10px">answers the telephone, writes the information, and <b>repeats the name back with code words</b>
+   to check it before it goes into the system.</p>
+  </div>
+ </div>
+ <div class="tip"><span class="lb">FROM TOPIC 1 TO TOPIC 2</span>
+  <p>Topic 1 went from letters to sounds to words. Topic 2 adds the other half of a booking: the numbers.</p></div>
+ </div>`);
+
+slide('T02 · 2.1 TELEPHONE WORDS AND PHRASES|PAGE 2',`
+ <h2>2.1&nbsp; Listen and repeat <span class="note" style="font-size:19px">(Exercise 2.1A)</span></h2>
+ <div class="grow"><div class="vgrid">
+  ${[['w2_phone','a call','a'],['w2_note','a booking','b'],['w2_calendar','a date','c'],['w2_group','passengers','d'],
+     ['w2_form','an enquiry','e'],['w2_plane','a tour','f'],['w2_clock','the time','g'],['w2_office','the office','h']]
+    .map(([f,w,l])=>`<div><img src="Illustrations/${f}.svg" alt="${w}"><div class="ltr">${l}</div><div class="cap">${w}</div></div>`).join('')}
+ </div>${au('A01')}</div>`);
+
+slide('T02 · 2.1B MATCH THE MEANING|PAGE 2',`
+ <h2>2.1B&nbsp; Match the meaning to the word <span class="note" style="font-size:19px">Two letters are not used.</span></h2>
+ <div class="grow">
+ <div class="vgrid sm" style="margin-bottom:18px">${[['w2_phone','a call','a'],['w2_note','a booking','b'],['w2_calendar','a date','c'],['w2_group','passengers','d'],['w2_form','an enquiry','e'],['w2_plane','a tour','f'],['w2_clock','the time','g'],['w2_office','the office','h']].map(([f,w,l])=>`<div><img src="Illustrations/${f}.svg" alt="${w}"><div class="ltr">${l}</div><div class="cap">${w}</div></div>`).join('')}</div>
+ <table class="vt" style="font-size:20px">
+  <tr><td>1&nbsp; the day, the month and the year</td><td class="c">${RV('c')}</td>
+      <td>4&nbsp; a trip with a guide</td><td class="c">${RV('f')}</td></tr>
+  <tr><td>2&nbsp; the people who travel on the tour</td><td class="c">${RV('d')}</td>
+      <td>5&nbsp; when a customer telephones you</td><td class="c">${RV('a')}</td></tr>
+  <tr><td>3&nbsp; a question about a tour, before anyone books</td><td class="c">${RV('e')}</td>
+      <td>6&nbsp; a place on a tour kept for a customer</td><td class="c">${RV('b')}</td></tr>
+ </table></div>${ansBtn}`);
+
+slide('T02 · 2.1C WHO SAYS IT?|PAGE 2',`
+ <h2>2.1C&nbsp; Who says it?</h2>
+ <div class="grow">
+ <p class="semi" style="font-size:15px;letter-spacing:.18em;margin-bottom:16px">C = CALLER &nbsp;·&nbsp; T = TRAVEL CLERK</p>
+ <div class="items" style="font-size:22px;gap:14px 46px">
+  <div><span class="n">1</span>&ldquo;How can I help you?&rdquo; &nbsp;${RV('T')}</div>
+  <div><span class="n">2</span>&ldquo;I&rsquo;d like to ask about a tour.&rdquo; &nbsp;${RV('C')}</div>
+  <div><span class="n">3</span>&ldquo;Can I have your name, please?&rdquo; &nbsp;${RV('T')}</div>
+  <div><span class="n">4</span>&ldquo;It&rsquo;s Anna Baker.&rdquo; &nbsp;${RV('C')}</div>
+  <div><span class="n">5</span>&ldquo;How do you spell that, please?&rdquo; &nbsp;${RV('T')}</div>
+  <div><span class="n">6</span>&ldquo;Yes, that&rsquo;s right.&rdquo; &nbsp;${RV('C')}</div>
+ </div></div>${ansBtn}`);
+
+slide('T02 · 2.2 ANSWERING THE CALL|PAGE 2',`
+ <h2>Model Dialogue 1 <span class="note" style="font-size:19px">&mdash; Exercises 2.2A and 2.2B</span><button class="vbtn" onclick="playVid(&#39;Video/T02_D1_Answering_the_Call.mp4&#39;)">&#9654; Video</button></h2>
+ <div class="grow">${dlg(D1)}${au('A02')}</div>`);
+
+slide('T02 · 2.2C FIND THE PHRASE|PAGE 3',`
+ <h2>2.2C&nbsp; Find the phrase in the dialogue</h2>
+ <div class="grow"><div style="font-size:21px;line-height:1.9">
+  <div><span class="semi">1</span>&nbsp; The clerk answers the telephone. &nbsp; ${RV('&ldquo;Good morning. '+CO+'. How can I help you?&rdquo;')}</div>
+  <div><span class="semi">2</span>&nbsp; The clerk asks for the caller&rsquo;s name. &nbsp; ${RV('&ldquo;Can I have your name, please?&rdquo;')}</div>
+  <div><span class="semi">3</span>&nbsp; The clerk asks the caller to spell. &nbsp; ${RV('&ldquo;How do you spell your surname?&rdquo;')}</div>
+  <div><span class="semi">4</span>&nbsp; The clerk repeats the spelling to check it.</div>
+  <div style="padding-left:30px">${RV('&ldquo;Thank you. Let me repeat that. B for Bravo, A for Alfa, K for Kilo, E for Echo, R for Romeo. Is that right?&rdquo;')}</div>
+ </div>
+ <div class="tip"><span class="lb">THEN PRACTISE</span><p>2.2B &mdash; play Part 2 and repeat the clerk&rsquo;s lines. Then read the dialogue with a partner and change roles.</p></div>
+ ${au('A02')}</div>${ansBtn}`);
+
+slide('T02 · 2.3 THE NATO ALPHABET|PAGE 3',`
+ <h2>2.3&nbsp; The NATO Alphabet <span class="note" style="font-size:19px">&mdash; click a letter to show the code word</span></h2>
+ <div class="grow"><div id="nato"></div>
+ <div style="display:flex;gap:12px;margin-top:14px;align-items:center">
+  <button class="btn sm" onclick="natoAll(true)">Show all</button>
+  <button class="btn ghost sm" onclick="natoAll(false)">Hide all</button>
+  <span class="note">Two unusual spellings: <b>Alfa</b> has no <b>ph</b>, and <b>Juliett</b> ends with two <b>t</b>.</span>
+ </div>
+ ${au('A03')}</div>`);
+
+slide('T02 · 2.3B · 2.3C LETTERS THAT SOUND SIMILAR|PAGE 3',`
+ <h2>2.3B&nbsp; Write the code word &nbsp;·&nbsp; 2.3C&nbsp; Listen and write the letter</h2>
+ <div class="grow">
+ <div class="items" style="grid-template-columns:repeat(3,1fr);font-size:26px;margin-bottom:24px">
+  <div>${P('<b>G</b>')} &nbsp;${RV('Golf')}</div><div>${P('<b>J</b>')} &nbsp;${RV('Juliett')}</div>
+  <div>${P('<b>B</b>')} &nbsp;${RV('Bravo')}</div><div>${P('<b>V</b>')} &nbsp;${RV('Victor')}</div>
+  <div>${P('<b>M</b>')} &nbsp;${RV('Mike')}</div><div>${P('<b>N</b>')} &nbsp;${RV('November')}</div>
+ </div>
+ <p class="semi" style="font-size:15px;letter-spacing:.18em;margin-bottom:10px">2.3C &nbsp; PLAY T02-A03, PART 2</p>
+ <div class="items" style="grid-template-columns:repeat(6,1fr);font-size:30px;text-align:center">
+  <div><span class="n">1</span>${RV('S')}</div><div><span class="n">2</span>${RV('D')}</div><div><span class="n">3</span>${RV('U')}</div>
+  <div><span class="n">4</span>${RV('K')}</div><div><span class="n">5</span>${RV('E')}</div><div><span class="n">6</span>${RV('P')}</div>
+ </div>
+ ${au('A03')}</div>${ansBtn}`);
+
+slide('T02 · 2.4 SPELLING NAMES AND CODES|PAGE 3',`
+ <h2>2.4&nbsp; Spell it back <span class="note" style="font-size:19px">&mdash; say the letter first, then the code word</span></h2>
+ <div class="grow"><div id="sp">
+  <div id="spword">&nbsp;</div>
+  <div id="spout"></div>
+  <p id="spsay"></p>
+ </div>
+ <div style="display:flex;justify-content:center;gap:12px;margin-top:6px;align-items:center">
+  <button class="btn" onclick="spStep()">Next letter&nbsp;&#9656;</button>
+  <button class="btn ghost" onclick="spAll()">Whole name</button>
+  <button class="btn ghost" onclick="spNext()">New name</button>
+  <span class="note" id="spcount"></span>
+ </div>
+ ${au('A04')}</div>`);
+
+slide('T02 · 2.4B · 2.4C SPELLING PRACTICE|PAGES 3–4',`
+ <h2>2.4B&nbsp; Write the code words &nbsp;·&nbsp; 2.4C&nbsp; Listen and write</h2>
+ <div class="grow">
+ <div style="font-size:20px;line-height:1.95">
+  <div><span class="semi">1</span>&nbsp; ${P('<b>EVANS</b>')} &nbsp; ${RV(spellNato('EVANS'))}</div>
+  <div><span class="semi">2</span>&nbsp; ${P('<b>GAV</b>')} &nbsp; ${RV(spellNato('GAV'))}</div>
+  <div><span class="semi">3</span>&nbsp; ${P('<b>BAKER</b>')} &nbsp; ${RV(spellNato('BAKER'))}</div>
+ </div>
+ <p class="semi" style="font-size:15px;letter-spacing:.18em;margin:20px 0 10px">2.4C &nbsp; PLAY T02-A04, PART 2 &mdash; THE CLERK SPELLS IT BACK</p>
+ <div class="items" style="grid-template-columns:repeat(2,1fr);font-size:23px">
+  <div><span class="n">1</span>Surname: &nbsp;${RV('NGUYEN')}</div>
+  <div><span class="n">2</span>Surname: &nbsp;${RV('KELLER')}</div>
+  <div><span class="n">3</span>Booking code: &nbsp;${RV('VPK')}</div>
+  <div><span class="n">4</span>Booking code: &nbsp;${RV('GTE')}</div>
+ </div>
+ ${au('A04')}</div>${ansBtn}`);
+
+slide('T02 · 2.5 INFORMAL SPELLING|PAGE 4',`
+ <h2>2.5&nbsp; Not every caller knows the NATO alphabet</h2>
+ <div class="grow">
+ <p class="lead">Many people use a word they know instead, often a country. &ldquo;<b>B</b> for Brazil&rdquo; works in the same way as &ldquo;<b>B</b> for Bravo&rdquo;.</p>
+ <table class="tight" style="margin-top:14px;text-align:center">
+  <tr>${[['A','Australia'],['B','Brazil'],['E','Egypt'],['G','Germany'],['I','Italy']].map(([l,c])=>`<td>${P('<b>'+l+'</b>')}&nbsp; ${c}</td>`).join('')}</tr>
+  <tr>${[['J','Japan'],['M','Malaysia'],['N','Norway'],['R','Russia'],['V','Vietnam']].map(([l,c])=>`<td>${P('<b>'+l+'</b>')}&nbsp; ${c}</td>`).join('')}</tr>
+ </table>
+ <div class="tip"><span class="lb">IMPORTANT</span><p>This is <b>not</b> one international system. A <b>caller</b> may use any word they know. You, the <b>clerk</b>, use the NATO alphabet when you repeat the name back.</p></div>
+ <div class="items" style="grid-template-columns:repeat(2,1fr);font-size:20px;margin-top:16px">
+  <div><span class="n">1</span>&ldquo;Is that B or V?&rdquo; &mdash; &ldquo;V for ${RV('Vietnam')}.&rdquo;</div>
+  <div><span class="n">2</span>&ldquo;Is that M or N?&rdquo; &mdash; &ldquo;M for ${RV('Malaysia')}.&rdquo;</div>
+  <div><span class="n">3</span>&ldquo;Is that G or J?&rdquo; &mdash; &ldquo;J for ${RV('Japan')}.&rdquo;</div>
+  <div><span class="n">4</span>&ldquo;Is that E or I?&rdquo; &mdash; &ldquo;I for ${RV('Italy')}.&rdquo;</div>
+ </div>
+ ${au('A05')}</div>${ansBtn}`);
+
+slide('T02 · PRACTICE A|PAGE 5',`
+ <h2>Practice A &mdash; check together</h2>
+ <div class="grow"><div class="cols">
+  <div class="col">
+   <p class="semi" style="font-size:15px;letter-spacing:.18em;margin-bottom:10px">2A &nbsp; MATCH THE CODE WORD</p>
+   <div style="font-size:22px;line-height:2">
+    <div>1 ${P('<b>Q</b>')} ${RV('b &nbsp;Quebec')}</div>
+    <div>2 ${P('<b>W</b>')} ${RV('d &nbsp;Whiskey')}</div>
+    <div>3 ${P('<b>X</b>')} ${RV('e &nbsp;X-ray')}</div>
+    <div>4 ${P('<b>Y</b>')} ${RV('a &nbsp;Yankee')}</div>
+    <div>5 ${P('<b>Z</b>')} ${RV('c &nbsp;Zulu')}</div>
+   </div>
+   <p class="semi" style="font-size:15px;letter-spacing:.18em;margin:16px 0 8px">2B &nbsp; LISTEN AND WRITE THE LETTER</p>
+   <div class="items" style="grid-template-columns:repeat(6,1fr);font-size:26px;text-align:center;gap:6px">
+    <div>${RV('L')}</div><div>${RV('O')}</div><div>${RV('H')}</div><div>${RV('T')}</div><div>${RV('I')}</div><div>${RV('C')}</div>
+   </div>
+   ${au('A06')}
+  </div>
+  <div class="col">
+   <p class="semi" style="font-size:15px;letter-spacing:.18em;margin-bottom:10px">2C &nbsp; NATO CODE WORD OR COUNTRY WORD?</p>
+   <table class="tight">
+    <tr><th>The caller says &hellip;</th><th style="width:140px">Answer</th></tr>
+    <tr><td>1 &ldquo;S for Sierra.&rdquo;</td><td>${RV('NATO')}</td></tr>
+    <tr><td>2 &ldquo;J for Japan.&rdquo;</td><td>${RV('Country')}</td></tr>
+    <tr><td>3 &ldquo;T for Tango.&rdquo;</td><td>${RV('NATO')}</td></tr>
+    <tr><td>4 &ldquo;B for Brazil.&rdquo;</td><td>${RV('Country')}</td></tr>
+    <tr><td>5 &ldquo;M for Mike.&rdquo;</td><td>${RV('NATO')}</td></tr>
+   </table>
+   <div class="tip"><span class="lb">2D</span><p>Write your own surname in code words. Check a partner&rsquo;s.</p></div>
+  </div>
+ </div></div>${ansBtn}`);
+
+// ====================  PART 2 · NUMBERS  ====================
+slide('TOPIC 02 · PART 2|NUMBERS',`
+ <div class="grow">
+  <h1>Numbers</h1>
+  <p class="sub">Digits, telephone numbers, codes, dates and times</p>
+  <p class="note" style="margin-top:40px">Student Book pages 6&ndash;15 &nbsp;·&nbsp; Audio T02-A07 &ndash; T02-A15</p>
+  <p class="lead" style="margin-top:28px">A clerk who can spell a name but cannot take a telephone number has done half the call.</p>
+ </div>`);
+
+slide('T02 · 2.6 SAYING DIGITS ONE AT A TIME|PAGE 6',`
+ <h2>2.6&nbsp; A telephone number is not a big number</h2>
+ <div class="grow">
+  <p class="lead" style="margin-bottom:18px"><b>081</b> is <b>not</b> &ldquo;eighty-one&rdquo;. You say every digit on its own.</p>
+  <div class="bigrow">${[['0','oh'],['1','one'],['2','two'],['3','three'],['4','four'],['5','five'],['6','six'],['7','seven'],['8','eight'],['9','nine']]
+    .map(([d,w])=>`<div style="text-align:center"><div class="phon" style="font-size:34px">${d}</div><div style="font-size:15px">${w}</div></div>`).join('')}</div>
+  <div class="cols" style="margin-top:14px">
+   <div class="col" style="border:2px solid #000;padding:14px 20px">
+    <p class="semi" style="font-size:14px;letter-spacing:.18em;margin-bottom:8px">OH OR ZERO?</p>
+    <p style="font-size:19px"><b>0</b> is normally <b>oh</b>. Say <b>zero</b> when the line is bad and you must be certain.</p></div>
+   <div class="col" style="border:2px solid #000;padding:14px 20px">
+    <p class="semi" style="font-size:14px;letter-spacing:.18em;margin-bottom:8px">DOUBLE</p>
+    <p style="font-size:19px">The same digit twice is <b>double</b>. <b>44</b> is &ldquo;double four&rdquo;. <b>7700</b> is &ldquo;double seven, double oh&rdquo;.</p></div>
+  </div>${au('A07')}</div>`);
+
+slide('T02 · 2.6B WRITE THE FIGURES|PAGE 6',`
+ <h2>2.6B&nbsp; Write the figures</h2>
+ <div class="grow"><table class="vt" style="font-size:23px">
+  <tr><td>1&nbsp; &ldquo;four four seven one&rdquo;</td><td class="c">&rarr;</td><td>${RV('4471')}</td>
+      <td>3&nbsp; &ldquo;double six, oh, three&rdquo;</td><td class="c">&rarr;</td><td>${RV('6603')}</td></tr>
+  <tr><td>2&nbsp; &ldquo;oh nine two&rdquo;</td><td class="c">&rarr;</td><td>${RV('092')}</td>
+      <td>4&nbsp; &ldquo;five, double eight, one&rdquo;</td><td class="c">&rarr;</td><td>${RV('5881')}</td></tr>
+ </table></div>${ansBtn}`);
+
+slide('T02 · 2.6C · 2.6D DIGITS|PAGE 6',`
+ <h2>2.6C&nbsp; Listen and write the digit &nbsp;·&nbsp; 2.6D&nbsp; Say it with double</h2>
+ <div class="grow">
+ <p class="semi" style="font-size:15px;letter-spacing:.18em;margin-bottom:10px">2.6C &nbsp; PLAY T02-A07, PART 2</p>
+ <div class="items" style="grid-template-columns:repeat(6,1fr);font-size:30px;text-align:center">
+  ${['7','0','4','9','2','6'].map((d,i)=>`<div><span class="n">${i+1}</span>${RV(d)}</div>`).join('')}
+ </div>
+ <p class="semi" style="font-size:15px;letter-spacing:.18em;margin:26px 0 10px">2.6D &nbsp; PAIR WORK &mdash; WHAT STUDENT A SHOULD SAY</p>
+ <table class="vt" style="font-size:21px">
+  ${[['331','double three, one'],['7005','double seven, double oh'],['9228','nine, double two, eight'],['6440','six, double four, oh'],['1555','one, double five, five']]
+    .map(([a,b])=>`<tr><td style="width:120px" class="phon">${a}</td><td>${RV('&ldquo;'+b+'&rdquo;')}</td></tr>`).join('')}
+ </table>
+ ${au('A07')}</div>${ansBtn}`);
+
+slide('T02 · 2.7 SAYING A TELEPHONE NUMBER|PAGE 6',`
+ <h2>2.7&nbsp; Three groups, and a stop after each one</h2>
+ <div class="grow">
+  <p class="lead" style="margin-bottom:20px">Nobody can hold ten digits in their head. The stop is what gives the listener time to write.</p>
+  <table class="vt" style="font-size:22px">
+   <tr><td style="width:250px" class="phon">081 234 5678</td><td>oh eight one &nbsp;<b>/</b>&nbsp; two three four &nbsp;<b>/</b>&nbsp; five six seven eight</td></tr>
+   <tr><td class="phon">062 555 1030</td><td>oh six two &nbsp;<b>/</b>&nbsp; double five five &nbsp;<b>/</b>&nbsp; one oh three oh</td></tr>
+  </table>
+  <p class="note" style="margin-top:18px">Do not run the ten digits together. The caller will ask you to say it again, and the call takes twice as long.</p>
+  ${au('A07')}</div>`);
+
+slide('T02 · 2.7B · 2.7C MARK THE GROUPS|PAGE 7',`
+ <h2>2.7B&nbsp; Mark the groups &nbsp;·&nbsp; 2.7C&nbsp; Write how you say it</h2>
+ <div class="grow">
+ <p class="semi" style="font-size:15px;letter-spacing:.18em;margin-bottom:10px">2.7B &nbsp; DRAW A LINE WHERE YOU STOP</p>
+ <div class="items" style="font-size:25px;gap:12px 50px">
+  ${['094 / 710 / 8822','021 / 660 / 4815','086 / 445 / 1107','077 / 913 / 0024'].map((c,i)=>`<div><span class="n">${i+1}</span>${RV('<span class="phon">'+c+'</span>')}</div>`).join('')}
+ </div>
+ <p class="semi" style="font-size:15px;letter-spacing:.18em;margin:26px 0 10px">2.7C &nbsp; HOW YOU SAY IT</p>
+ <div style="font-size:21px;line-height:2">
+  <div><span class="semi">1</span>&nbsp; <span class="phon">094 710 8822</span> &nbsp; ${RV('oh nine four / seven one oh / double eight double two')}</div>
+  <div><span class="semi">2</span>&nbsp; <span class="phon">044 128 5566</span> &nbsp; ${RV('oh double four / one two eight / double five double six')}</div>
+ </div>
+ <p class="note" style="margin-top:14px">2.7D: say a number from 2.7B. Your partner writes it and reads it back.</p>
+ </div>${ansBtn}`);
+
+slide('T02 · NUMBER SAYER|TOOL',`
+ <h2>How would a clerk say this number?</h2>
+ <div class="grow">
+  <div class="bigrow" id="nsPad">${'0123456789'.split('').map(d=>`<button class="chip" onclick="nsAdd('${d}')">${d}</button>`).join('')}</div>
+  <div class="bigrow"><button class="btn sm" onclick="nsAdd(' ')">space</button>
+   <button class="btn sm ghost" onclick="nsBack()">back</button>
+   <button class="btn sm ghost" onclick="nsClear()">clear</button>
+   <button class="btn sm ghost" onclick="nsSet('081 234 5678')">081 234 5678</button>
+   <button class="btn sm ghost" onclick="nsSet('044 128 5566')">044 128 5566</button></div>
+  <div class="out phon" id="nsIn" style="font-size:36px">&nbsp;</div>
+  <div class="out" id="nsOut">&nbsp;<span class="hint">a stop between groups, and &ldquo;double&rdquo; for a repeated digit</span></div>
+ </div>`);
+
+slide('T02 · 2.8 TELEPHONE NUMBER PRACTICE|PAGE 7',`
+ <h2>2.8&nbsp; Listen and write the telephone number</h2>
+ <div class="grow">
+  <div class="items" style="font-size:24px;gap:16px 50px">
+   ${[1,2,3,4,5,6].map(n=>`<div><span class="n">${n}</span>${RV(['089 471 2233','021 660 4815','095 302 7790','044 128 5566','077 913 0024','086 445 1107'][n-1])}</div>`).join('')}
+  </div>
+  <p class="note" style="margin-top:22px">2.8B is an information gap. Do not show your card. The listener reads every number back.</p>
+  ${au('A08')}</div>${ansBtn}`);
+
+slide('T02 · 2.9 THIRTEEN OR THIRTY|PAGE 8',`
+ <h2>2.9&nbsp; The hardest pair on the telephone</h2>
+ <div class="grow">
+  <table class="vt" style="font-size:21px">
+   <tr><td class="semi" style="font-size:14px;letter-spacing:.14em">STRONG AT THE END</td><td class="semi" style="font-size:14px;letter-spacing:.14em">STRONG AT THE START</td>
+       <td class="semi" style="font-size:14px;letter-spacing:.14em">STRONG AT THE END</td><td class="semi" style="font-size:14px;letter-spacing:.14em">STRONG AT THE START</td></tr>
+   ${[['13','thir','TEEN','30','THIR','ty'],['14','four','TEEN','40','FOR','ty'],['15','fif','TEEN','50','FIF','ty'],['16','six','TEEN','60','SIX','ty']]
+     .map((r,i)=>{const b=[['17','seven','TEEN','70','SEV','enty'],['18','eigh','TEEN','80','EIGH','ty'],['19','nine','TEEN','90','NINE','ty'],['','','','','','']][i];
+      const cell=(n,a,bb,strongFirst)=>n?`<td><span class="phon">${n}</span>&nbsp; ${strongFirst?`<b>${a}</b>${bb}`:`${a}<b>${bb}</b>`}</td>`:'<td></td>';
+      return `<tr>${cell(r[0],r[1],r[2],false)}${cell(r[3],r[4],r[5],true)}${cell(b[0],b[1],b[2],false)}${cell(b[3],b[4],b[5],true)}</tr>`;}).join('')}
+  </table>
+  <div style="border:2px solid #000;padding:14px 20px;margin-top:16px">
+   <p class="semi" style="font-size:14px;letter-spacing:.18em;margin-bottom:6px">THE RULE</p>
+   <p style="font-size:20px"><b>-teen</b> is strong at the <b>end</b>. <b>-ty</b> is strong at the <b>start</b>. A tired caller on a bad line may not make it clear, so a clerk always checks.</p></div>
+  ${au('A09')}</div>`);
+
+slide('T02 · 2.9C LISTEN AND TICK|PAGE 8',`
+ <h2>2.9C&nbsp; Listen and tick the number you hear</h2>
+ <div class="grow">
+ <p class="semi" style="font-size:15px;letter-spacing:.18em;margin-bottom:14px">PLAY T02-A09, PART 2 &nbsp;·&nbsp; FIRST DO 2.9B IN PAIRS</p>
+ <table class="vt" style="font-size:26px">
+  ${[['13','30','30'],['14','40','14'],['15','50','50'],['16','60','16'],['17','70','70'],['18','80','18'],['19','90','90'],['15','50','15']]
+    .reduce((rows,r,i)=>{const cell=`<td style="width:44px" class="semi">${i+1}</td><td class="phon">${r[0]} &nbsp;/&nbsp; ${r[1]}</td><td style="width:120px">${RV(r[2])}</td>`;
+      if(i<4)rows.push(cell);else rows[i-4]+=cell;return rows;},[]).map(r=>`<tr>${r}</tr>`).join('')}
+ </table>
+ ${au('A09')}</div>${ansBtn}`);
+
+slide('T02 · TEEN OR TY|TOOL',`
+ <h2>Which did you hear? Then check it.</h2>
+ <div class="grow">
+  <div class="bigrow">${[['13','30'],['14','40'],['15','50'],['16','60'],['17','70'],['18','80'],['19','90']]
+    .map(([a,b])=>`<button class="chip" onclick="ttPick('${a}','${b}')">${a} / ${b}</button>`).join('')}</div>
+  <div class="out" id="ttOut" style="font-size:24px">Pick a pair.<span class="hint">the checking question is the skill, not the hearing</span></div>
+ </div>`);
+
+slide('T02 · 2.10 CHECKING A NUMBER|PAGE 8',`
+ <h2>2.10&nbsp; Ask. It takes three seconds.</h2>
+ <div class="grow">
+  ${dlg([['Clerk','And how many people are travelling?'],['Caller','Thirteen.'],
+         ['Clerk','Sorry, <b>thirteen or thirty</b>?'],['Caller','Thirteen. <b>One three</b>.'],
+         ['Clerk','Thank you. Thirteen people. Is that right?'],['Caller','Yes, that&rsquo;s right.']])}
+  <div class="cols" style="margin-top:18px">
+   <div class="col" style="border:2px solid #000;padding:14px 20px">
+    <p class="semi" style="font-size:14px;letter-spacing:.18em;margin-bottom:6px">OFFER THE TWO NUMBERS</p>
+    <p style="font-size:20px">&ldquo;Sorry, thirteen or thirty?&rdquo;</p></div>
+   <div class="col" style="border:2px solid #000;padding:14px 20px">
+    <p class="semi" style="font-size:14px;letter-spacing:.18em;margin-bottom:6px">ANSWER IN SINGLE DIGITS</p>
+    <p style="font-size:20px">&ldquo;Thirteen. One three.&rdquo;</p></div>
+  </div>${au('A09')}</div>`);
+
+slide('T02 · 2.10B · 2.10C CHECK IT|PAGE 9',`
+ <h2>2.10B&nbsp; The checking question &nbsp;·&nbsp; 2.10C&nbsp; Single digits</h2>
+ <div class="grow">
+ <p class="semi" style="font-size:15px;letter-spacing:.18em;margin-bottom:10px">2.10B &nbsp; WRITE THE CLERK&rsquo;S QUESTION</p>
+ <div style="font-size:22px;line-height:2">
+  <div><span class="semi">1</span>&nbsp; You hear 14 or 40. &#8594; ${RV('&ldquo;Sorry, fourteen or forty?&rdquo;')}</div>
+  <div><span class="semi">2</span>&nbsp; You hear 19 or 90. &#8594; ${RV('&ldquo;Sorry, nineteen or ninety?&rdquo;')}</div>
+ </div>
+ <p class="semi" style="font-size:15px;letter-spacing:.18em;margin:24px 0 10px">2.10C &nbsp; THE CALLER ANSWERS IN SINGLE DIGITS</p>
+ <div class="items" style="font-size:23px">
+  <div><span class="n">1</span>&ldquo;Fifteen. ${RV('One five')}.&rdquo;</div>
+  <div><span class="n">2</span>&ldquo;Sixty. ${RV('Six oh')}.&rdquo;</div>
+  <div><span class="n">3</span>&ldquo;Eighteen. ${RV('One eight')}.&rdquo;</div>
+  <div><span class="n">4</span>&ldquo;Seventy. ${RV('Seven oh')}.&rdquo;</div>
+ </div>
+ </div>${ansBtn}`);
+
+slide('T02 · 2.11 HOW MANY PEOPLE|PAGE 9',`
+ <h2>2.11B&nbsp; Write the total number of passengers &nbsp;·&nbsp; 2.11C</h2>
+ <div class="grow">
+  
+  <table class="vt" style="font-size:23px">
+   <tr><td>1&nbsp; &ldquo;Two adults and three children.&rdquo;</td><td class="c">&rarr;</td><td>${RV('5')}</td>
+       <td>3&nbsp; &ldquo;There are nine of us.&rdquo;</td><td class="c">&rarr;</td><td>${RV('9')}</td></tr>
+   <tr><td>2&nbsp; &ldquo;Four adults and one child.&rdquo;</td><td class="c">&rarr;</td><td>${RV('5')}</td>
+       <td>4&nbsp; &ldquo;Six adults and six children.&rdquo;</td><td class="c">&rarr;</td><td>${RV('12')}</td></tr>
+  </table>
+  <p class="semi" style="font-size:15px;letter-spacing:.18em;margin:24px 0 10px">2.11C &nbsp; PLAY T02-A10, PART 2 &mdash; LISTEN AND WRITE THE NUMBER</p>
+  <div class="items" style="grid-template-columns:repeat(5,1fr);font-size:26px;text-align:center">
+   ${['6','5','15','1','12'].map((d,i)=>`<div><span class="n">${i+1}</span>${RV(d)}</div>`).join('')}
+  </div>${au('A10')}</div>${ansBtn}`);
+
+slide('T02 · PRACTICE B|PAGE 10',`
+ <h2>Practice B &mdash; 2E, 2F, 2G and 2H</h2>
+ <div class="grow"><div class="cols">
+  <div class="col">
+   <p class="semi" style="font-size:15px;letter-spacing:.18em;margin-bottom:8px">2E &nbsp; WRITE THE FIGURES</p>
+   <div style="font-size:19px;line-height:1.8">
+    <div>1 &ldquo;oh eight one, double two, nine&rdquo; ${RV('081229')}</div>
+    <div>2 &ldquo;double four, seven, oh&rdquo; ${RV('4470')}</div>
+    <div>3 &ldquo;five, oh, double three, one&rdquo; ${RV('50331')}</div>
+    <div>4 &ldquo;nine, double oh, two, eight&rdquo; ${RV('90028')}</div>
+   </div>
+   <p class="semi" style="font-size:15px;letter-spacing:.18em;margin:16px 0 8px">2F &nbsp; CIRCLE THE NUMBER</p>
+   <div class="items" style="grid-template-columns:repeat(4,1fr);font-size:24px">
+    ${['13','40','15','80'].map((d,i)=>`<div><span class="n">${i+1}</span>${RV(d)}</div>`).join('')}
+   </div>
+   <p class="semi" style="font-size:15px;letter-spacing:.18em;margin:16px 0 8px">2G &nbsp; 088 206 4471</p>
+   <div style="font-size:19px">${RV('oh double eight / two oh six / double four seven one')}</div>
+  </div>
+  <div class="col">
+   <p class="semi" style="font-size:15px;letter-spacing:.18em;margin-bottom:8px">2H &nbsp; LISTEN AND WRITE WHAT YOU HEAR</p>
+   <div style="font-size:22px;line-height:2">
+    ${['081 992 4030','17','066 350 7711','40','11 &nbsp;<span class="note">(9 adults + 2 children)</span>'].map((d,i)=>`<div><span class="semi">${i+1}</span>&nbsp; ${RV(d)}</div>`).join('')}
+   </div>
+   ${au('A11')}
+  </div>
+ </div></div>${ansBtn}`);
+
+slide('T02 · 2.12 CODES WITH LETTERS AND NUMBERS|PAGE 10',`
+ <h2>2.12&nbsp; Letters, a stop, then the digits</h2>
+ <div class="grow">
+  <table class="vt" style="font-size:21px">
+   <tr><td style="width:190px" class="phon">JRE 4471</td><td>J for Juliett, R for Romeo, E for Echo &nbsp;<b>/</b>&nbsp; double four, seven, one</td></tr>
+   <tr><td class="phon">BK 2290</td><td>B for Bravo, K for Kilo &nbsp;<b>/</b>&nbsp; double two, nine, oh</td></tr>
+   <tr><td class="phon">TH 5503</td><td>T for Tango, H for Hotel &nbsp;<b>/</b>&nbsp; double five, oh, three</td></tr>
+  </table>
+  <p class="note" style="margin-top:18px">Without the stop the caller does not know where the letters end.</p>
+  <h2 style="font-size:26px;margin-top:22px">2.12B&nbsp; Listen and write the booking code</h2>
+  <div class="items" style="font-size:23px;gap:12px 50px;margin-top:10px">
+   ${['VPK 8106','GT 3344','SMR 9052','AL 7718'].map((c,i)=>`<div><span class="n">${i+1}</span>${RV(c)}</div>`).join('')}
+  </div>${au('A12')}</div>${ansBtn}`);
+
+slide('T02 · 2.13 READING A CODE BACK|PAGE 11',`
+ <h2>2.13B&nbsp; Is the caller&rsquo;s answer right or wrong?</h2>
+ <div class="grow"><table class="vt" style="font-size:21px">
+  <tr><td class="semi" style="font-size:14px;letter-spacing:.14em">THE CLERK GAVE</td><td class="semi" style="font-size:14px;letter-spacing:.14em">THE CALLER SAYS</td><td class="semi" style="font-size:14px;letter-spacing:.14em">RIGHT OR WRONG</td></tr>
+  ${[['SMR 9052','&ldquo;S M R, nine oh five two.&rdquo;','Right'],
+     ['AL 7718','&ldquo;A L, double seven, one, nine.&rdquo;','Wrong &mdash; 7719'],
+     ['BK 2290','&ldquo;B K, double two, nine, oh.&rdquo;','Right'],
+     ['TH 5503','&ldquo;T H, five, five, oh, eight.&rdquo;','Wrong &mdash; 5508']]
+    .map(([a,b,c],i)=>`<tr><td style="width:180px"><span class="n">${i+1}</span><span class="phon">${a}</span></td><td>${b}</td><td style="width:230px">${RV(c)}</td></tr>`).join('')}
+ </table>${au('A12')}</div>${ansBtn}`);
+
+slide('T02 · 2.12C · 2.13C SAY IT IN FULL|PAGE 11',`
+ <h2>2.12C&nbsp; Say each code &nbsp;·&nbsp; 2.13C&nbsp; What the caller should have said</h2>
+ <div class="grow">
+ <p class="semi" style="font-size:15px;letter-spacing:.18em;margin-bottom:10px">2.12C</p>
+ <div style="font-size:21px;line-height:2">
+  <div><span class="semi">1</span>&nbsp; <span class="phon">VPK 8106</span> &nbsp; ${RV('V for Victor, P for Papa, K for Kilo / eight one oh six')}</div>
+  <div><span class="semi">2</span>&nbsp; <span class="phon">GT 3344</span> &nbsp; ${RV('G for Golf, T for Tango / double three double four')}</div>
+ </div>
+ <p class="semi" style="font-size:15px;letter-spacing:.18em;margin:24px 0 10px">2.13C &nbsp; THE TWO WRONG ANSWERS IN 2.13B</p>
+ <div style="font-size:21px;line-height:2">
+  <div><span class="semi">1</span>&nbsp; Item 2, <span class="phon">AL 7718</span> &nbsp; ${RV('&ldquo;A L, double seven, one, eight.&rdquo;')}</div>
+  <div><span class="semi">2</span>&nbsp; Item 4, <span class="phon">TH 5503</span> &nbsp; ${RV('&ldquo;T H, double five, oh, three.&rdquo;')}</div>
+ </div>
+ <p class="note" style="margin-top:14px">2.13D: Student A gives a code from 2.12. Student B writes it and says it back.</p>
+ </div>${ansBtn}`);
+
+slide('T02 · PRACTICE C|PAGE 12',`
+ <h2>Practice C &mdash; 2I, 2J and 2K</h2>
+ <div class="grow">
+ <p class="semi" style="font-size:15px;letter-spacing:.18em;margin-bottom:8px">2I &nbsp; WRITE THE CODE IN FULL</p>
+ <div style="font-size:20px;line-height:1.9">
+  <div><span class="semi">1</span>&nbsp; <span class="phon">GAV 1180</span> &nbsp; ${RV('G for Golf, A for Alfa, V for Victor / double one eight oh')}</div>
+  <div><span class="semi">2</span>&nbsp; <span class="phon">NR 6627</span> &nbsp; ${RV('N for November, R for Romeo / double six two seven')}</div>
+  <div><span class="semi">3</span>&nbsp; <span class="phon">SKT 3009</span> &nbsp; ${RV('S for Sierra, K for Kilo, T for Tango / three double oh nine')}</div>
+ </div>
+ <div class="cols" style="margin-top:18px">
+  <div class="col">
+   <p class="semi" style="font-size:15px;letter-spacing:.18em;margin-bottom:8px">2J &nbsp; MATCH WHAT YOU HEAR</p>
+   <div style="font-size:19px;line-height:1.85">
+    <div>1 &ldquo;&hellip; double nine, oh, two.&rdquo; ${RV('b &nbsp;KM 9902')}</div>
+    <div>2 &ldquo;&hellip; nine, oh, double two.&rdquo; ${RV('a &nbsp;KM 9022')}</div>
+    <div>3 &ldquo;&hellip; double nine, double two.&rdquo; ${RV('c &nbsp;KM 9922')}</div>
+   </div>
+  </div>
+  <div class="col">
+   <p class="semi" style="font-size:15px;letter-spacing:.18em;margin-bottom:8px">2K &nbsp; THE CORRECT CODE</p>
+   <div style="font-size:19px;line-height:1.85">
+    <div>1 The clerk wrote <span class="phon">DP 3301</span> &#8594; ${RV('DP 3310')}</div>
+    <div>2 The clerk wrote <span class="phon">FG 2755</span> &#8594; ${RV('FG 2275')}</div>
+   </div>
+  </div>
+ </div>
+ </div>${ansBtn}`);
+
+slide('T02 · 2.14 · 2.15 MONTHS AND ORDINAL NUMBERS|PAGE 12',`
+ <h2>2.14 Months &nbsp;·&nbsp; 2.15 Ordinal numbers</h2>
+ <div class="grow">
+  <div class="items" style="grid-template-columns:repeat(6,1fr);font-size:19px;gap:8px 16px">
+   ${['January','February','March','April','May','June','July','August','September','October','November','December'].map(m=>`<div>${m}</div>`).join('')}
+  </div>
+  <div style="border:2px solid #000;padding:14px 20px;margin-top:20px">
+   <p class="semi" style="font-size:14px;letter-spacing:.18em;margin-bottom:6px">THE ONES THAT CHANGE THEIR SPELLING</p>
+   <p style="font-size:21px">five &rarr; <b>fifth</b> &nbsp;·&nbsp; eight &rarr; <b>eighth</b> &nbsp;·&nbsp; nine &rarr; <b>ninth</b> &nbsp;·&nbsp; twelve &rarr; <b>twelfth</b> &nbsp;·&nbsp; twenty &rarr; <b>twentieth</b></p>
+   <p class="note" style="margin-top:8px">All the others keep their spelling and add <b>-th</b>.</p></div>
+  <p class="note" style="margin-top:18px"><b>03/04</b> is the third of April in Britain and the fourth of March in America. A clerk writes <b>3 April</b>.</p>
+  ${au('A13')}</div>`);
+
+slide('T02 · 2.14B TO 2.15C ANSWERS|PAGES 12–13',`
+ <h2>2.14B &nbsp;·&nbsp; 2.14C &nbsp;·&nbsp; 2.15B &nbsp;·&nbsp; 2.15C</h2>
+ <div class="grow"><div class="cols">
+  <div class="col">
+   <p class="semi" style="font-size:15px;letter-spacing:.18em;margin-bottom:8px">2.14B &nbsp; THE NEXT MONTH</p>
+   <div style="font-size:20px;line-height:1.8">
+    <div>1 March &#8594; ${RV('April')}</div><div>2 July &#8594; ${RV('August')}</div>
+    <div>3 November &#8594; ${RV('December')}</div><div>4 December &#8594; ${RV('January')}</div>
+   </div>
+   <p class="semi" style="font-size:15px;letter-spacing:.18em;margin:16px 0 8px">2.14C &nbsp; THE NUMBER OF THE MONTH</p>
+   <div style="font-size:20px;line-height:1.8">
+    <div>1 May ${RV('5')} &nbsp;·&nbsp; 2 September ${RV('9')}</div><div>3 February ${RV('2')} &nbsp;·&nbsp; 4 August ${RV('8')}</div>
+   </div>
+  </div>
+  <div class="col">
+   <p class="semi" style="font-size:15px;letter-spacing:.18em;margin-bottom:8px">2.15B &nbsp; THE ORDINAL IN WORDS</p>
+   <div style="font-size:20px;line-height:1.8">
+    ${[['7','seventh'],['10','tenth'],['11','eleventh'],['15','fifteenth'],['24','twenty-fourth'],['28','twenty-eighth']].map(([a,b],i)=>`<div>${i+1} ${a} &#8594; ${RV(b)}</div>`).join('')}
+   </div>
+   <p class="semi" style="font-size:15px;letter-spacing:.18em;margin:16px 0 8px">2.15C &nbsp; PLAY T02-A13, PART 3</p>
+   <div class="items" style="grid-template-columns:repeat(6,1fr);font-size:22px;gap:6px">
+    ${['3rd','8th','12th','21st','30th','15th'].map(d=>`<div>${RV(d)}</div>`).join('')}
+   </div>
+  </div>
+ </div>${au('A13')}</div>${ansBtn}`);
+
+slide('T02 · DATE BUILDER|TOOL',`
+ <h2>How would a clerk say this date?</h2>
+ <div class="grow">
+  <div class="bigrow" style="gap:6px">${[1,2,3,5,8,9,12,15,21,22,23,30,31].map(d=>`<button class="chip" style="font-size:22px;padding:6px 12px" onclick="dbDay(${d})">${d}</button>`).join('')}</div>
+  <div class="bigrow" style="gap:6px">${['January','February','March','April','May','June','July','August','September','October','November','December']
+     .map(m=>`<button class="chip" style="font-size:16px;padding:6px 10px" onclick="dbMon('${m}')">${m.slice(0,3)}</button>`).join('')}</div>
+  <div class="out" id="dbOut" style="font-size:28px">Pick a day and a month.<span class="hint">you write the short form, you say the long one</span></div>
+ </div>`);
+
+slide('T02 · 2.16 · 2.17 DATES AND TIMES|PAGES 13–14',`
+ <h2>2.16 The date &nbsp;·&nbsp; 2.17 Times of day</h2>
+ <div class="grow"><div class="cols">
+  <div class="col"><table class="vt" style="font-size:20px">
+   <tr><td class="semi" style="font-size:13px;letter-spacing:.14em">YOU WRITE</td><td class="semi" style="font-size:13px;letter-spacing:.14em">YOU SAY</td></tr>
+   ${[['5 March','the fifth of March'],['12 May','the twelfth of May'],['21 July','the twenty-first of July'],['30 September','the thirtieth of September']]
+     .map(([a,b])=>`<tr><td class="phon">${a}</td><td>${b}</td></tr>`).join('')}
+  </table></div>
+  <div class="col"><table class="vt" style="font-size:20px">
+   <tr><td class="semi" style="font-size:13px;letter-spacing:.14em">YOU WRITE</td><td class="semi" style="font-size:13px;letter-spacing:.14em">YOU SAY</td></tr>
+   ${[['9.00 a.m.','nine o&rsquo;clock in the morning'],['9.30 a.m.','half past nine in the morning'],['10.15 a.m.','quarter past ten in the morning'],['1.45 p.m.','quarter to two in the afternoon']]
+     .map(([a,b])=>`<tr><td class="phon">${a}</td><td>${b}</td></tr>`).join('')}
+  </table></div>
+ </div>
+ <p class="note" style="margin-top:16px">&ldquo;Half past eight&rdquo; is <b>8.30</b>, not 8.00. In some languages the same phrase means half an hour <b>before</b> the hour, so a clerk adds the figures.</p>
+ ${au('A14')}</div>`);
+
+slide('T02 · 2.16 ANSWERS|PAGES 13–14',`
+ <h2>2.16A &nbsp;·&nbsp; 2.16B &nbsp;·&nbsp; 2.16C&nbsp; The date</h2>
+ <div class="grow"><div class="cols">
+  <div class="col">
+   <p class="semi" style="font-size:15px;letter-spacing:.18em;margin-bottom:8px">2.16A &nbsp; HOW YOU SAY IT</p>
+   <div style="font-size:20px;line-height:1.85">
+    ${[['3 January','the third of January'],['8 April','the eighth of April'],['15 June','the fifteenth of June'],['31 October','the thirty-first of October']].map(([a,b],i)=>`<div>${i+1} <span class="phon">${a}</span> &#8594; ${RV(b)}</div>`).join('')}
+   </div>
+   <p class="semi" style="font-size:15px;letter-spacing:.18em;margin:16px 0 8px">2.16B &nbsp; THE DATE FOR THE FORM</p>
+   <div class="items" style="font-size:20px;gap:6px 30px">
+    ${['2 February','9 August','23 March','12 December'].map((d,i)=>`<div><span class="n">${i+1}</span>${RV(d)}</div>`).join('')}
+   </div>
+  </div>
+  <div class="col">
+   <p class="semi" style="font-size:15px;letter-spacing:.18em;margin-bottom:8px">2.16C &nbsp; PLAY T02-A14, PART 1</p>
+   <div style="font-size:22px;line-height:1.95">
+    ${['5 March','12 May','21 July','30 September','3 January'].map((d,i)=>`<div><span class="semi">${i+1}</span>&nbsp; ${RV(d)}</div>`).join('')}
+   </div>
+  </div>
+ </div>${au('A14')}</div>${ansBtn}`);
+
+slide('T02 · 2.17 ANSWERS|PAGE 15',`
+ <h2>2.17B&nbsp; Say the time &nbsp;·&nbsp; 2.17C&nbsp; Listen and write the time</h2>
+ <div class="grow">
+ <p class="semi" style="font-size:15px;letter-spacing:.18em;margin-bottom:8px">2.17B</p>
+ <div style="font-size:21px;line-height:1.9">
+  ${[['7.00 a.m.','seven o&rsquo;clock in the morning'],['10.30 a.m.','half past ten in the morning'],['2.15 p.m.','quarter past two in the afternoon'],['5.45 p.m.','quarter to six in the evening <span class="note">(in the afternoon is also accepted)</span>']].map(([a,b],i)=>`<div>${i+1} <span class="phon">${a}</span> &#8594; ${RV(b)}</div>`).join('')}
+ </div>
+ <p class="semi" style="font-size:15px;letter-spacing:.18em;margin:20px 0 8px">2.17C &nbsp; PLAY T02-A14, PART 3</p>
+ <div class="items" style="grid-template-columns:repeat(4,1fr);font-size:24px">
+  ${['7.00 a.m.','8.30 a.m.','11.15 a.m.','4.45 p.m.'].map((d,i)=>`<div><span class="n">${i+1}</span>${RV(d)}</div>`).join('')}
+ </div>
+ <p class="note" style="margin-top:12px">2.17D: Student A says a pick-up time. Student B writes it and reads it back with the figures.</p>
+ ${au('A14')}</div>${ansBtn}`);
+
+slide('T02 · PRACTICE D|PAGE 15',`
+ <h2>Practice D &mdash; 2L, 2M and 2N</h2>
+ <div class="grow"><div class="cols">
+  <div class="col">
+   <p class="semi" style="font-size:15px;letter-spacing:.18em;margin-bottom:8px">2L &nbsp; HOW YOU SAY THE DATE</p>
+   <div style="font-size:19px;line-height:1.8">
+    ${[['1 May','the first of May'],['9 June','the ninth of June'],['22 November','the twenty-second of November'],['30 April','the thirtieth of April']].map(([a,b],i)=>`<div>${i+1} <span class="phon">${a}</span> &#8594; ${RV(b)}</div>`).join('')}
+   </div>
+   <p class="semi" style="font-size:15px;letter-spacing:.18em;margin:16px 0 8px">2M &nbsp; THE TIME IN FIGURES</p>
+   <div class="items" style="font-size:21px;gap:6px 30px">
+    ${['6.30 a.m.','8.45 p.m.','11.00 a.m.','4.15 p.m.'].map((d,i)=>`<div><span class="n">${i+1}</span>${RV(d)}</div>`).join('')}
+   </div>
+  </div>
+  <div class="col">
+   <p class="semi" style="font-size:15px;letter-spacing:.18em;margin-bottom:4px">2N &nbsp; PLAY T02-A15</p>
+   <div class="efrm" style="margin-top:8px">
+    <div class="hd">BOOKING NOTE</div>
+    ${[['Tour','the Ayutthaya day tour'],['Date','14 February'],['Number of passengers','12 &nbsp;<span class="note">(10 adults + 2 children)</span>'],['Pick-up time','7.30 a.m.']]
+      .map(([k,v])=>`<div class="row" style="grid-template-columns:200px 1fr;font-size:19px"><div class="lb">${k}</div><div>${RV(v)}</div></div>`).join('')}
+   </div>
+   ${au('A15')}
+  </div>
+ </div></div>${ansBtn}`);
+
+// ====================  PART 3 · THE WHOLE CALL  ====================
+slide('TOPIC 02 · PART 3|THE WHOLE CALL',`
+ <div class="grow">
+  <h1>The Whole Call</h1>
+  <p class="sub">Asking, checking, correcting and completing the enquiry form</p>
+  <p class="note" style="margin-top:40px">Student Book pages 16&ndash;21 &nbsp;·&nbsp; Audio T02-A16 &ndash; T02-A17</p>
+  <p class="lead" style="margin-top:28px">Now the letters and the numbers come together in one call.</p>
+ </div>`);
+
+slide('T02 · 2.18 ASKING FOR CALLER INFORMATION|PAGE 16',`
+ <h2>Model Dialogue 2 <span class="note" style="font-size:19px">&mdash; Exercise 2.18A</span><button class="vbtn" onclick="playVid(&#39;Video/T02_D2_Asking_for_Caller_Information.mp4&#39;)">&#9654; Video</button></h2>
+ <div class="grow">${dlg(D2)}${au('A16')}</div>`);
+
+slide('T02 · 2.18B · 2.18C THE CLERK&rsquo;S QUESTIONS|PAGE 16',`
+ <h2>2.18B&nbsp; Ask the questions &nbsp;·&nbsp; 2.18C&nbsp; Listen and complete</h2>
+ <div class="grow">
+ <div style="font-size:21px;line-height:1.95">
+  <div><span class="semi">1</span>&nbsp; (name) &nbsp; ${RV('&ldquo;Can I have your name, please?&rdquo;')}</div>
+  <div><span class="semi">2</span>&nbsp; (telephone number) &nbsp; ${RV('&ldquo;What is your telephone number?&rdquo;')}</div>
+  <div><span class="semi">3</span>&nbsp; (date) &nbsp; ${RV('&ldquo;Which date would you like?&rdquo;')}</div>
+  <div><span class="semi">4</span>&nbsp; (how many people) &nbsp; ${RV('&ldquo;How many people are travelling?&rdquo;')}</div>
+ </div>
+ <p class="semi" style="font-size:15px;letter-spacing:.18em;margin:20px 0 10px">2.18C &nbsp; PLAY T02-A16, PART 2</p>
+ <div class="items" style="grid-template-columns:repeat(3,1fr);font-size:21px">
+  <div><span class="n">1</span>&ldquo;${RV('What')} is your telephone number?&rdquo;</div>
+  <div><span class="n">2</span>&ldquo;${RV('Which')} date would you like?&rdquo;</div>
+  <div><span class="n">3</span>&ldquo;${RV('How')} many people are travelling?&rdquo;</div>
+ </div>
+ ${au('A16')}</div>${ansBtn}`);
+
+slide('T02 · 2.19 CHECKING AND CONFIRMING|PAGE 16',`
+ <h2>2.19&nbsp; Always repeat important information back</h2>
+ <div class="grow"><table class="tight">
+  <tr><th style="width:36%">When you want to &hellip;</th><th>Say</th></tr>
+  <tr><td>ask for repetition</td><td>Sorry, can you say that again? &nbsp;·&nbsp; Could you repeat that, please?</td></tr>
+  <tr><td>ask for spelling</td><td>How do you spell that, please?</td></tr>
+  <tr><td>check a confusable number</td><td>Sorry, thirteen or thirty?</td></tr>
+  <tr><td>repeat the information</td><td>Let me repeat that. &nbsp;·&nbsp; So that&rsquo;s &hellip;</td></tr>
+  <tr><td>check it is correct</td><td>Is that right?</td></tr>
+  <tr><td>close the enquiry</td><td>I have your enquiry. We will call you back today.</td></tr>
+ </table>
+ <p class="note" style="margin-top:16px">A mistake in a name, a date or a number is expensive for a tour company.</p>
+ </div>`);
+
+slide('T02 · 2.19A COMPLETE THE REPLY|PAGE 17',`
+ <h2>2.19A&nbsp; Complete the clerk&rsquo;s replies</h2>
+ <div class="grow"><div style="font-size:22px;line-height:2.1">
+  <div><span class="semi">1</span>&nbsp; The caller speaks very fast. &#8594; ${RV('&ldquo;Sorry, can you say that again?&rdquo;')}</div>
+  <div><span class="semi">2</span>&nbsp; You do not know the spelling of the name. &#8594; ${RV('&ldquo;How do you spell that, please?&rdquo;')}</div>
+  <div><span class="semi">3</span>&nbsp; You heard 40 or 14. &#8594; ${RV('&ldquo;Sorry, forty or fourteen?&rdquo;')}</div>
+  <div><span class="semi">4</span>&nbsp; You want to check the date. &#8594; ${RV('&ldquo;Let me repeat that. So that&rsquo;s &hellip; Is that right?&rdquo;')}</div>
+ </div></div>${ansBtn}`);
+
+slide('T02 · 2.19B RIGHT OR WRONG?|PAGE 17',`
+ <h2>2.19B&nbsp; Listen. Is the clerk&rsquo;s confirmation right or wrong?</h2>
+ <p class="lead note">Play T02-A16, Part 3.</p>
+ <div class="grow"><table>
+  <tr><th style="width:52px"></th><th>Item</th><th style="width:150px">Answer</th><th style="width:38%">Why</th></tr>
+  <tr><td>1</td><td>the surname</td><td>${RV('Right')}</td><td class="note">&mdash;</td></tr>
+  <tr><td>2</td><td>the telephone number</td><td>${RV('Wrong')}</td><td class="note">${RV('the clerk says 5768 for 5678')}</td></tr>
+  <tr><td>3</td><td>the date</td><td>${RV('Right')}</td><td class="note">&mdash;</td></tr>
+  <tr><td>4</td><td>the number of passengers</td><td>${RV('Wrong')}</td><td class="note">${RV('the clerk says three people for four')}</td></tr>
+ </table>
+ ${au('A16')}</div>${ansBtn}`);
+
+slide('T02 · 2.20 CORRECTING A MISTAKE|PAGE 17',`
+ <h2>2.20&nbsp; The caller finding the mistake is the system working</h2>
+ <div class="grow">
+  ${dlg([['Clerk','So that&rsquo;s the fourteenth of May, <b>thirty</b> people. Is that right?'],
+         ['Caller','No, sorry. <b>Thirteen</b> people, not thirty.'],
+         ['Clerk','I&rsquo;m sorry. Let me correct that. Thirteen. <b>One three</b>.'],
+         ['Caller','Yes, that&rsquo;s right.'],
+         ['Clerk','Thank you. So that&rsquo;s the fourteenth of May, thirteen people.']])}
+  <div class="items" style="grid-template-columns:repeat(4,1fr);font-size:18px;gap:10px 18px;margin-top:20px">
+   <div style="border:2px solid #000;padding:12px 14px"><b>1</b> Apologise <b>once</b>.</div>
+   <div style="border:2px solid #000;padding:12px 14px"><b>2</b> Say you are correcting it.</div>
+   <div style="border:2px solid #000;padding:12px 14px"><b>3</b> Give the detail in single digits.</div>
+   <div style="border:2px solid #000;padding:12px 14px"><b>4</b> Read the <b>whole</b> thing back again.</div>
+  </div></div>`);
+
+slide('T02 · 2.20B · 2.20C CORRECT IT|PAGE 17',`
+ <h2>2.20B&nbsp; Complete the correction &nbsp;·&nbsp; 2.20C&nbsp; Pair work</h2>
+ <div class="grow">
+ <div style="font-size:22px;line-height:2.1">
+  <div><span class="semi">1</span>&nbsp; &ldquo;No, it&rsquo;s the fifth, not the ninth.&rdquo; &#8594; ${RV('&ldquo;I&rsquo;m sorry. Let me correct that. The fifth. Five.&rdquo;')}</div>
+  <div><span class="semi">2</span>&nbsp; &ldquo;Four people, not fourteen.&rdquo; &#8594; ${RV('&ldquo;I&rsquo;m sorry. Let me correct that. Four. Four, not fourteen.&rdquo;')}</div>
+ </div>
+ <div style="border:2px solid #000;padding:16px 22px;margin-top:22px">
+  <p class="semi" style="font-size:14px;letter-spacing:.18em;margin-bottom:8px">2.20C &nbsp; STUDENT A READS IT BACK WITH ONE DETAIL WRONG</p>
+  <p class="phon" style="font-size:24px">Mr Silva &nbsp;·&nbsp; 081 445 2290 &nbsp;·&nbsp; 18 June &nbsp;·&nbsp; 7.30 a.m. &nbsp;·&nbsp; 16 people</p>
+  <p class="note" style="margin-top:8px">Student B names the wrong detail, gives the correct one in single digits, and hears the whole booking again.</p>
+ </div>
+ </div>${ansBtn}`);
+
+slide('T02 · 2.21A THE CLERK&rsquo;S FIVE QUESTIONS|PAGE 18',`
+ <h2>2.21A&nbsp; Write the clerk&rsquo;s question for each piece of information</h2>
+ <div class="grow"><div style="font-size:22px;line-height:2.05">
+  <div><span class="semi">1</span>&nbsp; the caller&rsquo;s name &#8594; ${RV('&ldquo;Can I have your name, please?&rdquo;')}</div>
+  <div><span class="semi">2</span>&nbsp; the spelling of the surname &#8594; ${RV('&ldquo;How do you spell your surname?&rdquo;')}</div>
+  <div><span class="semi">3</span>&nbsp; the telephone number &#8594; ${RV('&ldquo;What is your telephone number?&rdquo;')}</div>
+  <div><span class="semi">4</span>&nbsp; the travel date &#8594; ${RV('&ldquo;Which date would you like?&rdquo;')}</div>
+  <div><span class="semi">5</span>&nbsp; the number of passengers &#8594; ${RV('&ldquo;How many people are travelling?&rdquo;')}</div>
+ </div></div>${ansBtn}`);
+
+slide('T02 · 2.21 TAKING A BOOKING ENQUIRY|PAGE 18',`
+ <h2>2.21B&nbsp; Listen to the call. Complete the enquiry form.</h2>
+ <div class="grow"><div class="efrm">
+  <div class="hd">${CO.toUpperCase()} &nbsp;·&nbsp; TOUR ENQUIRY FORM</div>
+  ${[['First name','Sofia'],['Surname','Ricci'],['Telephone number','089 471 2233'],
+     ['Tour','the floating market tour'],['Date','the twelfth of May'],['Number of passengers','six']]
+    .map(([k,v])=>`<div class="row"><div class="lb">${k}</div><div>${RV(v)}</div></div>`).join('')}
+ </div>
+ <div class="tip"><span class="lb">2.21C &nbsp; THEN PRACTISE</span><p>Read your form back to your partner, as a clerk does at the end of a call. Begin: &ldquo;Let me repeat that. So that&rsquo;s &hellip; Is that right?&rdquo;</p></div>
+ ${au('A17')}</div>${ansBtn}`);
+
+slide('T02 · PRACTICE E|PAGES 18–19',`
+ <h2>Practice E &mdash; 2O, 2P and 2Q</h2>
+ <div class="grow"><div class="cols">
+  <div class="col" style="flex:1.15">
+   <p class="semi" style="font-size:15px;letter-spacing:.18em;margin-bottom:8px">2O &nbsp; PUT THE CLERK&rsquo;S LINES IN ORDER</p>
+   <div style="font-size:18px;line-height:1.8">
+    <div>1 &ldquo;So that&rsquo;s Chen, the tenth of April, two people. Is that right?&rdquo; ${RV('4')}</div>
+    <div>2 &ldquo;Good afternoon. ${CO}. How can I help you?&rdquo; ${RV('1')}</div>
+    <div>3 &ldquo;How do you spell that, please?&rdquo; ${RV('3')}</div>
+    <div>4 &ldquo;Can I have your name, please?&rdquo; ${RV('2')}</div>
+    <div>5 &ldquo;Thank you. We will call you back today.&rdquo; ${RV('5')}</div>
+   </div>
+   <div class="tip"><span class="lb">2P &nbsp; PLAY T02-A17, PART 1 &mdash; WHICH DETAIL IS WRONG?</span>
+    <p>Compare with line 1 in 2O. &nbsp; the surname &nbsp;·&nbsp; ${RV('the date')} &nbsp;·&nbsp; the number of passengers<br>
+    <span class="rv note">Line 1 says the tenth of April. The clerk says the eleventh.</span></p></div>
+  </div>
+  <div class="col">
+   <p class="semi" style="font-size:15px;letter-spacing:.18em;margin-bottom:8px">2Q &nbsp; THE FOUR QUESTIONS ON EVERY CALL</p>
+   <div style="font-size:18px;line-height:1.9">
+    <div>1 ${RV('Can I have your name, please?')}</div>
+    <div>2 ${RV('What is your telephone number?')}</div>
+    <div>3 ${RV('Which date would you like?')}</div>
+    <div>4 ${RV('How many people are travelling?')}</div>
+    <div class="note" style="font-size:15px">Also accepted: ${RV('How do you spell your surname?')}</div>
+   </div>
+  </div>
+ </div>${au('A17')}</div>${ansBtn}`);
+
+slide('T02 · ROLE PLAY|PAGE 19',`
+ <h2>Role Play 2 <span class="note" style="font-size:19px">&mdash; do not show your card to your partner</span></h2>
+ <div class="grow"><div class="rcs">
+  <div class="rc">
+   <h3>STUDENT A &nbsp;·&nbsp; TRAVEL CLERK</h3>
+   <ul>
+    <li>You work at ${CO}. Answer the telephone.</li>
+    <li>Ask for the caller&rsquo;s name and how it is spelt.</li>
+    <li>Ask for the telephone number, the date, the pick-up time and the number of passengers.</li>
+    <li>Repeat the name back with code words, then check every other detail.</li>
+    <li>Write: Name &hellip; Tel &hellip; Date &hellip; Time &hellip; People &hellip;</li>
+   </ul>
+  </div>
+  <div class="rc" style="background:var(--pale)">
+   <h3>STUDENT B &nbsp;·&nbsp; CALLER</h3>
+   <ul>
+    <li>Your name is <b>Marco Silva</b>. Telephone <b>082 447 1930</b>.</li>
+    <li>You want a day tour to Kanchanaburi on <b>the ninth of June</b>.</li>
+    <li>Pick-up at <b>half past seven in the morning</b>. There are <b>thirteen</b> people.</li>
+    <li>Say the letters of your surname. Do <b>not</b> use code words.</li>
+    <li>If the clerk says thirty, correct it: &ldquo;Thirteen. One three.&rdquo;</li>
+   </ul>
+  </div>
+ </div>
+ <div id="clock" style="font-size:84px;margin:10px 0 8px">03:00</div>
+ <div class="trow">
+  <button class="btn ghost sm" onclick="setClock(120)">2:00</button>
+  <button class="btn ghost sm" onclick="setClock(180)">3:00</button>
+  <button class="btn ghost sm" onclick="setClock(240)">4:00</button>
+  <button class="btn sm" id="go" onclick="startStop()">Start</button>
+  <button class="btn ghost sm" onclick="setClock(cur)">Reset</button>
+ </div>
+ </div>`);
+
+slide('T02 · REVIEW AND SELF-CHECK|PAGES 19–20',`
+ <h2>Review &mdash; 2R, 2S and 2T</h2>
+ <div class="grow">
+ <p class="semi" style="font-size:15px;letter-spacing:.18em;margin-bottom:8px">2R &nbsp; WRITE THE NATO CODE WORD</p>
+ <div class="items" style="grid-template-columns:repeat(6,1fr);font-size:22px;gap:8px 20px">
+  ${[['C','Charlie'],['H','Hotel'],['K','Kilo'],['P','Papa'],['S','Sierra'],['T','Tango']].map(([l,w])=>`<div>${P('<b>'+l+'</b>')} ${RV(w)}</div>`).join('')}
+ </div>
+ <p class="semi" style="font-size:15px;letter-spacing:.18em;margin:18px 0 8px">2S &nbsp; WRITE THE FIGURES</p>
+ <div class="items" style="font-size:19px;gap:6px 40px">
+  <div><span class="n">1</span>&ldquo;double three, seven, oh&rdquo; ${RV('3370')}</div>
+  <div><span class="n">2</span>&ldquo;the twenty-second of April&rdquo; ${RV('22 April')}</div>
+  <div><span class="n">3</span>&ldquo;quarter past nine in the morning&rdquo; ${RV('9.15 a.m.')}</div>
+  <div><span class="n">4</span>&ldquo;A for Alfa, L for Lima, double six, two, oh&rdquo; ${RV('AL 6620')}</div>
+ </div>
+ <p class="semi" style="font-size:15px;letter-spacing:.18em;margin:18px 0 8px">2T &nbsp; COMPLETE THE CLERK&rsquo;S PHRASES</p>
+ <div class="items" style="font-size:19px;gap:6px 40px">
+  <div><span class="n">1</span>&ldquo;Can I have your ${RV('name')}, please?&rdquo;</div>
+  <div><span class="n">2</span>&ldquo;How do you ${RV('spell')} that, please?&rdquo;</div>
+  <div><span class="n">3</span>&ldquo;Sorry, ${RV('thirteen')} or thirty?&rdquo;</div>
+  <div><span class="n">4</span>&ldquo;So that&rsquo;s Baker. Is that ${RV('right')}?&rdquo;</div>
+ </div>
+ <p class="note" style="margin-top:12px">2U (page 20): students tick <b>Yes</b> or <b>Not yet</b> for seven statements, then answer the two reflection questions.</p>
+ </div>${ansBtn}`);
+
+slide('T02 · WEEKLY EXIT EXAM|PAGE 21',`
+ <h2>Weekly Exit Exam WE02 &mdash; one point per level</h2>
+ <div class="grow"><table class="tight">
+  <tr><th style="width:17%">Level</th><th>Task</th><th style="width:33%">Say</th><th style="width:9%">Score</th></tr>
+  <tr><td><b>1</b> · Letter</td><td>Say the code word for five letters.</td><td>${P('G · J · V · B · E')}</td><td>/ 1</td></tr>
+  <tr><td><b>2</b> · Code</td><td>Say the booking code: code words, then single digits.</td><td>${P('BK 2290')}</td><td>/ 1</td></tr>
+  <tr><td><b>3</b> · Number</td><td>Say the telephone number, then the date and the time.</td><td>${P('081 234 5678 · 14 Feb · 7.30 a.m.')}</td><td>/ 1</td></tr>
+  <tr><td><b>4</b> · Exchange</td><td>The teacher says a name and a number of passengers. Repeat both back and check.</td><td>&ldquo;So that&rsquo;s S for Sierra, M for Mike &hellip; thirteen people. Is that right?&rdquo;</td><td>/ 1</td></tr>
+ </table>
+ <p class="note" style="margin-top:12px">1: at least 4 of 5 code words &nbsp;·&nbsp; 2: both code words, a stop, then all four digits in order &nbsp;·&nbsp; 3: the number in groups, the date with <b>the</b> and <b>of</b>, and a.m. or p.m. &nbsp;·&nbsp; 4: the name and the number clear, then a checking question.</p>
+ <p class="note" style="margin-top:8px">WE02 is one of ten Weekly Exit Exams (WE01&ndash;WE10). 4 points each, 40% of the course grade.</p>
+ <p class="lead" style="margin-top:14px">Carry forward: <b>say it slowly, then say it back.</b> Every enquiry ends with a checking question.</p>
+ </div>`);
+
+
+const INFO = {
+'TOPIC 02 · TELEPHONE ENGLISH': `
+<h4>Purpose</h4><p>Opening slide. Students have Student Book pages 1–21 and audio T02-A01 to T02-A17.</p>
+<h4>Plan</h4><p>The book holds more than one 4-hour session. Core sections take about 230 minutes. Set the five Practice pages as homework. If time is short, drop in this order: 2.5, 2.11, 2.14–2.15, 2.12–2.13, 2.20. Never drop 2.9 and 2.10.</p>
+<h4>Time</h4><p>about 2 minutes</p>`,
+
+'T02 · LEARNING OUTCOMES': `
+<h4>Purpose</h4><p>The six outcomes on page 1. Students tick them again in 2U (page 20).</p>
+<h4>What to do</h4><ol><li>Read them together.</li><li>Point out the three parts: letters (pages 2–5), numbers (pages 6–15), the whole call (pages 16–19).</li></ol>`,
+
+'T02 · KEY IDEA': `
+<h4>Purpose</h4><p>The caller cannot see you. Say it slowly, then say it back. This is the habit behind every section.</p>
+<h4>What to do</h4><ol><li>Ask: “Who knows the code words, the caller or the clerk?” Answer: the clerk.</li><li>Link to Topic 1: letters, sounds, words. Topic 2 adds the numbers.</li></ol>
+<h4>Time</h4><p>Opener total about 8 minutes</p>`,
+
+'T02 · 2.1 TELEPHONE WORDS AND PHRASES': `
+<h4>Purpose</h4><p>Exercise 2.1A (page 2). Eight words a clerk needs before any dialogue.</p>
+<h4>What to do</h4><ol><li>Play <b>T02-A01</b>. Students repeat each word with its article.</li><li>Students then do 2.1B and 2.1C on their own.</li></ol>
+<h4>Time</h4><p>2.1 and 2.2 together about 25 minutes</p>`,
+
+'T02 · 2.1B MATCH THE MEANING': `
+<h4>Purpose</h4><p>Check 2.1B. Meanings to words, so students cannot copy captions. g and h are not used.</p>
+<h4>Answers</h4><p>1 c · 2 d · 3 e · 4 f · 5 a · 6 b</p>
+<h4>What to do</h4><p>Click each grey box, or press A to show all.</p>`,
+
+'T02 · 2.1C WHO SAYS IT?': `
+<h4>Purpose</h4><p>Check 2.1C: caller or travel clerk.</p>
+<h4>Answers</h4><p>1 T · 2 C · 3 T · 4 C · 5 T · 6 C</p>
+<h4>Watch for</h4><p>Students who mix up caller and clerk. The caller telephones. The clerk answers and writes.</p>`,
+
+'T02 · 2.2 ANSWERING THE CALL': `
+<h4>Purpose</h4><p>Model Dialogue 1 (page 2), Exercises 2.2A and 2.2B.</p>
+<h4>What to do</h4><ol><li>Press <b>▶ Video</b> to show the dialogue clip, or play <b>T02-A02 Part 1</b>. Students listen and read (2.2A).</li><li>Play <b>Part 2</b>. Students repeat the clerk’s lines.</li><li>2.2B: pairs read the dialogue, then change roles.</li></ol>
+<h4>Watch for</h4><p>The clerk spells the name back. The caller only says the letters.</p>`,
+
+'T02 · 2.2C FIND THE PHRASE': `
+<h4>Purpose</h4><p>Check 2.2C (page 3): four functions in Model Dialogue 1.</p>
+<h4>Answers</h4><p>1 Good morning. UTK Travel. How can I help you? · 2 Can I have your name, please? · 3 How do you spell your surname? · 4 Let me repeat that. B for Bravo … Is that right?</p>`,
+
+'T02 · 2.3 THE NATO ALPHABET': `
+<h4>Purpose</h4><p>The NATO table (page 3), Exercise 2.3A.</p>
+<h4>What to do</h4><ol><li>Play <b>T02-A03 Part 1</b>. Students repeat letter and code word.</li><li>Click letters to test the class. Show all, then hide all and test again.</li></ol>
+<h4>Watch for</h4><p>Alfa ends in a weak /ə/. Quebec is stressed on the second syllable. Juliett keeps the final /t/. Golf, Foxtrot and Uniform need a clear final sound.</p>
+<h4>Time</h4><p>2.3 and 2.4 together about 35 minutes</p>`,
+
+'T02 · 2.3B · 2.3C LETTERS THAT SOUND SIMILAR': `
+<h4>Purpose</h4><p>Check 2.3B (cover the table first) and 2.3C.</p>
+<h4>What to do</h4><ol><li>Students cover the table and write 2.3B.</li><li>Play <b>T02-A03 Part 2</b> for 2.3C.</li></ol>
+<h4>Answers</h4><p>2.3B: Golf · Juliett · Bravo · Victor · Mike · November<br>2.3C: S · D · U · K · E · P</p>`,
+
+'T02 · 2.4 SPELLING NAMES AND CODES': `
+<h4>Purpose</h4><p>Spell it back: the letter first, then the code word (page 3).</p>
+<h4>What to do</h4><ol><li>Play <b>T02-A04 Part 1</b> (2.4A).</li><li>Use the trainer: Next letter, one at a time. The class says each line before you click.</li><li>Whole name shows the full read-back line.</li></ol>`,
+
+'T02 · 2.4B · 2.4C SPELLING PRACTICE': `
+<h4>Purpose</h4><p>Check 2.4B and 2.4C.</p>
+<h4>What to do</h4><ol><li>2.4B is written work.</li><li>Play <b>T02-A04 Part 2</b> for 2.4C. The clerk spells each one back.</li><li>2.4D: pairs, names from the box.</li></ol>
+<h4>Answers</h4><p>2.4C: NGUYEN · KELLER · VPK · GTE</p>`,
+
+'T02 · 2.5 INFORMAL SPELLING': `
+<h4>Purpose</h4><p>Country words (page 4). Optional section.</p>
+<h4>What to do</h4><ol><li>Play <b>T02-A05</b>. Students repeat.</li><li>2.5B: any country from the table is correct.</li><li>2.5C: pairs.</li></ol>
+<h4>Key point</h4><p>A caller may use any word. The clerk always uses NATO when reading back.</p>
+<h4>Time</h4><p>about 12 minutes. First section to drop if short of time.</p>`,
+
+'T02 · PRACTICE A': `
+<h4>Purpose</h4><p>Check Practice A (page 5). Usually set as homework.</p>
+<h4>What to do</h4><p>Play <b>T02-A06</b> for 2B if done in class.</p>
+<h4>Answers</h4><p>2A: 1 b · 2 d · 3 e · 4 a · 5 c<br>2B: L · O · H · T · I · C<br>2C: NATO · Country · NATO · Country · NATO</p>`,
+
+'TOPIC 02 · PART 2': `
+<h4>Purpose</h4><p>Divider for Part 2, Numbers (pages 6–15).</p>
+<h4>What to say</h4><p>A clerk who can spell a name but cannot take a telephone number has only done half the call.</p>`,
+
+'T02 · 2.6 SAYING DIGITS ONE AT A TIME': `
+<h4>Purpose</h4><p>Digits one at a time, oh and double (page 6).</p>
+<h4>What to do</h4><ol><li>Play <b>T02-A07 Part 1</b> (2.6A).</li><li>Teach oh and double on the board.</li></ol>
+<h4>Thai learners</h4><p>Keep zero for a bad line. Oh is faster and is what callers expect.</p>
+<h4>Time</h4><p>2.6 and 2.7 together about 30 minutes</p>`,
+
+'T02 · 2.6B WRITE THE FIGURES': `
+<h4>Purpose</h4><p>Check 2.6B.</p>
+<h4>Answers</h4><p>4471 · 092 · 6603 · 5881</p>`,
+
+'T02 · 2.6C · 2.6D DIGITS': `
+<h4>Purpose</h4><p>2.6C dictation and 2.6D pair work.</p>
+<h4>What to do</h4><ol><li>Play <b>T02-A07 Part 2</b> for 2.6C.</li><li>2.6D: Student A says a group, Student B writes it. Then show the expected lines.</li></ol>
+<h4>Answers</h4><p>2.6C: 7 · 0 · 4 · 9 · 2 · 6</p>`,
+
+'T02 · 2.7 SAYING A TELEPHONE NUMBER': `
+<h4>Purpose</h4><p>Three groups, with a stop after each (page 6).</p>
+<h4>What to do</h4><ol><li>Play <b>T02-A07 Part 3</b> (2.7A). Students say each group, then stop.</li></ol>
+<h4>Watch for</h4><p>Students who run the ten digits together. Write on the board only while they speak. When you stop writing, they see why the stop is needed.</p>`,
+
+'T02 · 2.7B · 2.7C MARK THE GROUPS': `
+<h4>Purpose</h4><p>Check 2.7B and 2.7C (page 7). 2.7B is the key exercise.</p>
+<h4>Answers</h4><p>See the slide. 2.7D is pair work.</p>`,
+
+'T02 · NUMBER SAYER': `
+<h4>Purpose</h4><p>Tool. Type any number to show how a clerk says it.</p>
+<h4>What to do</h4><ol><li>Ask a student for a real number (or the university switchboard).</li><li>Type it with spaces between the groups. The class says it before you look at the answer.</li></ol>`,
+
+'T02 · 2.8 TELEPHONE NUMBER PRACTICE': `
+<h4>Purpose</h4><p>2.8A dictation (page 7).</p>
+<h4>What to do</h4><ol><li>Play <b>T02-A08</b>. Each number is said twice.</li><li>2.8B: information gap. Cards must not be shown. The listener reads every number back.</li><li>2.8C: students ask each other.</li></ol>
+<h4>Time</h4><p>about 15 minutes</p>`,
+
+'T02 · 2.9 THIRTEEN OR THIRTY': `
+<h4>Purpose</h4><p>The stress rule (page 8). The most important listening point in the topic.</p>
+<h4>What to do</h4><ol><li>Say the pairs with your hand rising on the strong part.</li><li>Play <b>T02-A09 Part 1</b> (2.9A).</li><li>2.9B: pairs. Student A says one number, Student B points.</li></ol>
+<h4>Watch for</h4><p>Thai is a tone language, not a stress language. A wrong answer is not carelessness.</p>
+<h4>Time</h4><p>2.9 and 2.10 together about 30 minutes. Never drop these.</p>`,
+
+'T02 · 2.9C LISTEN AND TICK': `
+<h4>Purpose</h4><p>Exercise 2.9C, the listening test. The audio label says 2.9C.</p>
+<h4>What to do</h4><ol><li>Play <b>T02-A09 Part 2</b>. Each number is said twice.</li><li>Check with the slide.</li></ol>
+<h4>Answers</h4><p>30 · 14 · 50 · 16 · 70 · 18 · 90 · 15</p>`,
+
+'T02 · TEEN OR TY': `
+<h4>Purpose</h4><p>Tool. Pick a pair to show the checking question and the single-digit answer.</p>
+<h4>Key point</h4><p>The checking question is the skill. A clerk who always asks “Sorry, thirteen or thirty?” does the job well.</p>`,
+
+'T02 · 2.10 CHECKING A NUMBER': `
+<h4>Purpose</h4><p>Dialogue for 2.10A (page 8).</p>
+<h4>What to do</h4><ol><li>Play <b>T02-A09 Part 3</b>. Students listen and read.</li><li>Drill “Sorry, thirteen or thirty?” and “Thirteen. One three.”</li></ol>`,
+
+'T02 · 2.10B · 2.10C CHECK IT': `
+<h4>Purpose</h4><p>Check 2.10B and 2.10C (page 9). 2.10D is pair work.</p>
+<h4>Answers</h4><p>See the slide.</p>`,
+
+'T02 · 2.11 HOW MANY PEOPLE': `
+<h4>Purpose</h4><p>2.11B and 2.11C (page 9). Optional section.</p>
+<h4>What to do</h4><ol><li>Play <b>T02-A10 Part 1</b> (2.11A).</li><li>2.11B needs addition, not only listening.</li><li>Play <b>Part 2</b> for 2.11C.</li></ol>
+<h4>Answers</h4><p>2.11B: 5 · 5 · 9 · 12<br>2.11C: 6 · 5 · 15 · 1 · 12</p>
+<h4>Watch for</h4><p>The final /s/ in passengers and adults.</p>`,
+
+'T02 · PRACTICE B': `
+<h4>Purpose</h4><p>Check Practice B (page 10). Usually set as homework.</p>
+<h4>What to do</h4><p>Play <b>T02-A11</b> for 2H if done in class.</p>`,
+
+'T02 · 2.12 CODES WITH LETTERS AND NUMBERS': `
+<h4>Purpose</h4><p>Booking codes: code words, a stop, then the digits (pages 10–11). Optional section.</p>
+<h4>What to do</h4><ol><li>Play <b>T02-A12 Part 1</b> (2.12A).</li><li>Play <b>Part 2</b> for 2.12B.</li></ol>
+<h4>Answers</h4><p>VPK 8106 · GT 3344 · SMR 9052 · AL 7718</p>
+<h4>Time</h4><p>2.12 and 2.13 together about 20 minutes</p>`,
+
+'T02 · 2.13 READING A CODE BACK': `
+<h4>Purpose</h4><p>2.13B (page 11). The caller says the code back.</p>
+<h4>What to do</h4><ol><li>Play <b>T02-A12 Part 3</b> for 2.13A.</li><li>Students do 2.13B, then 2.13C on the next slide.</li></ol>
+<h4>Answers</h4><p>Right · Wrong · Right · Wrong</p>`,
+
+'T02 · 2.12C · 2.13C SAY IT IN FULL': `
+<h4>Purpose</h4><p>Check 2.12C and 2.13C. In 2.13C students produce the line, they do not copy the code.</p>
+<h4>Answers</h4><p>See the slide.</p>`,
+
+'T02 · PRACTICE C': `
+<h4>Purpose</h4><p>Check Practice C (page 12). Usually set as homework.</p>
+<h4>Answers</h4><p>2J: 1 b · 2 a · 3 c<br>2K: DP 3310 · FG 2275</p>`,
+
+'T02 · 2.14 · 2.15 MONTHS AND ORDINAL NUMBERS': `
+<h4>Purpose</h4><p>Months and ordinal numbers (pages 12–13). Optional sections.</p>
+<h4>What to do</h4><ol><li>Play <b>T02-A13 Part 1</b> (2.14A) and <b>Part 2</b> (2.15A).</li><li>Ask the class what 03/04 means. Let them disagree.</li></ol>
+<h4>Watch for</h4><p>The clusters in fifth, sixth and twelfth. Build up: fi – fif – fifth.</p>
+<h4>Time</h4><p>about 18 minutes</p>`,
+
+'T02 · 2.14B TO 2.15C ANSWERS': `
+<h4>Purpose</h4><p>Check 2.14B, 2.14C, 2.15B and 2.15C.</p>
+<h4>What to do</h4><p>Play <b>T02-A13 Part 3</b> for 2.15C. 2.14D is pair work.</p>`,
+
+'T02 · DATE BUILDER': `
+<h4>Purpose</h4><p>Tool. Pick a day and a month to show the written form and the spoken form.</p>
+<h4>What to do</h4><p>Pick a date. The class says it before you look. Push for <b>the</b> and <b>of</b>.</p>`,
+
+'T02 · 2.16 · 2.17 DATES AND TIMES': `
+<h4>Purpose</h4><p>Writing and saying dates and times (pages 13–15). Core.</p>
+<h4>What to do</h4><ol><li>Read the date table. Students do 2.16A and 2.16B.</li><li>Play <b>T02-A14 Part 2</b> (2.17A).</li></ol>
+<h4>Watch for</h4><p>“Half past eight” read as 7.30. The clerk adds the figures.</p>
+<h4>Time</h4><p>about 22 minutes</p>`,
+
+'T02 · 2.16 ANSWERS': `
+<h4>Purpose</h4><p>Check 2.16A, 2.16B and 2.16C.</p>
+<h4>What to do</h4><p>Play <b>T02-A14 Part 1</b> for 2.16C.</p>`,
+
+'T02 · 2.17 ANSWERS': `
+<h4>Purpose</h4><p>Check 2.17B and 2.17C.</p>
+<h4>What to do</h4><p>Play <b>T02-A14 Part 3</b> for 2.17C. 2.17D is pair work.</p>`,
+
+'T02 · PRACTICE D': `
+<h4>Purpose</h4><p>Check Practice D (page 15). Usually set as homework.</p>
+<h4>What to do</h4><p>Play <b>T02-A15</b> for 2N if done in class.</p>`,
+
+'TOPIC 02 · PART 3': `
+<h4>Purpose</h4><p>Divider for Part 3, The Whole Call (pages 16–21).</p>`,
+
+'T02 · 2.18 ASKING FOR CALLER INFORMATION': `
+<h4>Purpose</h4><p>Model Dialogue 2 (page 16), Exercise 2.18A.</p>
+<h4>What to do</h4><ol><li>Press <b>▶ Video</b> to show the dialogue clip, or play <b>T02-A16 Part 1</b>.</li><li>Drill the clerk’s three questions.</li></ol>
+<h4>Watch for</h4><p>What, Which and How many are confused. A short board table helps.</p>
+<h4>Time</h4><p>2.18 and 2.19 together about 25 minutes</p>`,
+
+'T02 · 2.18B · 2.18C THE CLERK&rsquo;S QUESTIONS': `
+<h4>Purpose</h4><p>Check 2.18B and 2.18C.</p>
+<h4>What to do</h4><p>Play <b>T02-A16 Part 2</b> for 2.18C.</p>`,
+
+'T02 · 2.19 CHECKING AND CONFIRMING': `
+<h4>Purpose</h4><p>The confirming phrases (page 16).</p>
+<h4>What to do</h4><p>Read the table. Students then do 2.19A on their own.</p>`,
+
+'T02 · 2.19A COMPLETE THE REPLY': `
+<h4>Purpose</h4><p>Check 2.19A (page 17).</p>`,
+
+'T02 · 2.19B RIGHT OR WRONG?': `
+<h4>Purpose</h4><p>2.19B (page 17). The clerk reads four details back. Two are wrong.</p>
+<h4>What to do</h4><p>Play <b>T02-A16 Part 3</b>. Play items 2 and 4 twice if the class misses them.</p>
+<h4>Answers</h4><p>Right · Wrong (5768 for 5678) · Right · Wrong (three for four)</p>`,
+
+'T02 · 2.20 CORRECTING A MISTAKE': `
+<h4>Purpose</h4><p>Correcting a mistake (page 17). Optional section.</p>
+<h4>Key point</h4><p>The caller finding the mistake is the system working, not the clerk failing. Say this.</p>
+<h4>Watch for</h4><p>Repeated apology. One “I’m sorry” is professional.</p>
+<h4>Time</h4><p>about 12 minutes</p>`,
+
+'T02 · 2.20B · 2.20C CORRECT IT': `
+<h4>Purpose</h4><p>Check 2.20B. Then 2.20C pair work.</p>
+<h4>What to do</h4><p>In 2.20C, Student A gets exactly one detail wrong and does not say which.</p>`,
+
+'T02 · 2.21A THE CLERK&rsquo;S FIVE QUESTIONS': `
+<h4>Purpose</h4><p>Check 2.21A (page 18). The five questions come before the listening.</p>
+<h4>Time</h4><p>2.21 about 15 minutes</p>`,
+
+'T02 · 2.21 TAKING A BOOKING ENQUIRY': `
+<h4>Purpose</h4><p>2.21B: complete the enquiry form (page 18).</p>
+<h4>What to do</h4><ol><li>Play <b>T02-A17 Part 2</b> twice. First listen only, then complete the form.</li><li>2.21C: students read their form back to a partner. Listen for “So that’s …”.</li></ol>`,
+
+'T02 · PRACTICE E': `
+<h4>Purpose</h4><p>Check Practice E (pages 18–19). Usually set as homework.</p>
+<h4>What to do</h4><p>For 2P play <b>T02-A17 Part 1</b>. Students compare it with line 1 in 2O.</p>
+<h4>Answers</h4><p>2O: 4 · 1 · 3 · 2 · 5<br>2P: the date (the tenth in 2O, the eleventh on the audio)</p>`,
+
+'T02 · ROLE PLAY': `
+<h4>Purpose</h4><p>Role Play 1 and 2 (page 19).</p>
+<h4>What to do</h4><ol><li>Students sit back to back so they cannot see each other.</li><li>Role Play 1: free practice. Role Play 2: cards. Start the timer.</li><li>Afterwards compare Student A’s notes with Student B’s card, line by line.</li></ol>
+<h4>Key point</h4><p>Role Play 2 is built to fail once. Student B corrects the clerk if the clerk hears thirty.</p>
+<h4>Answers</h4><p>Marco Silva · 082 447 1930 · 9 June · 7.30 a.m. · 13 people</p>
+<h4>Time</h4><p>about 18 minutes</p>`,
+
+'T02 · REVIEW AND SELF-CHECK': `
+<h4>Purpose</h4><p>Check 2R, 2S and 2T (pages 19–20). 2U is a self-check with no marks.</p>
+<h4>Time</h4><p>Review and WE02 together about 18 minutes</p>`,
+
+'T02 · WEEKLY EXIT EXAM': `
+<h4>Purpose</h4><p>Weekly Exit Exam WE02 (page 21). 4 points, one per level. The ten exams (WE01–WE10) make 40% of the course grade.</p>
+<h4>What to do</h4><ol><li>Each student speaks to you alone, about 90 seconds.</li><li>Level 4: say a surname and a number of passengers once, at natural speed. Choose the number from a confusable pair.</li><li>Give 1 point per level they complete.</li></ol>
+<h4>Level 4</h4><p>Code words are the target. Letter names alone are accepted if the repetition is accurate and ends with a checking question.</p>`
+};
+
+// ---------- engine ----------
+const stage=document.getElementById('stage');
+stage.innerHTML=S.map((s,i)=>{
+ const[l,r]=s.k.split('|');
+ return `<section class="slide" id="s${i}">
+  <div class="kick"><span>${l}</span><span class="r">${r||''}</span></div>${s.h}</section>`;
+}).join('')+`<div id="bar"></div><div id="crs">1253205 · ENGLISH CONVERSATION IN SERVICE</div>
+ <div id="help">&#8592; &#8594; slides · A answers · I info · F fullscreen</div><div id="pg"></div>
+ <button id="ibtn" title="Teacher info (I)" onclick="togInfo()">i</button><div id="ipanel"></div>`;
+
+let n=0;const N=S.length;
+function show(i){
+ n=Math.max(0,Math.min(N-1,i));
+ document.querySelectorAll('.slide').forEach((el,j)=>el.classList.toggle('cur',j===n));
+ document.getElementById('pg').textContent=`T02 · ${String(n+1).padStart(2,'0')} / ${N}`;
+ document.getElementById('bar').style.width=((n+1)/N*100)+'%';
+ document.querySelectorAll('audio').forEach(a=>a.pause());
+ location.hash=n+1;
+ const ip=document.getElementById('ipanel');if(ip&&ip.classList.contains('on'))paintInfo();
+}
+function togAns(b){b.closest('.slide').classList.toggle('on');}
+function paintInfo(){
+ const k=S[n].k.split('|')[0], p=document.getElementById('ipanel');
+ p.innerHTML=`<div class="ih">TEACHER INFO &nbsp;·&nbsp; SLIDE ${n+1}</div>`+(INFO[k]||'<p>No notes for this slide.</p>')+
+  `<p class="ix">Press I or Esc to close.</p>`;
+}
+function togInfo(force){
+ const p=document.getElementById('ipanel'),b=document.getElementById('ibtn');
+ const on=force===undefined?!p.classList.contains('on'):force;
+ if(on)paintInfo();
+ p.classList.toggle('on',on);b.classList.toggle('on',on);
+}
+
+// ---------- number sayer ----------
+const DW={'0':'oh','1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':'seven','8':'eight','9':'nine'};
+let nsBuf='';
+function nsSay(str){
+ return str.trim().split(/\s+/).filter(Boolean).map(function(g){
+  const out=[];let i=0;
+  while(i<g.length){ if(g[i+1]===g[i]){out.push('double '+DW[g[i]]);i+=2;} else {out.push(DW[g[i]]);i+=1;} }
+  return out.join(' ');
+ }).join('  /  ');
+}
+function nsPaint(){
+ const inp=document.getElementById('nsIn'), out=document.getElementById('nsOut');
+ if(!inp)return;
+ inp.textContent=nsBuf||' ';
+ out.innerHTML=(nsBuf.trim()?nsSay(nsBuf):' ')+'<span class="hint">a stop between groups, and “double” for a repeated digit</span>';
+}
+function nsAdd(d){ if(nsBuf.length<16){nsBuf+=d; nsPaint();} }
+function nsBack(){ nsBuf=nsBuf.slice(0,-1); nsPaint(); }
+function nsClear(){ nsBuf=''; nsPaint(); }
+function nsSet(v){ nsBuf=v; nsPaint(); }
+
+// ---------- teen or ty ----------
+const TTW={'13':'thirTEEN','30':'THIRty','14':'fourTEEN','40':'FORty','15':'fifTEEN','50':'FIFty',
+ '16':'sixTEEN','60':'SIXty','17':'sevenTEEN','70':'SEVenty','18':'eighTEEN','80':'EIGHty','19':'nineTEEN','90':'NINEty'};
+function cap(t){return t.charAt(0).toUpperCase()+t.slice(1);}
+function ttDigits(n){ return n.split('').map(function(d){return DW[d];}).join(' '); }
+function ttPick(a,b){
+ const o=document.getElementById('ttOut'); if(!o)return;
+ o.innerHTML='<div style="font-size:21px;margin-bottom:10px">&ldquo;Sorry, <b>'+TTW[a].toLowerCase()+
+  '</b> or <b>'+TTW[b].toLowerCase()+'</b>?&rdquo;</div>'+
+  '<div class="phon" style="font-size:30px">'+a+' &nbsp;'+TTW[a]+' &nbsp;&nbsp;&middot;&nbsp;&nbsp; '+b+' &nbsp;'+TTW[b]+'</div>'+
+  '<div style="font-size:21px;margin-top:10px">&ldquo;'+cap(TTW[a].replace('TEEN','teen'))+'. <b>'+cap(ttDigits(a))+'</b>.&rdquo;'+
+  ' &nbsp;&nbsp; &ldquo;'+cap(TTW[b].toLowerCase())+'. <b>'+cap(ttDigits(b))+'</b>.&rdquo;</div>'+
+  '<span class="hint">the strong part is in capitals &mdash; single digits end the doubt</span>';
+}
+
+// ---------- date builder ----------
+const ORD={1:'first',2:'second',3:'third',4:'fourth',5:'fifth',6:'sixth',7:'seventh',8:'eighth',9:'ninth',
+ 10:'tenth',11:'eleventh',12:'twelfth',13:'thirteenth',14:'fourteenth',15:'fifteenth',16:'sixteenth',
+ 17:'seventeenth',18:'eighteenth',19:'nineteenth',20:'twentieth',21:'twenty-first',22:'twenty-second',
+ 23:'twenty-third',24:'twenty-fourth',25:'twenty-fifth',26:'twenty-sixth',27:'twenty-seventh',
+ 28:'twenty-eighth',29:'twenty-ninth',30:'thirtieth',31:'thirty-first'};
+let dbD=null, dbM=null;
+function dbPaint(){
+ const o=document.getElementById('dbOut'); if(!o)return;
+ if(dbD===null||dbM===null){ o.innerHTML='Pick a day and a month.<span class="hint">you write the short form, you say the long one</span>'; return; }
+ o.innerHTML='<div class="phon" style="font-size:26px;color:#666">you write &nbsp;'+dbD+' '+dbM+'</div>'+
+  '<div style="font-size:30px;margin-top:8px">&ldquo;the <b>'+ORD[dbD]+'</b> of '+dbM+'&rdquo;</div>'+
+  '<span class="hint">two extra words on the telephone: <b>the</b> and <b>of</b></span>';
+}
+function dbDay(d){ dbD=d; dbPaint(); }
+function dbMon(m){ dbM=m; dbPaint(); }
+
+addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')show(n+1);
+ else if(e.key==='ArrowLeft'||e.key==='PageUp')show(n-1);
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(N-1);
+ else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+ else if(e.key==='a'||e.key==='A'){document.getElementById('s'+n).classList.toggle('on');}
+ else if(e.key==='i'||e.key==='I'){togInfo();}
+ else if(e.key==='Escape'){togInfo(false);}
+});
+document.querySelectorAll('.rv').forEach(el=>el.addEventListener('click',()=>el.classList.toggle('on')));
+document.querySelectorAll('.au button').forEach(b=>b.addEventListener('click',()=>{
+ const a=b.parentElement.querySelector('audio');a.currentTime=parseFloat(b.dataset.t);a.play();
+}));
+
+// NATO board
+const nb=document.getElementById('nato');
+if(nb)for(const L of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'){
+ const b=document.createElement('button');
+ b.innerHTML='<span class="L">'+L+'</span><span class="W">'+NATO[L]+'</span>';
+ b.onclick=()=>b.classList.toggle('open');nb.appendChild(b);
+}
+function natoAll(v){document.querySelectorAll('#nato button').forEach(b=>b.classList.toggle('open',v));}
+
+// spell-back trainer
+const SPW=['CHEN','JRE','BAKER','NGUYEN','SILVA','EVANS'];
+let si=0,sj=0;
+function spPaint(){
+ const w=SPW[si];
+ document.getElementById('spword').textContent=w.split('').join(' ');
+ document.getElementById('spout').innerHTML=w.split('').map((c,k)=>
+  k<sj?`<span class="chip"><span class="l">${c}</span>for ${NATO[c]}</span>`
+      :`<span class="chip pend"><span class="l">${c}</span>for ${NATO[c]}</span>`).join('');
+ document.getElementById('spsay').innerHTML=sj>=w.length
+  ? `&ldquo;Let me repeat that. <b>${spellNato(w)}</b>. Is that right?&rdquo;` : '&nbsp;';
+ document.getElementById('spcount').textContent=`Name ${si+1} of ${SPW.length}`;
+}
+function spStep(){if(sj<SPW[si].length)sj++;else{si=(si+1)%SPW.length;sj=0;}spPaint();}
+function spAll(){sj=SPW[si].length;spPaint();}
+function spNext(){si=(si+1)%SPW.length;sj=0;spPaint();}
+if(document.getElementById('spword'))spPaint();
+
+// timer
+let cur=120,left=120,tick=null;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function paint(){const c=document.getElementById('clock');if(c)c.textContent=fmt(left);}
+function setClock(s){cur=s;left=s;stopT();paint();}
+function stopT(){clearInterval(tick);tick=null;const g=document.getElementById('go');if(g)g.textContent='Start';}
+function startStop(){
+ if(tick){stopT();return;}
+ document.getElementById('go').textContent='Pause';
+ tick=setInterval(()=>{if(left>0){left--;paint();if(left===0){beep();stopT();}}},1000);
+}
+function beep(){try{const ac=new (window.AudioContext||window.webkitAudioContext)();
+ const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);
+ o.frequency.value=880;g.gain.setValueAtTime(.4,ac.currentTime);
+ g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+1.2);o.start();o.stop(ac.currentTime+1.2);}catch(e){}}
+
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);
+ stage.style.transform=`translate(-50%,-50%) scale(${k})`;}
+addEventListener('resize',fit);fit();
+show(parseInt(location.hash.slice(1)||1)-1);
+
+// dialogue video
+function playVid(src){const o=document.getElementById('vov'),v=document.getElementById('vpl');v.src=src;o.classList.add('on');v.currentTime=0;v.play().catch(()=>{});}
+function closeVid(){const o=document.getElementById('vov'),v=document.getElementById('vpl');v.pause();o.classList.remove('on');}
+document.addEventListener('keydown',e=>{const o=document.getElementById('vov');if(!o||!o.classList.contains('on'))return;
+ if(e.key==='Escape'){closeVid();}e.stopImmediatePropagation();},true);
+</script>
+<div id="vov" onclick="if(event.target===this)closeVid()"><button class="x" onclick="closeVid()" title="Close (Esc)">&times;</button><video id="vpl" controls playsinline></video></div>
+</body>
+</html>
