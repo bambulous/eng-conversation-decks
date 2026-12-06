@@ -34,7 +34,24 @@
   var m = location.pathname.match(/Topic_(\d\d)\//);
   if (!m) return;
   var n = +m[1];
-  if (isOpen(n)) return;
+  if (isOpen(n)) {
+    var hs = document.createElement('style');
+    hs.textContent = '#utkhome{position:fixed;left:12px;top:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;' +
+      'height:36px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#14201e;border:1.5px solid #14201e;' +
+      'font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.12);opacity:.55;transition:opacity .15s}' +
+      '#utkhome:hover,#utkhome:focus-visible{opacity:1;outline:none}@media print{#utkhome{display:none}}';
+    document.head.appendChild(hs);
+    var addHome = function () {
+      var a = document.createElement('a'); a.id = 'utkhome'; a.href = '../index.html'; a.title = 'Back to all topics (H)';
+      a.textContent = '\u2190 Home'; document.body.appendChild(a);
+    };
+    if (document.body) addHome(); else document.addEventListener('DOMContentLoaded', addHome);
+    window.addEventListener('keydown', function (e) {
+      var t = e.target && e.target.tagName;
+      if ((e.key === 'h' || e.key === 'H') && !e.ctrlKey && !e.metaKey && !e.altKey && t !== 'INPUT' && t !== 'TEXTAREA') location.href = '../index.html';
+    });
+    return;
+  }
   var st = document.createElement('style');
   st.textContent = 'body>*:not(#utkgate){display:none!important}' +
     '#utkgate{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#0f7f74;color:#fff;font:16px/1.5 system-ui,sans-serif;padding:16px}' +
