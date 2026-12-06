@@ -57,6 +57,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 GSF,system-ui
 .t.exam{grid-template-columns:64px 1fr}.t.exam .n{background:var(--sun);color:#14201e;font-size:15px}
 .note{font-size:14px;color:var(--mute);margin-top:22px}
 .t.lock .n{background:#8a9a97}
+.btns{display:flex;gap:8px;flex-wrap:wrap}.t a.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 .t .lk{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--mute)}
 .tbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 18px;font-size:14px;color:var(--mute)}
 .tbar input{font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:170px}
@@ -89,7 +90,10 @@ const T=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const G=window.UTKGate;
-const card=([n,d,t])=>{if(typeof n!=='number')return `<li class="t exam"><div class="n">${n}</div><div class="b"><div class="d">${esc(d)}</div><h2>${esc(t)}</h2><span class="tag">No deck</span></div></li>`;
+const MID={student:'https://claude.ai/artifact/MkGorpFndRo5DdPRyHbTEn',teacher:'https://claude.ai/artifact/J4dQuVx7KdaBH2U3rnawcA'};
+const card=([n,d,t])=>{if(n==='MID')return `<li class="t exam"><div class="n">${n}</div><div class="b"><div class="d">${esc(d)}</div><h2>${esc(t)}</h2><div class="btns"><a href="${MID.student}" target="_blank" rel="noopener">Student page \u2197</a>`+
+  (G.teacher()?`<a class="alt" href="${MID.teacher}" target="_blank" rel="noopener">Teacher page \u2197</a>`:'')+`</div></div></li>`;
+ if(typeof n!=='number')return `<li class="t exam"><div class="n">${n}</div><div class="b"><div class="d">${esc(d)}</div><h2>${esc(t)}</h2><span class="tag">No deck</span></div></li>`;
  const open=G.isOpen(n);
  return `<li class="t${open?'':' lock'}"><div class="n">${n}</div><div class="b"><div class="d">${esc(d)}</div><h2>${esc(t)}</h2>`+
   (open?`<a href="Topic_${pad(n)}/T${pad(n)}_Presentation.html">Open deck</a>`:`<span class="lk">🔒 Opens ${esc(G.thaiDate(G.OPEN[n]))}, 17.00</span>`)+`</div></li>`;};
