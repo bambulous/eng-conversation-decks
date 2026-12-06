@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ตารางเรียน 1253205</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#ffffff; --ink:#1f2328; --muted:#6b7280; --line:#e5e7eb; --soft:#f6f7f9;
+    --accent:#2f5bd3; --accent-soft:#e8eefc;
+    --we:#d92d20; --topic:#1f2328;
+    --holiday:#fde7ea; --holiday-ink:#9f1239;
+    --exam:#fff4d6; --exam-ink:#7a5200;
+    --proj:#e6f4f1; --proj-ink:#0f6b5c;
+    --due:#fdebd8; --due-ink:#a04a00;
+    --done:#e7f6ec; --done-ink:#1a7f37;
+    --next:#2f5bd3;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"IBM Plex Sans Thai",Tahoma,sans-serif;font-size:15px;line-height:1.5}
+  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 28px}
+  .course{font-size:13px;color:var(--muted);margin:0 0 4px;letter-spacing:.2px}
+  h1{font-size:22px;margin:0 0 16px;font-weight:700}
+
+  .head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+  .head h2{margin:0;font-size:20px}
+  .head h2 span{font-weight:400;color:var(--muted);font-size:16px;margin-left:6px}
+  .nextbox{font-size:13px;background:var(--accent-soft);color:var(--accent);
+    padding:6px 12px;border-radius:8px;font-weight:500}
+
+  table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);
+    border-radius:12px;overflow:hidden}
+  th,td{padding:10px 12px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:0}
+  th{white-space:nowrap;background:var(--soft);font-size:13px;font-weight:600;color:#4b5563}
+  td.no{width:56px;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+  td.date{width:150px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  td.st{width:118px;text-align:center}
+  th.c{text-align:center}
+  .topic ul{margin:4px 0 0;padding-left:18px;color:#374151}
+  .k-topic{font-weight:600}
+  .k-we{color:var(--we);font-weight:600}
+
+  tr.exam td{background:var(--exam)}
+  tr.exam .topic{color:var(--exam-ink);font-weight:700;text-align:center}
+  tr.proj td{background:var(--proj)}
+  tr.proj .topic{color:var(--proj-ink);font-weight:600}
+  tr.due td{background:var(--due)}
+  tr.due .topic{color:var(--due-ink);font-weight:700}
+  tr.past:not(.exam):not(.proj):not(.due) td{color:#8b929b}
+  tr.past .k-we{opacity:.7}
+  tr.is-next td{background:#f3f6fe}
+  tr.is-next td:first-child{box-shadow:inset 3px 0 0 var(--next)}
+  tr.is-live td{background:#fff8e6}
+  tr.is-live td:first-child{box-shadow:inset 3px 0 0 #d88b00}
+
+  .pill{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;white-space:nowrap;
+    background:#f1f2f4;color:#6b7280}
+  .pill.done{background:var(--done);color:var(--done-ink)}
+  .pill.next{background:var(--next);color:#fff}
+  .pill.live{background:#fff0c2;color:#805000;font-weight:700}
+
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--muted)}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.06)}
+  .note{font-size:12px;color:var(--muted);margin-top:6px}
+
+  @media (max-width:600px){
+    .wrap{padding:16px 12px}
+    th,td{padding:9px 8px}
+    td.no{width:44px}
+    th{font-size:12px}
+    td.date{width:auto;white-space:normal}
+    td.st{width:96px}
+    .pill{padding:3px 6px;font-size:11px}
+    .topic{font-size:13px}
+    .head h2{font-size:18px}
+  }
+  .snav{display:flex;gap:6px;flex-wrap:wrap;background:#0f7f74;padding:14px max(5vw,16px)}
+  .snav a{color:#fff;text-decoration:none;font-size:15px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45)}
+  .snav a.on{background:#fff;color:#0f7f74;border-color:#fff}
+</style>
+</head>
+<body>
+<nav class="snav" aria-label="Site"><a href="index.html">Decks</a><a class="on" href="schedule.html">Schedule · ตารางเรียน</a></nav>
+<div class="wrap">
+  <p class="course">รายวิชา 1253205 การสนทนาภาษาอังกฤษในงานบริการ (English Conversation in Service) · ภาคเรียนที่ 2/2569 · 17 พ.ย. 69 – 23 ก.พ. 70</p>
+  <h1>ตารางเรียนรายสัปดาห์</h1>
+
+  <div id="panel">
+    <div class="head">
+      <h2>กลุ่ม 1<span>อังคาร 13.00 - 17.00 · ห้อง 202 อาคาร 4/1</span></h2>
+      <div class="nextbox" id="nextbox" aria-live="polite" hidden></div>
+    </div>
+    <table>
+      <thead><tr><th class="c">สัปดาห์</th><th>วันที่</th><th>หัวข้อ</th><th class="c">สถานะ</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="legend">
+      <span><i style="background:var(--proj)"></i>ทำโครงงาน/งดเรียนในห้อง</span>
+      <span><i style="background:var(--due)"></i>กำหนดส่งงาน</span>
+      <span><i style="background:var(--exam)"></i>สอบ</span>
+      <span><i style="background:var(--done)"></i>เรียนแล้ว</span>
+      <span><i style="background:#fff0c2"></i>กำลังดำเนินการ</span>
+      <span><i style="background:var(--next)"></i>ครั้งถัดไป</span>
+    </div>
+    <p class="note">WE = Weekly Exit Exam (WE01–WE10 ครั้งละ 4 คะแนน) · สัปดาห์ที่ 16 เป็นสัปดาห์สอบปลายภาคของมหาวิทยาลัย รายวิชานี้สอบเสร็จแล้วในสัปดาห์ที่ 15</p>
+    <p class="note">สถานะอ้างอิงวันและเวลาประเทศไทย (Asia/Bangkok) และอัปเดตทุก 30 วินาที</p>
+  </div>
+</div>
+
+<script>
+{
+// type: c = class, x = exam in class time, p = project work (no class), d = deadline (date only)
+const ROWS = [
+  ["1","c","2026-11-17","อ. 17 พ.ย. 69","Topic 1 Letters, Sounds and Word Building"],
+  ["2","c","2026-11-24","อ. 24 พ.ย. 69","Topic 1 Letters, Sounds and Word Building (ต่อ) + WE01"],
+  ["3","c","2026-12-01","อ. 1 ธ.ค. 69","Topic 2 Handling Tour Enquiries and Telephone Bookings + WE02"],
+  ["4","c","2026-12-08","อ. 8 ธ.ค. 69","Topic 3 Greeting Customers and Asking About Their Needs + WE03"],
+  ["5","c","2026-12-15","อ. 15 ธ.ค. 69",["เรียน 2 หัวข้อในครั้งเดียว",
+    ["Topic 4 Presenting Tours, Prices and Itineraries + WE04",
+     "Topic 5 Recommending Attractions and Describing Places + WE05"]]],
+  ["6","c","2026-12-22","อ. 22 ธ.ค. 69",["Topic 6 Approaching Visitors and Asking About Their Trip + WE06",
+    ["เตรียมโครงงานสัมภาษณ์นักท่องเที่ยวในเขตสาทร"]]],
+  ["7","p","2026-12-29","อ. 29 ธ.ค. 69","ทำโครงงานที่ได้รับมอบหมาย (ลงพื้นที่สัมภาษณ์นักท่องเที่ยว)"],
+  ["8","p","2027-01-05","อ. 5 ม.ค. 70","ทำโครงงานต่อ · สัปดาห์สอบกลางภาคของมหาวิทยาลัย (งดเรียนในห้อง)"],
+  ["9","x","2027-01-12","อ. 12 ม.ค. 70","สอบกลางภาค (สอบพูดรายบุคคล)"],
+  ["-","d","2027-01-12","อ. 12 ม.ค. 70 · ภายใน 23.59 น.","ส่งโครงงาน: ลิงก์ YouTube (Unlisted) 1 ลิงก์ต่อกลุ่ม + ไฟล์ใบยินยอม ใน Google Classroom"],
+  ["10","c","2027-01-19","อ. 19 ม.ค. 70","Topic 7 Arranging Transport, Directions and Safety Advice + WE07"],
+  ["11","c","2027-01-26","อ. 26 ม.ค. 70","Topic 8 Hotel Reservations and Guest Services + WE08"],
+  ["12","c","2027-02-02","อ. 2 ก.พ. 70","Topic 9 Group Meals and Local Food + WE09"],
+  ["13","c","2027-02-09","อ. 9 ก.พ. 70","Topic 10 Handling Complaints, Changes and Special Requests + WE10"],
+  ["14","c","2027-02-16","อ. 16 ก.พ. 70","Topic 11 Revision and Exam Preparation"],
+  ["15","x","2027-02-23","อ. 23 ก.พ. 70","สอบปลายภาค"]
+];
+const HOURS = { start:"13:00", end:"17:00" };
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function hl(t){
+  return esc(t)
+    .replace(/^(Topic \d+)/,'<span class="k-topic">$1</span>')
+    .replace(/(WE\d\d)/g,'<span class="k-we">$1</span>');
+}
+function topicHTML(t){
+  if (Array.isArray(t)) return hl(t[0]) + "<ul>" + t[1].map(x=>"<li>"+hl(x)+"</li>").join("") + "</ul>";
+  return hl(t);
+}
+
+function bangkokNow(){
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone:"Asia/Bangkok", year:"numeric", month:"2-digit",
+    day:"2-digit", hour:"2-digit", minute:"2-digit", hourCycle:"h23"
+  }).formatToParts(new Date());
+  const v = Object.fromEntries(parts.filter(p => p.type !== "literal").map(p => [p.type, p.value]));
+  return { day:`${v.year}-${v.month}-${v.day}`, minute:`${v.year}-${v.month}-${v.day}T${v.hour}:${v.minute}` };
+}
+
+function rowPhase(r, now){
+  const type = r[1], iso = r[2];
+  if (type === "c" || type === "x") {
+    const start = iso + "T" + HOURS.start, end = iso + "T" + HOURS.end;
+    return now.minute < start ? "future" : now.minute >= end ? "past" : "live";
+  }
+  return now.day < iso ? "future" : now.day > iso ? "past" : "live";
+}
+
+function render(){
+  const now = bangkokNow();
+  const phases = ROWS.map(r => rowPhase(r, now));
+  const meets = t => t === "c" || t === "x";
+  const liveIdx = ROWS.findIndex((r, i) => meets(r[1]) && phases[i] === "live");
+  const nextIdx = ROWS.findIndex((r, i) => meets(r[1]) && phases[i] === "future");
+
+  document.getElementById("rows").innerHTML = ROWS.map((r, i) => {
+    const [no, type, , label, topic] = r;
+    const phase = phases[i];
+    const cls = [type === "x" ? "exam" : type === "p" ? "proj" : type === "d" ? "due" : "",
+      phase === "past" ? "past" : "", i === liveIdx ? "is-live" : "",
+      i === nextIdx ? "is-next" : ""].filter(Boolean).join(" ");
+
+    let pill = "", text = "";
+    if (type === "c" || type === "x") {
+      if (phase === "past") { pill = "done"; text = type === "x" ? "สอบแล้ว" : "เรียนแล้ว"; }
+      else if (phase === "live") { pill = "live"; text = type === "x" ? "กำลังสอบ" : "กำลังเรียน"; }
+      else if (i === nextIdx) { pill = "next"; text = "ครั้งถัดไป"; }
+      else { text = "ยังไม่ถึง"; }
+    } else if (type === "p") {
+      text = phase === "past" ? "ผ่านแล้ว" : phase === "live" ? "ทำโครงงานวันนี้" : "ยังไม่ถึง";
+      pill = phase === "past" ? "done" : phase === "live" ? "live" : "";
+    } else {
+      text = phase === "past" ? "ครบกำหนดแล้ว" : phase === "live" ? "ส่งวันนี้" : "ยังไม่ถึง";
+      pill = phase === "past" ? "done" : phase === "live" ? "live" : "";
+    }
+    return '<tr class="' + cls + '"><td class="no">' + esc(no) +
+      '</td><td class="date">' + esc(label) + '</td><td class="topic">' +
+      (type === "c" ? topicHTML(topic) : esc(topic)) +
+      '</td><td class="st"><span class="pill ' + pill + '">' + text + '</span></td></tr>';
+  }).join("");
+
+  const nb = document.getElementById("nextbox");
+  if (liveIdx >= 0) {
+    nb.textContent = (ROWS[liveIdx][1] === "x" ? "กำลังสอบ: " : "กำลังเรียน: ") + ROWS[liveIdx][3] + " (13.00–17.00 น.)";
+    nb.hidden = false;
+  } else if (nextIdx >= 0) {
+    nb.textContent = "เรียนครั้งถัดไป: " + ROWS[nextIdx][3] + " (สัปดาห์ที่ " + ROWS[nextIdx][0] + ")";
+    nb.hidden = false;
+  } else nb.hidden = true;
+}
+
+render();
+setInterval(render, 30000);
+window.addEventListener("focus", render);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
+}
+</script>
+</body>
+</html>

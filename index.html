@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>1253205 Course Decks</title>
+<script src="gate.js"></script>
 <style>
 /* VOICE: calm, a printed course timetable for a tourism class
    IDEA: a departures board, each topic a stop on the term's route
@@ -29,7 +30,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 GSF,system-ui
 .route{position:relative;margin-top:28px;height:64px}
 .route svg{position:absolute;inset:0;width:100%;height:100%}
 </style>
+<style>
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.nav a{color:#fff;text-decoration:none;font-family:GSFS;font-size:15px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45)}
+.nav a.on{background:#fff;color:#0f7f74;border-color:#fff}
+</style>
 <header class="hero">
+  <nav class="nav" aria-label="Site"><a class="on" href="index.html">Decks</a><a href="schedule.html">Schedule · ตารางเรียน</a></nav>
   <div class="k">1253205 · English Conversation in Service · RMUTK · Semester 2/2569</div>
   <h1>Course decks, Topics 1 to 11</h1>
   <p>Open a topic to present it. Use ← and → to move, <b>A</b> for answers, <b>I</b> for teacher info and <b>F</b> for full screen.</p>
@@ -49,10 +56,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 GSF,system-ui
 .t .tag{font-size:13px;color:var(--mute);margin-left:10px}
 .t.exam{grid-template-columns:64px 1fr}.t.exam .n{background:var(--sun);color:#14201e;font-size:15px}
 .note{font-size:14px;color:var(--mute);margin-top:22px}
+.t.lock .n{background:#8a9a97}
+.t .lk{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--mute)}
+.tbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 18px;font-size:14px;color:var(--mute)}
+.tbar input{font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:170px}
+.tbar button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:GSFS;font-size:14px;cursor:pointer}
+.tbar .err{color:#b42318}
 </style>
 <main class="band">
+  <form class="tbar" id="tbar"></form>
   <ul class="board" id="board"></ul>
-  <p class="note">Each deck has audio. Topics 2 to 10 also have dialogue videos (▶ Video on the slide). Student Books, answer keys and teacher notes are in the course OneDrive folder.</p>
+  <p class="note">A topic opens after its first class ends (17.00, Bangkok time). Teachers can open every topic with the teacher password. Each deck has audio. Topics 2 to 10 also have dialogue videos (▶ Video on the slide). Student Books, answer keys and teacher notes are in the course OneDrive folder.</p>
 </main>
 
 <script>
@@ -74,9 +88,19 @@ const T=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
-document.getElementById('board').innerHTML=T.map(([n,d,t])=>typeof n==='number'
- ?`<li class="t"><div class="n">${n}</div><div class="b"><div class="d">${esc(d)}</div><h2>${esc(t)}</h2><a href="Topic_${pad(n)}/T${pad(n)}_Presentation.html">Open deck</a></div></li>`
- :`<li class="t exam"><div class="n">${n}</div><div class="b"><div class="d">${esc(d)}</div><h2>${esc(t)}</h2><span class="tag">No deck</span></div></li>`).join('');
+const G=window.UTKGate;
+const card=([n,d,t])=>{if(typeof n!=='number')return `<li class="t exam"><div class="n">${n}</div><div class="b"><div class="d">${esc(d)}</div><h2>${esc(t)}</h2><span class="tag">No deck</span></div></li>`;
+ const open=G.isOpen(n);
+ return `<li class="t${open?'':' lock'}"><div class="n">${n}</div><div class="b"><div class="d">${esc(d)}</div><h2>${esc(t)}</h2>`+
+  (open?`<a href="Topic_${pad(n)}/T${pad(n)}_Presentation.html">Open deck</a>`:`<span class="lk">🔒 Opens ${esc(G.thaiDate(G.OPEN[n]))}, 17.00</span>`)+`</div></li>`;};
+const bar=document.getElementById('tbar');
+const paint=()=>{document.getElementById('board').innerHTML=T.map(card).join('');
+ bar.innerHTML=G.teacher()?'<span>Teacher mode: all topics are open on this device.</span><button type="button" id="tout">Lock again</button>'
+  :'<label for="tpw">Teacher</label><input id="tpw" type="password" autocomplete="current-password" placeholder="Password"><button type="submit">Unlock all</button><span class="err" id="terr" role="alert"></span>';
+ const o=document.getElementById('tout');if(o)o.onclick=()=>{G.lockOut();paint();};};
+bar.addEventListener('submit',async e=>{e.preventDefault();const i=document.getElementById('tpw');if(!i)return;
+ if(await G.unlock(i.value))paint();else{document.getElementById('terr').textContent='Wrong password';i.select();}});
+paint();setInterval(()=>{if(!document.getElementById('tpw')||document.activeElement!==document.getElementById('tpw'))paint();},60000);
 const s=document.getElementById('route');
 const draw=()=>{const W=s.clientWidth,H=s.clientHeight,y=H/2,m=14,step=(W-2*m)/(T.length-1),small=W<520;
  s.innerHTML=`<line x1="${m}" y1="${y}" x2="${W-m}" y2="${y}" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>`+
